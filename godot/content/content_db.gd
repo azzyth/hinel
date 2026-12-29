@@ -1,0 +1,69 @@
+class_name ContentDB
+extends RefCounted
+
+## Loads and indexes all data-driven JSON content from res://content/data/.
+## Engine code never embeds narrative copy—all text and definitions originate here.
+
+const DATA_ROOT: String = "res://content/data/"
+
+var characters: Array = []
+var dialogues: Array = []
+var enemies: Array = []
+var techniques: Array = []
+var syntax_fragments: Array = []
+var items: Array = []
+var codex: Array = []
+var curriculum: Array = []
+
+var characters_by_id: Dictionary = {}
+var dialogues_by_id: Dictionary = {}
+var enemies_by_id: Dictionary = {}
+var techniques_by_id: Dictionary = {}
+var syntax_by_id: Dictionary = {}
+var items_by_id: Dictionary = {}
+var codex_by_id: Dictionary = {}
+
+
+func load_all() -> Array[String]:
+	var errors: Array[String] = []
+	characters = _load_json_array("characters.json", errors)
+	dialogues = _load_json_array("dialogues.json", errors)
+	enemies = _load_json_array("enemies.json", errors)
+	techniques = _load_json_array("techniques.json", errors)
+	syntax_fragments = _load_json_array("syntax.json", errors)
+	items = _load_json_array("items.json", errors)
+	codex = _load_json_array("codex.json", errors)
+	curriculum = _load_json_array("curriculum.json", errors)
+
+	characters_by_id = _index_by_id(characters)
+	dialogues_by_id = _index_by_id(dialogues)
+	enemies_by_id = _index_by_id(enemies)
+	techniques_by_id = _index_by_id(techniques)
+	syntax_by_id = _index_by_id(syntax_fragments)
+	items_by_id = _index_by_id(items)
+	codex_by_id = _index_by_id(codex)
+	return errors
+
+
+func _load_json_array(filename: String, errors: Array[String]) -> Array:
+	var path: String = DATA_ROOT + filename
+	if not FileAccess.file_exists(path):
+		errors.append("Missing content file: %s" % path)
+		return []
+	var text: String = FileAccess.get_file_as_string(path)
+	var parsed: Variant = JSON.parse_string(text)
+	if typeof(parsed) != TYPE_ARRAY:
+		errors.append("Invalid JSON array in %s" % path)
+		return []
+	return parsed as Array
+
+
+func _index_by_id(entries: Array) -> Dictionary:
+	var out: Dictionary = {}
+	for entry_var: Variant in entries:
+		if entry_var is Dictionary:
+			var d: Dictionary = entry_var as Dictionary
+			var id_val: String = str(d.get("id", ""))
+			if not id_val.is_empty():
+				out[id_val] = d
+	return out

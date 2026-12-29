@@ -1,0 +1,15 @@
+# Node / Legacy Web
+node_modules/
+dist/
+coverage/
+*.local
+
+# Godot 4 local cache & overrides
+godot/.godot/
+godot/override.cfg
+*.tmp
+
+# OS & local agent state
+.DS_Store
+Thumbs.db
+.commandcode/

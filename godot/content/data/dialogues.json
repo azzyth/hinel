@@ -1,0 +1,544 @@
+[
+  {
+    "id": "intro-bab1",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Hot brass, lamp oil, and half-erased chalk dust. Same smell every night in this shop.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "I'm Hinel Danka. Across the bench, the first automaton I built from scratch is finally waking up.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "HINEL-0 online. Cortex memory clear. Ready for structured data.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Any machine can repeat yesterday's answers. I want to see you handle patterns we have never shown you.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "surprised",
+        "text": "Query: is that what people mean by generalization?",
+        "next": "l6"
+      },
+      "l6": {
+        "id": "l6",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Yeah. And if I lose track of what I'm aiming for, I'm scared I'll get stuck inside my own head.",
+        "next": "c1"
+      },
+      "c1": {
+        "id": "c1",
+        "type": "choice",
+        "expression": "neutral",
+        "prompt": "Where do we start Chapter 1: Beep Bop?",
+        "options": [
+          {
+            "label": "Calibrate HINEL-0 at the ML Workbench first.",
+            "next": "l7",
+            "setFlag": { "key": "story.bab1.intro-seen", "value": true }
+          },
+          {
+            "label": "Head out into the Brass District for field data.",
+            "next": "l8",
+            "setFlag": { "key": "story.bab1.intro-seen", "value": true }
+          }
+        ]
+      },
+      "l7": {
+        "id": "l7",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Workbench first. Let's check the scatter plot on the bench, then head out the east door when we're set.",
+        "next": "a1"
+      },
+      "l8": {
+        "id": "l8",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Let's walk the streets first. Maybe Bob is still hanging around the northwest corner.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "unlock-codex", "codexId": "generalization" },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "hinel0-brief",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "My Cortex splits every dataset: 70% goes to training and 30% stays clean for validation. About 14% of the training labels have noise.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "So a high training score can fool us if you just memorize the bad labels.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Correct. In a fight, amber waves test patterns I already saw, and teal waves test unseen patterns using my validation score.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Hit Tab or Right-Click mid-fight for Tactical Slow-Mo. Adjust learning rate, regularization, or syntax before we strike.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "unlock-codex", "codexId": "train-val-split" },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "curriculum-bab1",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "My chalk notes on the wall. Chapter 1 covers supervised learning, gradient descent, and clustering. After that come data leakage, metrics, feature work, and ensembles.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "Everything points back to one question at the end: can a machine actually understand what it sees, or only copy it?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "I log each concept in Hinel's Notebook as we go. Press N anytime to read your notes.",
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "bob-dialogue",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "smile",
+        "text": "Hinel Danka. Still kicking, huh? And dragging around a brass kettle with legs.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "His name is HINEL-0, Bob. Still walking the Brass District alone?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "Somebody has to. The city watch only shows up for people who grease their palms.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Your violet eye is flaring again. You can see my Negative Frontal, can't you?",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "worried",
+        "text": "Right behind your shadow, Danka. Cracked smiling mask on two spindly legs, no real face behind it.",
+        "next": "l6"
+      },
+      "l6": {
+        "id": "l6",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "sad",
+        "text": "People stare at ledgers and abstract math until their heads snap. You already look half-cooked yourself.",
+        "next": "c1"
+      },
+      "c1": {
+        "id": "c1",
+        "type": "choice",
+        "expression": "worried",
+        "prompt": "What do you ask Bob?",
+        "options": [
+          {
+            "label": "Got any spare supplies before I go down?",
+            "next": "a1",
+            "condition": {
+              "kind": "not",
+              "condition": { "kind": "flag", "key": "story.bab1.bob-kit" }
+            },
+            "setFlag": { "key": "story.bab1.bob-met", "value": true }
+          },
+          {
+            "label": "Where's the cellar down to the Mind Realm?",
+            "next": "l8",
+            "setFlag": { "key": "story.bab1.bob-met", "value": true }
+          }
+        ]
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "set-flag", "key": "story.bab1.bob-kit", "value": true },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": { "kind": "add-item", "itemId": "item-repair-kit", "count": 1 },
+        "next": "l7"
+      },
+      "l7": {
+        "id": "l7",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "smile",
+        "text": "Catch. Don't ask me how the wrench works, steam gear hates me. Just come back in one piece.",
+        "next": "end"
+      },
+      "l8": {
+        "id": "l8",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "East end of the square, down the violet stairwell. Stop by Marta's stall first if you're low on parts.",
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "shopkeeper-marta",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "shopkeeper-marta",
+        "expression": "smile",
+        "text": "Brass parts, fresh compute cells, and fair prices, long as the watch doesn't shake me down again.",
+        "next": "c1"
+      },
+      "c1": {
+        "id": "c1",
+        "type": "choice",
+        "expression": "neutral",
+        "prompt": "Browse Marta's stall?",
+        "options": [
+          {
+            "label": "Open Scrap Shop & Insight Research",
+            "next": "a1"
+          },
+          {
+            "label": "Just passing through.",
+            "next": "l2"
+          }
+        ]
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "open-shop" },
+        "next": "end"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "shopkeeper-marta",
+        "expression": "worried",
+        "text": "Watch your footing near the east cellar. The air smells like ozone and wet chalk tonight.",
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "citizen-burnout",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "citizen-burnout",
+        "expression": "sad",
+        "text": "Ninety-nine percent on the test sheets. Then the rain came and every bridge calculation fell apart anyway.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Diagnosis: overfitting. He memorized every smudge on the old ledger instead of the load curve.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "unlock-codex", "codexId": "overfitting" },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "syntax-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "There it is. Floating on thin legs with a cracked porcelain grin and chalk numbers peeling off its rim.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Query: what part of you is it targeting?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "My drive to keep learning. It turns curiosity into a hollow chase for bigger numbers. Runaway gradient optimization.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Counter-plan ready. I will hit the unseen patterns it never memorized. Dodge its waves and slow time if my gap gets too wide.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "start-battle", "enemyId": "nf-syntax" },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "syntax-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-syntax",
+        "expression": "sad",
+        "text": "You skipped the memorized answers... and still guessed what was never written down...",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "New technique logged: Tabular Data Collector (+6% validation). New syntax logged: split_bersih().",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "One fracture closed. Hear that rattle across the gap? The bridge to Shifter just formed.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "add-item", "itemId": "item-repair-kit", "count": 1 },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": { "kind": "heal-robot" },
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Catch your breath, HINEL-0. I patched your plates back to half. Let's cross the bridge.",
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "shifter-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Ribs wired into glowing brass nodes. That has to be Shifter.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "negafront-shifter",
+        "expression": "determined",
+        "text": "You still try to pin names onto living patterns. How arrogant.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "surprised",
+        "text": "Warning: unsupervised clustering signature. It drops individual data points and splits into drifting cluster cores.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Then we give it a pattern it can't blur into a nameless cloud. Stay sharp.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "start-battle", "enemyId": "nf-shifter" },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "shifter-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-shifter",
+        "expression": "sad",
+        "text": "I will not always remember you, mortal.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "New syntax logged: keys_of_regression(). Learning rate stabilizer calibrated.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "Chapter 1 is over, and somehow the crack in this place only looks wider.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "add-scrap", "amount": 50 },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": { "kind": "set-flag", "key": "story.bab1.complete", "value": true },
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Write this down, HINEL-0. Passing one test never proves we understand the world. We keep checking against what we haven't seen yet.",
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "slot": "Prologue",
+    "topic": "What It Means to Learn & Data",
+    "bossArchetype": "tutorial-manifestation",
+    "rewardType": "frame-calibration"
+  },
+  {
+    "slot": "Chapter 1: Beep Bop",
+    "topic": "Supervised Learning, Gradient Descent & Clustering",
+    "bossArchetype": "syntax -> shifter (supervised -> clustering)",
+    "rewardType": "tabular technique + split_bersih() + keys_of_regression()"
+  },
+  {
+    "slot": "Chapter 2",
+    "topic": "Data Leakage & Validation Integrity",
+    "bossArchetype": "leakage-illusionist",
+    "rewardType": "leakage-guard-syntax"
+  },
+  {
+    "slot": "Chapter 3",
+    "topic": "Metrics: Precision, Recall & F1",
+    "bossArchetype": "false-positive-phantom",
+    "rewardType": "metric-targeting"
+  },
+  {
+    "slot": "Chapter 4",
+    "topic": "Gradient Descent & Learning Rate Schedules",
+    "bossArchetype": "vanishing-gradient-wraith",
+    "rewardType": "optimizer-syntax"
+  },
+  {
+    "slot": "Chapter 5",
+    "topic": "Feature Engineering",
+    "bossArchetype": "distortion-beast",
+    "rewardType": "feature-forge"
+  },
+  {
+    "slot": "Chapter 6",
+    "topic": "Ensembles & Variance Reduction",
+    "bossArchetype": "splintered-self",
+    "rewardType": "ensemble-module"
+  },
+  {
+    "slot": "Finale",
+    "topic": "Generalization & The Question of Understanding",
+    "bossArchetype": "mc-negafront",
+    "rewardType": "ending-branch"
+  }
+]

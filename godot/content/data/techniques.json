@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tech-analisis",
+    "name": "Tabular Data Collector",
+    "description": "Won from Syntax. Records each fight as clean table rows, adding +6% validation accuracy.",
+    "effect": { "kind": "validation-bonus", "amount": 0.06 }
+  },
+  {
+    "id": "tech-kalibrasi",
+    "name": "Calibration Drive",
+    "description": "Researched with Insight. Tunes HINEL-0's brass pistons so every strike adds +2 base Power.",
+    "effect": { "kind": "damage-bonus", "amount": 2 }
+  },
+  {
+    "id": "tech-cross-val",
+    "name": "K-Fold Sanity Check",
+    "description": "Researched with Insight. Checks predictions across multiple folds for +5% validation accuracy.",
+    "effect": { "kind": "validation-bonus", "amount": 0.05 }
+  }
+]

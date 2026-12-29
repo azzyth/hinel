@@ -1,0 +1,185 @@
+class_name ContentValidator
+extends SceneTree
+
+## Headless content schema + cross-reference + dialogue graph reachability validator.
+## Run standalone: godot --headless --path godot --script res://content/content_validator.gd
+
+const VALID_EXPRESSIONS: Array[String] = ["neutral", "smile", "sad", "worried", "determined", "surprised"]
+
+
+func _initialize() -> void:
+	var errors: Array[String] = validate_all()
+	if errors.is_empty():
+		print("Content valid: all schemas, cross-references, and dialogue graphs passed.")
+		quit(0)
+	else:
+		push_error("Content validation failed (%d issues):" % errors.size())
+		for err: String in errors:
+			push_error(" - %s" % err)
+		quit(1)
+
+
+static func validate_all() -> Array[String]:
+	var db: ContentDB = ContentDB.new()
+	var errors: Array[String] = db.load_all()
+
+	_check_duplicate_ids(db.characters, "character", errors)
+	_check_duplicate_ids(db.dialogues, "dialogue", errors)
+	_check_duplicate_ids(db.enemies, "enemy", errors)
+	_check_duplicate_ids(db.techniques, "technique", errors)
+	_check_duplicate_ids(db.syntax_fragments, "syntax", errors)
+	_check_duplicate_ids(db.items, "item", errors)
+	_check_duplicate_ids(db.codex, "codex", errors)
+
+	# Validate characters & art asset paths if non-empty
+	for c_var: Variant in db.characters:
+		var c: Dictionary = c_var as Dictionary
+		var cid: String = str(c.get("id", ""))
+		if str(c.get("name", "")).is_empty():
+			errors.append("character '%s': missing name" % cid)
+		var role: String = str(c.get("role", ""))
+		if not ["mc", "automaton", "npc", "boss"].has(role):
+			errors.append("character '%s': invalid role '%s'" % [cid, role])
+		for art_key: String in ["portrait", "sprite", "sheet"]:
+			var apath: String = str(c.get(art_key, ""))
+			if not apath.is_empty() and not FileAccess.file_exists(apath):
+				errors.append("character '%s': missing asset '%s'" % [cid, apath])
+
+	# Validate dialogue graphs (speakers, targets, items, battles, codex, reachability, orphans)
+	for g_var: Variant in db.dialogues:
+		var graph: Dictionary = g_var as Dictionary
+		var gid: String = str(graph.get("id", ""))
+		var start_id: String = str(graph.get("start", ""))
+		var nodes: Dictionary = graph.get("nodes", {})
+		if not nodes.has(start_id):
+			errors.append("dialogue '%s': start node '%s' not found" % [gid, start_id])
+			continue
+
+		for nid_var: Variant in nodes.keys():
+			var nid: String = str(nid_var)
+			var node: Dictionary = nodes[nid]
+			var ntype: String = str(node.get("type", ""))
+			match ntype:
+				"line":
+					var speaker: String = str(node.get("speaker", ""))
+					if not db.characters_by_id.has(speaker):
+						errors.append("dialogue '%s/%s': unknown speaker '%s'" % [gid, nid, speaker])
+					var expr: String = str(node.get("expression", "neutral")).to_lower()
+					if not VALID_EXPRESSIONS.has(expr):
+						errors.append("dialogue '%s/%s': unknown expression '%s'" % [gid, nid, expr])
+					_check_target(nodes, str(node.get("next", "")), gid, errors)
+				"choice":
+					var opts: Array = node.get("options", [])
+					if opts.is_empty():
+						errors.append("dialogue '%s/%s': choice has no options" % [gid, nid])
+					for opt_var: Variant in opts:
+						var opt: Dictionary = opt_var as Dictionary
+						_check_target(nodes, str(opt.get("next", "")), gid, errors)
+				"action":
+					_check_target(nodes, str(node.get("next", "")), gid, errors)
+					var act: Dictionary = node.get("action", {})
+					var akind: String = str(act.get("kind", ""))
+					if akind == "add-item":
+						var iid: String = str(act.get("itemId", ""))
+						if not db.items_by_id.has(iid):
+							errors.append("dialogue '%s/%s': unknown item '%s'" % [gid, nid, iid])
+					elif akind == "start-battle":
+						var eid: String = str(act.get("enemyId", ""))
+						if not db.enemies_by_id.has(eid):
+							errors.append("dialogue '%s/%s': unknown enemy '%s'" % [gid, nid, eid])
+					elif akind == "unlock-codex":
+						var codex_id: String = str(act.get("codexId", ""))
+						if not db.codex_by_id.has(codex_id):
+							errors.append("dialogue '%s/%s': unknown codex '%s'" % [gid, nid, codex_id])
+				"end":
+					pass
+				_:
+					errors.append("dialogue '%s/%s': unknown node type '%s'" % [gid, nid, ntype])
+
+		_check_reachability(gid, start_id, nodes, errors)
+
+	# Validate enemies (first phase at 100% HP, valid rewards & defeat dialogue)
+	for e_var: Variant in db.enemies:
+		var enemy: Dictionary = e_var as Dictionary
+		var eid: String = str(enemy.get("id", ""))
+		var phases: Array = enemy.get("phases", [])
+		if phases.is_empty():
+			errors.append("enemy '%s': must define at least one phase" % eid)
+		else:
+			var first_phase: Dictionary = phases[0]
+			if not is_equal_approx(float(first_phase.get("atHpPercent", 0.0)), 1.0):
+				errors.append("enemy '%s': first phase must start at 100%% HP (atHpPercent = 1.0)" % eid)
+		var rewards: Dictionary = enemy.get("rewards", {})
+		var tid: String = str(rewards.get("techniqueId", ""))
+		if not tid.is_empty() and not db.techniques_by_id.has(tid):
+			errors.append("enemy '%s': unknown reward technique '%s'" % [eid, tid])
+		var sid: String = str(rewards.get("syntaxId", ""))
+		if not sid.is_empty() and not db.syntax_by_id.has(sid):
+			errors.append("enemy '%s': unknown reward syntax '%s'" % [eid, sid])
+		var iid: String = str(rewards.get("itemId", ""))
+		if not iid.is_empty() and not db.items_by_id.has(iid):
+			errors.append("enemy '%s': unknown reward item '%s'" % [eid, iid])
+		var def_dlg: String = str(enemy.get("defeatDialogueId", ""))
+		if not def_dlg.is_empty() and not db.dialogues_by_id.has(def_dlg):
+			errors.append("enemy '%s': unknown defeat dialogue '%s'" % [eid, def_dlg])
+		for cid_var: Variant in rewards.get("codexUnlocks", []):
+			var cid: String = str(cid_var)
+			if not db.codex_by_id.has(cid):
+				errors.append("enemy '%s': unknown reward codex '%s'" % [eid, cid])
+
+	return errors
+
+
+static func _check_duplicate_ids(entries: Array, label: String, errors: Array[String]) -> void:
+	var seen: Dictionary = {}
+	for entry_var: Variant in entries:
+		if not (entry_var is Dictionary):
+			continue
+		var id_val: String = str((entry_var as Dictionary).get("id", ""))
+		if id_val.is_empty():
+			errors.append("%s: entry missing id" % label)
+			continue
+		if seen.has(id_val):
+			errors.append("%s: duplicate id '%s'" % [label, id_val])
+		seen[id_val] = true
+
+
+static func _check_target(nodes: Dictionary, target: String, gid: String, errors: Array[String]) -> void:
+	if not target.is_empty() and not nodes.has(target):
+		errors.append("dialogue '%s': target node '%s' not found" % [gid, target])
+
+
+static func _check_reachability(gid: String, start_id: String, nodes: Dictionary, errors: Array[String]) -> void:
+	var visited: Dictionary = {}
+	var queue: Array[String] = [start_id]
+	var has_end: bool = false
+
+	while not queue.is_empty():
+		var cur: String = queue.pop_front()
+		if visited.has(cur):
+			continue
+		visited[cur] = true
+		if not nodes.has(cur):
+			continue
+		var node: Dictionary = nodes[cur]
+		var ntype: String = str(node.get("type", ""))
+		if ntype == "end":
+			has_end = true
+			continue
+		if ntype == "line" or ntype == "action":
+			var nxt: String = str(node.get("next", ""))
+			if not nxt.is_empty():
+				queue.append(nxt)
+		elif ntype == "choice":
+			for opt_var: Variant in node.get("options", []):
+				var opt: Dictionary = opt_var as Dictionary
+				var nxt: String = str(opt.get("next", ""))
+				if not nxt.is_empty():
+					queue.append(nxt)
+
+	if not has_end:
+		errors.append("dialogue '%s': no reachable end node" % gid)
+	for nid_var: Variant in nodes.keys():
+		var nid: String = str(nid_var)
+		if not visited.has(nid):
+			errors.append("dialogue '%s': orphan unreachable node '%s'" % [gid, nid])

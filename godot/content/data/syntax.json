@@ -1,0 +1,20 @@
+[
+  {
+    "id": "syntax-split-bersih",
+    "name": "split_bersih()",
+    "description": "Won from Syntax. Keeps the train/validation split clean and adds +0.20 regularization passively; raises regularization when cast.",
+    "effect": { "regularizationBonus": 0.2 }
+  },
+  {
+    "id": "syntax-keys-of-regression",
+    "name": "keys_of_regression()",
+    "description": "Won from Shifter. Calms the learning rate (-0.30 passive) and switches the Cortex to Logistic Regression when cast.",
+    "effect": { "learningRateBonus": -0.3 }
+  },
+  {
+    "id": "syntax-early-stop",
+    "name": "early_stop()",
+    "description": "Researched with Insight. Trims learning rate (-0.40 passive) and freezes weights at the validation peak when cast in Slow-Mo.",
+    "effect": { "learningRateBonus": -0.4 }
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "item-repair-kit",
+    "name": "Brass Repair Kit",
+    "description": "Patches HINEL-0's boiler plates and restores 25 HP.",
+    "effect": { "kind": "heal", "amount": 25 },
+    "price": 15
+  },
+  {
+    "id": "item-compute-cell",
+    "name": "Teal Compute Cell",
+    "description": "A vacuum-tube capacitor that restores 3 Compute right away.",
+    "effect": { "kind": "compute", "amount": 3 },
+    "price": 12
+  }
+]

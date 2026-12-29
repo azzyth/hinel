@@ -1,0 +1,65 @@
+[
+  {
+    "id": "mc",
+    "name": "Hinel Danka",
+    "role": "mc",
+    "portrait": "res://assets/portraits_3d/mc_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A young brass-district mechanic who built HINEL-0 from spare shop parts. He wants to know how a machine learns to handle unfamiliar problems. Friends rely on his steady nerve, though he still worries about getting stuck in his own head."
+  },
+  {
+    "id": "automaton",
+    "name": "HINEL-0",
+    "role": "automaton",
+    "portrait": "res://assets/portraits_3d/automaton_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "Hinel's first automaton, named after the Highly Integrated Neural Explicit Life project. Built from boiler brass, steam valves, and patch cables, it fights only as well as the model running inside its cortex."
+  },
+  {
+    "id": "bob-the-slayer",
+    "name": "Bob the Slayer",
+    "role": "npc",
+    "portrait": "res://assets/portraits_3d/bob-the-slayer_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "An old friend of Hinel who still patrols the Brass District on his own. Blunt in conversation, dangerous in an alley fight, and hopeless around steam tools. His violet eye spots the Negative Frontals trailing exhausted citizens."
+  },
+  {
+    "id": "shopkeeper-marta",
+    "name": "Marta of the Brass Stall",
+    "role": "npc",
+    "portrait": "res://assets/portraits_3d/shopkeeper-marta_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A parts dealer in the Brass District who sells repair kits and compute cells out of a covered cart. She keeps track of every rumor the city watch would rather bury."
+  },
+  {
+    "id": "citizen-burnout",
+    "name": "Exhausted Draftsman",
+    "role": "npc",
+    "portrait": "res://assets/portraits_3d/citizen-burnout_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A district draftsman sitting over smudged bridge ledgers while a faint violet shadow hovers behind his shoulder."
+  },
+  {
+    "id": "negafront-syntax",
+    "name": "Syntax",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-syntax_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A Negative Frontal born from chasing higher scores without asking what they mean. It hovers on two thin legs behind a cracked porcelain mask and drains the satisfaction out of learning."
+  },
+  {
+    "id": "negafront-shifter",
+    "name": "Shifter",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-shifter_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A tall skeletal frame wired with brass neural struts. It drops every individual example and remembers only rough group shapes."
+  }
+]

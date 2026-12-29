@@ -1,0 +1,50 @@
+[
+  {
+    "id": "generalization",
+    "title": "Generalization vs. Memorization",
+    "chapter": "Chapter 1",
+    "summary": "A model that memorizes its practice sheet fails once the real problem shows up.",
+    "body": "Getting 100% on examples you already studied is easy if you just memorize them. The hard part is predicting a new case you have never seen.\n\nIn combat, amber waves test patterns HINEL-0 trained on (train accuracy). Teal waves test fresh variants (validation accuracy). If HINEL-0 memorizes noisy labels, its training score climbs while its damage against teal waves drops.",
+    "formula": "Generalization Gap = Train Accuracy - Validation Accuracy"
+  },
+  {
+    "id": "train-val-split",
+    "title": "Train / Validation Split & Label Noise",
+    "chapter": "Chapter 1",
+    "summary": "Set aside clean unseen examples so you can tell whether the model learned anything real.",
+    "body": "Each encounter builds 80 data points and splits them 70/30. The 70% training slice carries 14% flipped noisy labels, like field notes written in the rain. The remaining 30% stays clean for validation.\n\nTesting only on training data hides memorization. Check validation accuracy before trusting a model in a fight.",
+    "formula": "Accuracy = (TP + TN) / (TP + FP + TN + FN)"
+  },
+  {
+    "id": "overfitting",
+    "title": "Overfitting & The Bias-Variance Tradeoff",
+    "chapter": "Chapter 1",
+    "summary": "Too few epochs leaves the model guessing; too many epochs with low regularization memorizes noise.",
+    "body": "At 0 epochs, HINEL-0 has no learned weights. When both train and validation accuracy sit under 70%, the Cortex is underfitting (high bias).\n\nWhen train accuracy pulls at least 10 points ahead of validation accuracy, the Cortex is overfitting (high variance). It starts chasing noisy outliers instead of the real boundary. That is the same habit that fed Syntax.",
+    "formula": "Status = Overfit when (TrainAcc - ValAcc) >= 0.10"
+  },
+  {
+    "id": "regularization",
+    "title": "Regularization & Early Stopping",
+    "chapter": "Chapter 1",
+    "summary": "Add resistance against memorization and stop training before validation accuracy falls.",
+    "body": "Regularization penalizes overly complex weights so the decision boundary stays smooth instead of bending around every noisy dot.\n\nCasting split_bersih() raises regularization on the spot. Casting early_stop() locks weights at the validation peak so extra epochs cannot drag accuracy down.",
+    "formula": "Memorization = clamp((Epochs * LR) / N_train, 0, 1) * (1 - Regularization)"
+  },
+  {
+    "id": "gradient-descent",
+    "title": "Gradient Descent & Learning Rate",
+    "chapter": "Chapter 1",
+    "summary": "Step size decides whether training settles onto a good boundary or bounces past it.",
+    "body": "Logistic Regression adjusts its weights step by step down the loss slope. A tiny learning rate moves too slowly; a huge one overshoots and pushes the model straight into memorization.\n\nCast keys_of_regression() or pull the LR slider down in Tactical Slow-Mo when updates start swinging wildly.",
+    "formula": "w <- w - LR * (grad_loss(w) + lambda * w)"
+  },
+  {
+    "id": "clustering",
+    "title": "Unsupervised Clustering (K-Means)",
+    "chapter": "Chapter 1",
+    "summary": "Group nearby points with no labels at all.",
+    "body": "K-Means works without answer keys. It assigns each point to the nearest centroid, moves each centroid to the average of its group, and repeats until the groups settle.\n\nIn Phase II (Abstracts), Shifter breaks into 3 drifting cluster cores. Use Analyze and switch to the K-Means view to track the active centroid.",
+    "formula": "Inertia = sum_i || x_i - mu_{c(i)} ||^2"
+  }
+]
