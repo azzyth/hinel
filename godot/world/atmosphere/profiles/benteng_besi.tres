@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BiomeAtmosphereProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/atmosphere/biome_atmosphere_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+zone_id = "benteng_besi"
+preset_name = "forge_ash_industrial"
+sky_top_color = Color(0.102, 0.055, 0.047, 1)
+sky_horizon_color = Color(0.369, 0.114, 0.082, 1)
+sky_ground_color = Color(0.06, 0.03, 0.025, 1)
+ambient_light_color = Color(0.36, 0.18, 0.14, 1)
+ambient_light_energy = 0.60
+sun_color = Color(0.56, 0.70, 0.85, 1)
+sun_energy = 0.78
+sun_rotation_deg = Vector3(-46, -28, 0)
+fog_enabled = true
+fog_light_color = Color(0.26, 0.10, 0.08, 1)
+fog_density = 0.016
+fog_aerial_perspective = 0.34
+volumetric_fog_density = 0.025
+volumetric_fog_albedo = Color(0.50, 0.24, 0.18, 1)
+volumetric_fog_emission = Color(0.14, 0.04, 0.02, 1)
+volumetric_fog_anisotropy = 0.44
+glow_intensity = 0.74
+glow_bloom = 0.28
+glow_hdr_threshold = 1.00
+adjustment_brightness = 0.98
+adjustment_contrast = 1.22
+adjustment_saturation = 1.12
+color_tint = Color(1, 0.88, 0.82, 1)
+wind_direction = Vector2(0.30, -0.95)
+wind_strength = 0.70
+wind_gust_frequency = 0.95
+wind_gust_amplitude = 0.28
+biome_wetness = 0.18
+god_ray_color = Color(1, 0.42, 0.20, 1)
+god_ray_opacity = 0.34
+god_ray_angle = Vector3(18, 0, -20)
+particle_preset_id = "forge_ash_industrial"
+ambience_bus_track = "iron_forge"
+transition_tint = Color(0.22, 0.06, 0.04, 1)
+transition_style = "forge_embers"

@@ -46,5 +46,77 @@
     "summary": "Group nearby points with no labels at all.",
     "body": "K-Means works without answer keys. It assigns each point to the nearest centroid, moves each centroid to the average of its group, and repeats until the groups settle.\n\nIn Phase II (Abstracts), Shifter breaks into 3 drifting cluster cores. Use Analyze and switch to the K-Means view to track the active centroid.",
     "formula": "Inertia = sum_i || x_i - mu_{c(i)} ||^2"
+  },
+  {
+    "id": "data-cleaning",
+    "title": "Data Cleaning, Missing Values & Outliers",
+    "chapter": "Chapter 2",
+    "summary": "Broken records and wild spikes skew a model long before training even starts.",
+    "body": "Real shipments at Pelabuhan Data arrive soaked in salt, missing ledger entries, or stamped with impossible weights. Feeding raw garbage straight into a classifier drags its weights off course.\n\nInspect missing values before filling them, isolate extreme outliers so they do not pull averages out of shape, and engineer clean features that reflect the actual signal.",
+    "formula": "Clean Split = Drop/Impute NaN -> Clip Outliers -> Feature Scaling"
+  },
+  {
+    "id": "data-leakage",
+    "title": "Data Leakage & Split Hygiene",
+    "chapter": "Chapter 2",
+    "summary": "When answers or validation statistics sneak into training, your test score lies to you.",
+    "body": "A model looks brilliant on paper when a target column, future timestamp, or full-dataset scaler leaks across the train/validation wall. Once deployed on fresh harbor traffic, that inflated score collapses.\n\nAlways split first, fit scalers and imputers on training rows alone, and keep future records strictly out of past training windows.",
+    "formula": "Fit(X_train) -> Transform(X_train), Transform(X_val)"
+  },
+  {
+    "id": "decision-trees",
+    "title": "Decision Trees, Gini & Pruning",
+    "chapter": "Chapter 3",
+    "summary": "Split data on the cleanest question first, then prune deep twigs before they memorize noise.",
+    "body": "A decision tree routes every sample down a chain of yes/no lanterns. Each node picks the threshold that reduces class impurity (Gini or Entropy) the most.\n\nLeft unchecked, a tree keeps growing until every noisy leaf has its own private branch. Setting a maximum depth or minimum leaf size prunes away brittle memorization.",
+    "formula": "Gini(S) = 1 - sum_k p_k^2   |   Gain = Impurity(parent) - weighted_avg(children)"
+  },
+  {
+    "id": "random-forest",
+    "title": "Random Forest & Ensembles",
+    "chapter": "Chapter 3",
+    "summary": "Many slightly different trees voting together outlast any single overgrown tree.",
+    "body": "One deep tree reacts sharply to small changes in the training set. A Random Forest trains dozens of trees on bootstrapped sample subsets and random feature subsets, then averages or votes across all of them.\n\nIndividual mistakes cancel out while shared signal reinforces across the canopy, cutting variance without throwing away nonlinear boundaries.",
+    "formula": "y_hat = MajorityVote(Tree_1(x), Tree_2(x), ..., Tree_M(x))"
+  },
+  {
+    "id": "momentum-minima",
+    "title": "Momentum, Local Minima & Global Minimum",
+    "chapter": "Chapter 4",
+    "summary": "Plain gradient steps can stall inside shallow bowls; momentum builds rolling speed to climb out.",
+    "body": "Picture loss as mountain terrain at Puncak Gradien. A tiny learning rate creeps down into the nearest shallow pocket (a local minimum) and stalls there. A huge learning rate overshoots straight across the gorge.\n\nMomentum blends a fraction of the previous step velocity into the new update, smoothing noisy canyon gusts and carrying optimization out of shallow traps toward the global minimum.",
+    "formula": "v_t = beta * v_{t-1} + grad_L(w)   |   w <- w - LR * v_t"
+  },
+  {
+    "id": "regularization-l2",
+    "title": "L2 Weight Decay & Loss Smoothness",
+    "chapter": "Chapter 4",
+    "summary": "Penalizing squared weight magnitude smooths steep cliffs in the loss landscape.",
+    "body": "Unconstrained weights can grow enormous to chase single noisy samples, carving razor-thin canyons in the loss surface that amplify every gust of test variance.\n\nAdding an L2 penalty pulls large weights gently toward zero each step, flattening extreme spikes so gradient descent converges predictably.",
+    "formula": "L_reg(w) = L_data(w) + (lambda / 2) * ||w||^2"
+  },
+  {
+    "id": "backpropagation",
+    "title": "Deep Layers, Backpropagation & Vanishing Gradients",
+    "chapter": "Chapter 5",
+    "summary": "Neural networks learn from the outside in, passing error gradients backward through each hidden layer via the chain rule.",
+    "body": "During a forward pass, data flows from Layer 1 through hidden layers to the output prediction. Once loss is measured at the output, backpropagation reverses direction: Layer 3 sends its error gradient to Layer 2, and Layer 2 passes it back to Layer 1.\n\nIf repeated slopes shrink below 1 in deep stacks, gradients vanish before early layers ever learn. Non-saturating activations like ReLU and clean skip connections keep the signal alive.",
+    "formula": "dL/dw_1 = (dL/dy) * (dy/dh_2) * (dh_2/dh_1) * (dh_1/dw_1)"
+  },
+  {
+    "id": "systemic-bias",
+    "title": "Systemic Bias & Fairness Audits",
+    "chapter": "Chapter 5",
+    "summary": "A deep network trained on skewed authority logs scales up those exact prejudices at industrial speed.",
+    "body": "Inside Benteng Besi, the Authority fed one-sided arrest ledgers into deep classifiers and called the output objective truth. Models do not invent fairness on their own; they amplify whatever bias sits inside the training distribution.\n\nAuditing subgroup error rates, questioning label provenance, and preserving open scientific records are the only ways to catch systemic bias before it harms real people.",
+    "formula": "Audit: Compare Precision / Recall across every affected subgroup"
+  },
+  {
+    "id": "grand-synthesis",
+    "title": "Grand Synthesis: Generalization Beyond Burnout",
+    "chapter": "Finale",
+    "summary": "Real intelligence, machine or human, holds its balance when the world stops looking like yesterday's test.",
+    "body": "Burnout at Pusat Frontal is what happens when a mind tries to memorize every noisy expectation without rest, regularization, or honest feedback. Training score hits 100 percent while resilience on unseen days collapses.\n\nFrom Bengkel HINEL through Pelabuhan Data, Hutan Keputusan, Puncak Gradien, and Benteng Besi, every principle points to the same craft: keep data clean, split honestly, regularize complexity, step with steady momentum, audit bias, and stay open to what you have not seen yet.",
+    "formula": "Generalization = Clean Data + Honest Split + Balanced Complexity + Continuous Audit"
   }
 ]

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BiomeAtmosphereProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/atmosphere/biome_atmosphere_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+zone_id = "hutan_keputusan"
+preset_name = "emerald_wind_forest"
+sky_top_color = Color(0.310, 0.722, 0.584, 1)
+sky_horizon_color = Color(0.776, 0.961, 0.722, 1)
+sky_ground_color = Color(0.11, 0.26, 0.17, 1)
+ambient_light_color = Color(0.149, 0.361, 0.263, 1)
+ambient_light_energy = 0.75
+sun_color = Color(1, 0.953, 0.690, 1)
+sun_energy = 1.15
+sun_rotation_deg = Vector3(-40, -34, 0)
+fog_enabled = true
+fog_light_color = Color(0.42, 0.74, 0.58, 1)
+fog_density = 0.012
+fog_aerial_perspective = 0.38
+volumetric_fog_density = 0.022
+volumetric_fog_albedo = Color(0.72, 0.92, 0.74, 1)
+volumetric_fog_emission = Color(0.06, 0.14, 0.09, 1)
+volumetric_fog_anisotropy = 0.58
+glow_intensity = 0.64
+glow_bloom = 0.24
+glow_hdr_threshold = 1.06
+adjustment_brightness = 1.04
+adjustment_contrast = 1.08
+adjustment_saturation = 1.20
+color_tint = Color(0.95, 1, 0.90, 1)
+wind_direction = Vector2(0.88, 0.45)
+wind_strength = 1.15
+wind_gust_frequency = 1.05
+wind_gust_amplitude = 0.42
+biome_wetness = 0.22
+god_ray_color = Color(0.867, 0.973, 0.780, 1)
+god_ray_opacity = 0.44
+god_ray_angle = Vector3(16, 0, -32)
+particle_preset_id = "emerald_wind_forest"
+ambience_bus_track = "emerald_forest"
+transition_tint = Color(0.10, 0.28, 0.18, 1)
+transition_style = "leaf_gust"

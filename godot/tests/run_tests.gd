@@ -24,6 +24,7 @@ func _initialize() -> void:
 		"test_rewards_once_and_flags",
 		"test_shop_and_insight_tree",
 		"test_content_validation",
+		"test_world_zones_and_atmosphere",
 	]
 
 	for t: String in tests:
@@ -100,9 +101,9 @@ func test_save_migrations() -> bool:
 	}
 	var migrated: Dictionary = SaveManager.migrate_save(v1)
 	assert_eq(int(migrated.get("version", 0)), SaveManager.SAVE_VERSION, "v1 migrated to v4")
-	assert_eq(str(migrated.get("game_version", "")), "1.20", "game version stamped 1.20")
+	assert_eq(str(migrated.get("game_version", "")), "1.30", "game version stamped 1.30")
 	assert_eq(int((migrated.get("player", {}) as Dictionary).get("insight", -1)), 0, "v1->v2 adds insight")
-	assert_eq(str(migrated.get("zone_id", "")), "distrik-kuningan", "v2->v3 maps city-district to distrik-kuningan")
+	assert_eq(str(migrated.get("zone_id", "")), "distrik_kuningan", "v2->v3 maps city-district to distrik_kuningan")
 	assert_true(SaveManager.verify_checksum(migrated), "v3->v4 attaches valid SHA-256 checksum")
 	assert_true(SaveManager.migrate_save({"version": 99}).is_empty(), "rejects future save version")
 	assert_true(SaveManager.migrate_save(null).is_empty(), "rejects null save")
@@ -125,7 +126,9 @@ func test_save_v4_transfer_and_conflict() -> bool:
 	}
 	var m4: Dictionary = SaveManager.migrate_save(v3)
 	assert_eq(int(m4.get("version", 0)), 4, "v3 migrates cleanly to v4")
-	assert_eq(str(m4.get("zone_id", "")), "ruang-mental", "v3->v4 preserves zone_id")
+	assert_eq(str(m4.get("zone_id", "")), "ruang_mental", "v3->v4 normalizes legacy zone_id")
+	assert_eq(str(m4.get("spawn_id", "")), "default", "v3->v4 adds spawn_id")
+	assert_true((m4.get("discovered_zones", []) as Array).has("ruang_mental"), "v3->v4 seeds discovered_zones")
 	assert_eq(int((m4["player"] as Dictionary).get("scrap", 0)), 45, "v3->v4 preserves scrap")
 	var meta: Dictionary = m4.get("sync_meta", {}) as Dictionary
 	assert_true(not str(meta.get("save_uuid", "")).is_empty(), "v4 generates save_uuid")
@@ -327,4 +330,58 @@ func test_content_validation() -> bool:
 		var p: String = str(c.get("portrait", ""))
 		assert_true(p.begins_with("res://assets/portraits_3d/"), "character '%s' uses 3D-baked portrait sheet" % str(c.get("id", "")))
 		assert_true(FileAccess.file_exists(p), "3D portrait sheet exists for '%s'" % str(c.get("id", "")))
+	return true
+
+
+func test_world_zones_and_atmosphere() -> bool:
+	var db: ContentDB = ContentDB.new()
+	db.load_all()
+	assert_eq(db.zones.size(), 8, "zones.json defines 8 world regions")
+	assert_eq(db.resolve_zone_id("distrik-kuningan"), "distrik_kuningan", "legacy hyphen zone id resolves")
+	assert_eq(db.resolve_zone_id("unknown-place"), "bengkel_hinel", "unknown zone falls back to hub")
+	var implemented: int = 0
+	for z_var: Variant in db.zones:
+		var z: Dictionary = z_var as Dictionary
+		var prof: Resource = load(str(z.get("atmosphere_profile_path", "")))
+		assert_true(prof is BiomeAtmosphereProfile, "atmosphere profile loads for '%s'" % str(z.get("id", "")))
+		if prof is BiomeAtmosphereProfile:
+			assert_eq((prof as BiomeAtmosphereProfile).zone_id, str(z.get("id", "")), "profile zone_id matches '%s'" % str(z.get("id", "")))
+		if bool(z.get("implemented", false)):
+			implemented += 1
+	assert_eq(implemented, 8, "Step 6 ships all 8/8 World of HINEL zones implemented")
+	assert_eq(ForgeProps.WANTED_PIONEERS.size(), 5, "Benteng Besi features 5 Wanted ML pioneers")
+	var forest: BiomeAtmosphereProfile = load("res://world/atmosphere/profiles/hutan_keputusan.tres") as BiomeAtmosphereProfile
+	var peak: BiomeAtmosphereProfile = load("res://world/atmosphere/profiles/puncak_gradien.tres") as BiomeAtmosphereProfile
+	assert_true(peak.wind_strength > forest.wind_strength, "Puncak Gradien has the strongest wind")
+
+	# Save persists current_zone_id + spawn_id + discovered_zones and round-trips through disk
+	var st: Dictionary = {
+		"player": CortexState.create_initial_player(),
+		"robot": CortexState.create_initial_robot(),
+		"defeated_enemy_ids": [],
+		"zone_id": "distrik-kuningan",
+		"spawn_id": "from_mental",
+		"discovered_zones": ["bengkel_hinel", "distrik-kuningan"],
+		"player_pos": [1.0, 0.0, 2.0],
+		"unlocked_codex": ["generalization"],
+		"seed": 5,
+	}
+	var tmp: String = "user://hinel_zone_test.json"
+	SaveManager.save_to_disk(st, tmp)
+	var back: Dictionary = SaveManager.load_from_disk(tmp)
+	assert_eq(str(back.get("current_zone_id", "")), "distrik_kuningan", "save persists normalized current_zone_id")
+	assert_eq(str(back.get("spawn_id", "")), "from_mental", "save persists spawn_id")
+	assert_eq((back.get("discovered_zones", []) as Array).size(), 2, "save dedupes discovered_zones")
+	SaveManager.clear_save(tmp)
+
+	# Legacy-layout v4 saves (pre-world-map checksum) still load and get upgraded
+	var legacy: Dictionary = st.duplicate(true)
+	legacy.erase("spawn_id")
+	legacy.erase("discovered_zones")
+	legacy["version"] = 4
+	legacy["sync_meta"] = {"save_uuid": "legacy-uuid", "updated_at_unix": 10, "last_platform": "pc", "checksum": SaveManager.compute_legacy_checksum(legacy)}
+	var up: Dictionary = SaveManager.migrate_save(legacy)
+	assert_true(not up.is_empty(), "legacy v4 save accepted")
+	assert_eq(str(up.get("zone_id", "")), "distrik_kuningan", "legacy v4 zone id normalized")
+	assert_true(SaveManager.verify_checksum(up), "legacy v4 save re-checksummed")
 	return true

@@ -18,13 +18,14 @@ var _step_accum: float = 0.0
 
 
 func _ready() -> void:
-	zone_id = "ruang-mental"
+	zone_id = "ruang_mental"
 	zone_title = "Mind Realm"
 	zone_subtitle = "Ruang Mental · Manifestations of Abstract Burnout"
 	camera_bounds_xz = Rect2(-8.2, -7.2, 16.4, 12.6)
 	spawn_points = {
 		"default": Vector3(0.0, 0.0, 5.8),
 		"from_district": Vector3(0.0, 0.0, 5.8),
+		"from_hutan": Vector3(-6.8, 0.0, 5.4),
 	}
 
 	setup_steampunk_environment(
@@ -92,7 +93,7 @@ func _ready() -> void:
 	ret_ring.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
 	ret_ring.material_override = ProceduralMaterials.circuit_ring(Color(0.25, 0.90, 0.78), 0.9, 2.0)
 	add_child(ret_ring)
-	add_interactable(Vector3(0.0, 0.0, 6.9), "back-district", "Brass District", "zone", "distrik-kuningan", {}, "from_mental", 1.95, null, Vector3(0.0, 1.4, 6.9))
+	add_interactable(Vector3(0.0, 0.0, 6.9), "back-district", "Brass District", "zone", "distrik_kuningan", {}, "from_mental", 1.95, null, Vector3(0.0, 1.4, 6.9))
 
 	# 2. Scrap Hound Drill Pedestal (west side — repeatable training fight!)
 	var hound_pad: Node3D = _build_hound_pedestal(Vector3(-6.2, 0.0, 1.2), iron_mat, copper_mat, brass_mat)
@@ -147,9 +148,53 @@ func _ready() -> void:
 		l.omni_range = float(ldata[3])
 		add_child(l)
 
-	var void_motes: GPUParticles3D = SteampunkProps.build_dust_motes_particles(Vector3(10.0, 2.6, 7.0), Color(0.78, 0.42, 0.98, 0.45), 54)
-	void_motes.position = Vector3(1.5, 2.4, -1.0)
-	add_child(void_motes)
+	# === BIOME ATMOSPHERE: Surreal Violet Void & Kaanul Chalk Ruins ===
+	# Kaanul carved energy-tile inlay under the Syntax arena
+	var tile_inlay: MeshInstance3D = MeshInstance3D.new()
+	var tq: QuadMesh = QuadMesh.new()
+	tq.size = Vector2(7.0, 5.0)
+	tile_inlay.mesh = tq
+	tile_inlay.position = Vector3(0.0, 0.012, -3.6)
+	tile_inlay.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	tile_inlay.material_override = ProceduralMaterials.energy_crystal_tile(Color(0.12, 0.10, 0.17), Color(0.247, 0.749, 0.624), 0.9)
+	add_child(tile_inlay)
+
+	# Floating Compute crystal pillars along the abyss edge
+	for cdata: Array in [[Vector3(-7.6, 0.0, -6.4), 2.6], [Vector3(7.6, 0.0, -6.4), 2.8], [Vector3(-7.6, 0.0, 4.6), 2.2], [Vector3(7.6, 0.0, 4.6), 2.2]]:
+		add_child(BiomeVfx.build_kaanul_crystal_pillar(cdata[0], Color(0.247, 0.88, 0.78), float(cdata[1])))
+
+	# Vertical violet-magenta rift beams onto the Syntax & Shifter arenas
+	add_child(BiomeVfx.build_god_ray_shaft(Vector3(0.0, 4.0, -5.0), 2.4, 8.0, Vector3(0.0, 0.0, -6.0), Color(0.77, 0.30, 1.0), 0.36))
+	add_child(BiomeVfx.build_god_ray_shaft(Vector3(14.6, 4.0, -3.5), 2.2, 8.0, Vector3(0.0, 0.0, 8.0), Color(0.86, 0.36, 1.0), 0.30))
+
+	# Floating faceted debris orbiting the abyss (MultiMesh, deterministic placement)
+	var debris: MultiMeshInstance3D = BiomeVfx.build_floating_void_debris(42, 11.5, 19.0)
+	add_child(debris)
+	tag_clutter_lod(debris)
+
+	# Secret Root Conduit to Hutan Keputusan (Chapter 3, unlocks after Chapter 2)
+	var conduit_ring: MeshInstance3D = MeshInstance3D.new()
+	var cq: QuadMesh = QuadMesh.new()
+	cq.size = Vector2(2.2, 2.2)
+	conduit_ring.mesh = cq
+	conduit_ring.position = Vector3(-6.8, 0.04, 6.4)
+	conduit_ring.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	conduit_ring.material_override = ProceduralMaterials.circuit_ring(Color(0.31, 0.88, 0.61), 0.6, 1.4)
+	add_child(conduit_ring)
+	add_interactable(Vector3(-6.8, 0.0, 6.4), "to-hutan-secret", "Root Conduit: Hutan Keputusan", "zone", "hutan_keputusan", {"kind": "flag", "key": "story.bab2.complete"}, "from_mental", 1.7, null, Vector3(-6.8, 1.4, 6.4))
+
+	# === DUAL-TIER GPU PARTICLES ===
+	# Drifting chalk glyphs rising from the abyss: 400 PC
+	var glyphs: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 1.5, 8.0), Color(0.92, 0.88, 1.0, 0.55), 400, Vector3(0.0, 0.22, 0.0), 0.05, 0.18, Vector2(0.22, 0.22), 8.0, true, true)
+	glyphs.position = Vector3(1.5, 0.6, -1.0)
+	add_child(glyphs)
+	# Counter-flowing violet fracture embers vs teal validation sparks: 700 PC
+	var violet_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 2.6, 7.0), Color(0.80, 0.35, 1.0, 0.6), 380, Vector3(-0.35, 0.10, 0.25), 0.1, 0.3, Vector2(0.07, 0.07), 5.0)
+	violet_sparks.position = Vector3(1.5, 2.4, -1.0)
+	add_child(violet_sparks)
+	var teal_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 2.6, 7.0), Color(0.25, 0.95, 0.80, 0.6), 320, Vector3(0.35, 0.10, -0.25), 0.1, 0.3, Vector2(0.07, 0.07), 5.0)
+	teal_sparks.position = Vector3(1.5, 2.4, -1.0)
+	add_child(teal_sparks)
 
 	if GameState:
 		GameState.state_changed.connect(_refresh_void_state)

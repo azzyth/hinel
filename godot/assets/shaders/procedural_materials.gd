@@ -226,6 +226,121 @@ static func hologram_grid(grid_col: Color = Color(0.25, 0.85, 0.72, 0.85), densi
 	return mat
 
 
+static func wind_foliage(
+	base_col: Color = Color(0.12, 0.38, 0.20),
+	tip_col: Color = Color(0.42, 0.78, 0.30),
+	sway_amt: float = 0.28
+) -> ShaderMaterial:
+	var key: String = "wind_foliage_%s_%s_%.2f" % [base_col.to_html(), tip_col.to_html(), sway_amt]
+	if _cache.has(key):
+		return _cache[key]
+	var sh: Shader = load("res://assets/shaders/biome/wind_foliage.gdshader") as Shader
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("color_base", base_col)
+	mat.set_shader_parameter("color_tip", tip_col)
+	mat.set_shader_parameter("sway_amount", sway_amt)
+	_cache[key] = mat
+	return mat
+
+
+static func god_ray_shaft(col: Color = Color(1.0, 0.89, 0.60), op: float = 0.34) -> ShaderMaterial:
+	var sh: Shader = load("res://assets/shaders/biome/god_ray_shaft.gdshader") as Shader
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("ray_color", col)
+	mat.set_shader_parameter("opacity", op)
+	return mat
+
+
+static func energy_crystal_tile(
+	stone_col: Color = Color(0.14, 0.16, 0.19),
+	rune_col: Color = Color(0.247, 0.749, 0.624),
+	tile_scale: float = 0.75
+) -> ShaderMaterial:
+	var key: String = "energy_tile_%s_%s_%.2f" % [stone_col.to_html(), rune_col.to_html(), tile_scale]
+	if _cache.has(key):
+		return _cache[key]
+	var sh: Shader = load("res://assets/shaders/biome/energy_crystal_tile.gdshader") as Shader
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("stone_base", stone_col)
+	mat.set_shader_parameter("stone_bevel", stone_col.lightened(0.14))
+	mat.set_shader_parameter("rune_color", rune_col)
+	mat.set_shader_parameter("tile_scale", tile_scale)
+	_cache[key] = mat
+	return mat
+
+
+static func neon_wet_surface(rain_ripples: float = 0.65) -> ShaderMaterial:
+	var key: String = "neon_wet_%.2f" % rain_ripples
+	if _cache.has(key):
+		return _cache[key]
+	var sh: Shader = load("res://assets/shaders/biome/neon_wet_surface.gdshader") as Shader
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("rain_ripple_strength", rain_ripples)
+	_cache[key] = mat
+	return mat
+
+
+static func painterly_bevel_stone(
+	stone_a: Color = Color(0.28, 0.30, 0.32),
+	stone_b: Color = Color(0.20, 0.22, 0.25),
+	top_col: Color = Color(0.22, 0.50, 0.24),
+	top_amt: float = 0.0,
+	scale_val: float = 0.85
+) -> ShaderMaterial:
+	var key: String = "bevel_stone_%s_%s_%.2f_%.2f" % [stone_a.to_html(), top_col.to_html(), top_amt, scale_val]
+	if _cache.has(key):
+		return _cache[key]
+	var sh: Shader = load("res://assets/shaders/biome/painterly_bevel_stone.gdshader") as Shader
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("stone_color_a", stone_a)
+	mat.set_shader_parameter("stone_color_b", stone_b)
+	mat.set_shader_parameter("top_cover_color", top_col)
+	mat.set_shader_parameter("top_cover_amount", top_amt)
+	mat.set_shader_parameter("block_scale", scale_val)
+	_cache[key] = mat
+	return mat
+
+
+static func coastal_ocean(pier_edge_z: float = 5.4) -> ShaderMaterial:
+	var sh: Shader = load("res://assets/shaders/biome/coastal_ocean.gdshader") as Shader
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("pier_edge_z", pier_edge_z)
+	return mat
+
+
+static func forest_moss_ground() -> ShaderMaterial:
+	if _cache.has("forest_moss_ground"):
+		return _cache["forest_moss_ground"]
+	var sh: Shader = load("res://assets/shaders/biome/forest_moss_ground.gdshader") as Shader
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = sh
+	_cache["forest_moss_ground"] = mat
+	return mat
+
+
+static func alpine_contour_snow() -> ShaderMaterial:
+	if _cache.has("alpine_contour_snow"):
+		return _cache["alpine_contour_snow"]
+	var sh: Shader = load("res://assets/shaders/biome/alpine_contour_snow.gdshader") as Shader
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = sh
+	_cache["alpine_contour_snow"] = mat
+	return mat
+
+
+static func forge_grate_floor() -> ShaderMaterial:
+	var sh: Shader = load("res://assets/shaders/biome/forge_grate_floor.gdshader") as Shader
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = sh
+	return mat
+
+
 static func chalkboard_curriculum() -> StandardMaterial3D:
 	if _cache.has("chalkboard_curriculum"):
 		return _cache["chalkboard_curriculum"]

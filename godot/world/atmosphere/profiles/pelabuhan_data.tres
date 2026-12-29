@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BiomeAtmosphereProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/atmosphere/biome_atmosphere_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+zone_id = "pelabuhan_data"
+preset_name = "coastal_teal_mist"
+sky_top_color = Color(0.133, 0.212, 0.290, 1)
+sky_horizon_color = Color(0.369, 0.525, 0.608, 1)
+sky_ground_color = Color(0.06, 0.14, 0.18, 1)
+ambient_light_color = Color(0.28, 0.44, 0.50, 1)
+ambient_light_energy = 0.70
+sun_color = Color(1, 0.79, 0.40, 1)
+sun_energy = 0.92
+sun_rotation_deg = Vector3(-28, -55, 0)
+fog_enabled = true
+fog_light_color = Color(0.26, 0.40, 0.48, 1)
+fog_density = 0.017
+fog_aerial_perspective = 0.48
+volumetric_fog_density = 0.025
+volumetric_fog_albedo = Color(0.42, 0.60, 0.66, 1)
+volumetric_fog_emission = Color(0.04, 0.09, 0.11, 1)
+volumetric_fog_anisotropy = 0.42
+glow_intensity = 0.66
+glow_bloom = 0.24
+glow_hdr_threshold = 1.05
+adjustment_brightness = 1.02
+adjustment_contrast = 1.08
+adjustment_saturation = 1.08
+color_tint = Color(0.90, 0.98, 1, 1)
+wind_direction = Vector2(0.95, 0.25)
+wind_strength = 0.80
+wind_gust_frequency = 0.85
+wind_gust_amplitude = 0.30
+biome_wetness = 0.70
+god_ray_color = Color(1, 0.84, 0.52, 1)
+god_ray_opacity = 0.34
+god_ray_angle = Vector3(16, 0, -40)
+particle_preset_id = "coastal_teal_mist"
+ambience_bus_track = "harbor_surf"
+transition_tint = Color(0.08, 0.18, 0.22, 1)
+transition_style = "steam_curtain"

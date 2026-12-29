@@ -13,6 +13,7 @@ var hud_ui: HudOverlayUI = null
 var dialogue_ui: DialogueBoxUI = null
 var workbench_ui: CortexWorkbenchUI = null
 var codex_ui: CodexNotebookUI = null
+var world_map_ui: WorldMapUI = null
 var shop_ui: ShopMenuUI = null
 var gallery_ui: GalleryScreenUI = null
 var sync_ui: SyncTransferModalUI = null
@@ -47,6 +48,9 @@ func _ready() -> void:
 
 	codex_ui = CodexNotebookUI.new()
 	ui_layer.add_child(codex_ui)
+
+	world_map_ui = WorldMapUI.new()
+	ui_layer.add_child(world_map_ui)
 
 	shop_ui = ShopMenuUI.new()
 	ui_layer.add_child(shop_ui)
@@ -84,6 +88,7 @@ func _ready() -> void:
 	title_ui.open_sync_requested.connect(func() -> void: sync_ui.open_modal())
 
 	# Wire HUD & Modal overlays
+	hud_ui.world_map_clicked.connect(func() -> void: _toggle_world_map())
 	hud_ui.notebook_clicked.connect(func() -> void: _open_codex())
 	hud_ui.backlog_clicked.connect(func() -> void: dialogue_ui.toggle_backlog())
 	hud_ui.gallery_clicked.connect(func() -> void: gallery_ui.open_gallery())
@@ -106,6 +111,7 @@ func _ready() -> void:
 	workbench_ui.closed.connect(_on_workbench_closed)
 	workbench_ui.analyze_requested.connect(arena.perform_analyze)
 	codex_ui.closed.connect(_refresh_input_lock)
+	world_map_ui.closed.connect(_refresh_input_lock)
 	shop_ui.closed.connect(_refresh_input_lock)
 	gallery_ui.closed.connect(func() -> void:
 		title_ui.refresh()
@@ -127,7 +133,7 @@ func _ready() -> void:
 	DialogueRunner.dialogue_ended.connect(func(_gid: String) -> void: _refresh_input_lock())
 
 	# Preload Bengkel HINEL behind the translucent steampunk Title Screen so 3D diorama is alive immediately!
-	world.load_zone("bengkel-hinel", "default")
+	world.load_zone("bengkel_hinel", "default")
 	world.set_world_input_locked(true)
 	if CloudSyncManager != null and CloudSyncManager.is_configured():
 		CloudSyncManager.check_remote_save()
@@ -152,6 +158,7 @@ func _return_to_title() -> void:
 	TimeController.reset_time()
 	workbench_ui.visible = false
 	codex_ui.visible = false
+	world_map_ui.visible = false
 	shop_ui.visible = false
 	gallery_ui.visible = false
 	sync_ui.visible = false
@@ -187,6 +194,13 @@ func _open_codex() -> void:
 	_refresh_input_lock()
 
 
+func _toggle_world_map() -> void:
+	if title_ui.visible or GameState.in_battle:
+		return
+	world_map_ui.toggle_map()
+	_refresh_input_lock()
+
+
 func _open_shop() -> void:
 	shop_ui.open_shop()
 	_refresh_input_lock()
@@ -199,6 +213,7 @@ func _refresh_input_lock() -> void:
 		or dialogue_ui.is_backlog_open()
 		or workbench_ui.visible
 		or codex_ui.visible
+		or world_map_ui.visible
 		or shop_ui.visible
 		or gallery_ui.visible
 		or sync_ui.visible
@@ -212,7 +227,11 @@ func _refresh_input_lock() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if title_ui.visible:
 		return
-	if event.is_action_pressed("open_notebook") and not workbench_ui.visible and not shop_ui.visible:
+	if event.is_action_pressed("open_world_map") and not workbench_ui.visible and not shop_ui.visible and not codex_ui.visible and not DialogueRunner.is_active():
+		get_viewport().set_input_as_handled()
+		_toggle_world_map()
+		return
+	if event.is_action_pressed("open_notebook") and not workbench_ui.visible and not shop_ui.visible and not world_map_ui.visible:
 		get_viewport().set_input_as_handled()
 		if codex_ui.visible:
 			codex_ui.close_notebook()
@@ -225,6 +244,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_refresh_input_lock()
 		return
 	if event.is_action_pressed("pause_menu"):
+		if world_map_ui.visible:
+			get_viewport().set_input_as_handled()
+			world_map_ui.close_map()
+			return
 		if not DialogueRunner.is_active() and not workbench_ui.visible and not codex_ui.visible and not shop_ui.visible and not gallery_ui.visible and not sync_ui.visible and not dialogue_ui.is_backlog_open():
 			get_viewport().set_input_as_handled()
 			hud_ui.toggle_pause_menu()

@@ -31,10 +31,12 @@ HINEL uses a **single codebase, dual-tier** Godot 4.8 architecture inside `godot
      - Activates `TouchControlsUI` (Virtual Thumbstick + Strike/Dash/Shield/Slow-Mo `[0.1x]` + contextual Interact button), safe-area notch insets, and `>= 48dp` touch targets in Cortex Workbench & Dialogue Box.
 3. Testing Mobile mode on PC without an Android device:
    - Open Pause Menu (`Esc`) -> toggle **Simulate Mobile Mode (Test)** and switch **Graphics Tier** to `Mobile Balanced` or `Mobile Lite`.
-4. CLI release export (once preset is configured):
+4. CLI debug/release export (presets are pre-configured in `godot/export_presets.cfg` with `include_filter="*.json"`, ARM64+ARMv7, ETC2/ASTC, Sensor Landscape, and Mobile Vulkan renderer):
    ```powershell
-   godot --headless --path godot --export-release "Android" "../build/android/HINEL.apk"
+   godot --headless --path godot --export-debug "Android" "../build/android/HINEL-v1.30-debug.apk"
+   godot --headless --path godot --export-release "Android" "../build/android/HINEL-v1.30.apk"
    ```
+5. **Automated GitHub Actions Android Debug APK:** Pushing to `main` or manually triggering `.github/workflows/android-apk.yml` in the GitHub **Actions** tab builds and uploads a ready-to-install `HINEL-v1.30-android-debug.apk` artifact directly on GitHub.
 
 ## 3. Cross-Progression Setup (PC <-> Mobile)
 

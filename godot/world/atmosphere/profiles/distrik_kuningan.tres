@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BiomeAtmosphereProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/atmosphere/biome_atmosphere_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+zone_id = "distrik_kuningan"
+preset_name = "neon_brass_city"
+sky_top_color = Color(0.055, 0.075, 0.141, 1)
+sky_horizon_color = Color(0.20, 0.106, 0.271, 1)
+sky_ground_color = Color(0.04, 0.035, 0.07, 1)
+ambient_light_color = Color(0.24, 0.20, 0.34, 1)
+ambient_light_energy = 0.62
+sun_color = Color(0.42, 0.51, 0.72, 1)
+sun_energy = 0.65
+sun_rotation_deg = Vector3(-34, -40, 0)
+fog_enabled = true
+fog_light_color = Color(0.118, 0.102, 0.188, 1)
+fog_density = 0.015
+fog_aerial_perspective = 0.35
+volumetric_fog_density = 0.024
+volumetric_fog_albedo = Color(0.28, 0.24, 0.44, 1)
+volumetric_fog_emission = Color(0.06, 0.05, 0.11, 1)
+volumetric_fog_anisotropy = 0.52
+glow_intensity = 0.78
+glow_bloom = 0.32
+glow_hdr_threshold = 1.00
+adjustment_brightness = 1.01
+adjustment_contrast = 1.15
+adjustment_saturation = 1.22
+color_tint = Color(0.92, 0.96, 1, 1)
+wind_direction = Vector2(0.92, -0.38)
+wind_strength = 0.45
+wind_gust_frequency = 0.75
+wind_gust_amplitude = 0.18
+biome_wetness = 0.85
+god_ray_color = Color(0.14, 0.96, 0.88, 1)
+god_ray_opacity = 0.30
+god_ray_angle = Vector3(12, 0, -24)
+particle_preset_id = "neon_brass_city"
+ambience_bus_track = "neon_rain_city"
+transition_tint = Color(0.06, 0.10, 0.18, 1)
+transition_style = "neon_shutter"

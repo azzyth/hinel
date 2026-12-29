@@ -338,11 +338,11 @@ func _apply_particles(p: GPUParticles3D) -> void:
 		Tier.PC_ULTRA:
 			p.amount_ratio = base_ratio
 		Tier.PC_HIGH:
-			p.amount_ratio = clampf(base_ratio * 0.85, 0.1, 1.0)
+			p.amount_ratio = clampf(base_ratio * 0.75, 0.1, 1.0)
 		Tier.MOBILE_BALANCED:
-			p.amount_ratio = clampf(base_ratio * 0.30, 0.1, 1.0)
+			p.amount_ratio = clampf(base_ratio * 0.35, 0.1, 1.0)
 		Tier.MOBILE_LITE:
-			p.amount_ratio = clampf(base_ratio * 0.25, 0.1, 1.0)
+			p.amount_ratio = clampf(base_ratio * 0.20, 0.1, 1.0)
 
 	if p.process_material is ParticleProcessMaterial:
 		var pm: ParticleProcessMaterial = p.process_material as ParticleProcessMaterial

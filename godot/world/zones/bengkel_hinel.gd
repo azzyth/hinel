@@ -8,7 +8,7 @@ extends ZoneBase
 
 
 func _ready() -> void:
-	zone_id = "bengkel-hinel"
+	zone_id = "bengkel_hinel"
 	zone_title = "Bengkel HINEL"
 	zone_subtitle = "Hinel Danka's Workshop · ML Workbench & Calibration Hub"
 	# Tight camera bounds so viewport fills with warm workshop architecture (zero empty bottom bar!)
@@ -98,7 +98,7 @@ func _ready() -> void:
 	var door: Node3D = SteampunkProps.build_district_door()
 	door.position = Vector3(7.28, 0.0, 0.9)
 	add_child(door)
-	add_interactable(Vector3(6.05, 0.0, 0.9), "to-district", "Brass District", "zone", "distrik-kuningan", {}, "from_workshop", 1.95, door, Vector3(6.85, 2.35, 0.9))
+	add_interactable(Vector3(6.05, 0.0, 0.9), "to-district", "Brass District", "zone", "distrik_kuningan", {}, "from_workshop", 1.95, door, Vector3(6.85, 2.35, 0.9))
 
 	# === SET DRESSING & CLUTTER ===
 	var rack: Node3D = SteampunkProps.build_tool_rack()
@@ -138,11 +138,29 @@ func _ready() -> void:
 	sc_w.rotation_degrees = Vector3(0.0, 90.0, 0.0)
 	add_child(sc_w)
 
-	# === LIGHTWEIGHT GPU PARTICLES (Dust Motes + Pipe Steam) ===
-	var dust: GPUParticles3D = SteampunkProps.build_dust_motes_particles(Vector3(5.8, 1.8, 3.8), Color(1.0, 0.88, 0.55, 0.42), 46)
-	dust.position = Vector3(0.0, 2.1, 0.0)
+	# === BIOME ATMOSPHERE: Warm Amber Atelier ===
+	# Sunlit back-left window with wind-swaying valley branches + diagonal golden god-rays over the workbench
+	var sun_window: Node3D = BiomeVfx.build_workshop_window_foliage(Vector3(-5.2, 3.0, -4.72))
+	add_child(sun_window)
+	add_child(BiomeVfx.build_god_ray_shaft(Vector3(-4.3, 2.2, -2.9), 1.6, 5.6, Vector3(18.0, 0.0, -34.0), Color(1.0, 0.886, 0.6), 0.38))
+	add_child(BiomeVfx.build_god_ray_shaft(Vector3(-2.6, 2.3, -2.4), 1.1, 5.0, Vector3(16.0, 0.0, -30.0), Color(1.0, 0.886, 0.6), 0.26))
+
+	# Kaanul-style crystal pillars flanking the Calibration Bay
+	add_child(BiomeVfx.build_kaanul_crystal_pillar(Vector3(4.35, 0.0, -2.75), Color(0.247, 0.88, 0.75), 1.7))
+	add_child(BiomeVfx.build_kaanul_crystal_pillar(Vector3(0.85, 0.0, -2.85), Color(0.247, 0.88, 0.75), 1.5))
+
+	# === DUAL-TIER GPU PARTICLES (PC Ultra counts; BiomeAtmosphereManager scales per tier) ===
+	# Golden sunbeam dust: 350 PC / ~70 Mobile Lite
+	var dust: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(6.2, 1.9, 4.0), Color(1.0, 0.88, 0.55, 0.42), 350, Vector3(0.02, 0.03, 0.0), 0.03, 0.10, Vector2(0.08, 0.08), 7.0)
+	dust.position = Vector3(-0.5, 2.1, 0.0)
 	add_child(dust)
 
-	var steam: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.86, 0.90, 0.92, 0.20), 22)
+	# Pipe valve steam hiss: 180 PC / ~36 Mobile Lite
+	var steam: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.86, 0.90, 0.92, 0.20), 180)
 	steam.position = Vector3(-3.2, 3.72, -4.32)
 	add_child(steam)
+
+	# Teal data micro-sparks orbiting the ML Workbench hologram: 90 PC / ~18 Mobile Lite
+	var data_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(0.7, 0.4, 0.5), Color(0.25, 0.95, 0.80, 0.85), 90, Vector3(0.0, 0.08, 0.0), 0.05, 0.16, Vector2(0.05, 0.05), 2.4)
+	data_sparks.position = Vector3(-4.07, 1.62, -2.41)
+	add_child(data_sparks)

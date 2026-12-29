@@ -540,5 +540,391 @@
       },
       "end": { "id": "end", "type": "end" }
     }
+  },
+  {
+    "id": "pelabuhan-manifest",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Half these shipping ledgers have blank cells, and two crates are logged at ten thousand tons. Someone unloaded raw noise straight onto the pier.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "surprised",
+        "text": "Worse, Hinel. Look at the twin outflow pipes under the dock. Validation data is spilling back into the intake manifold.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Data leakage. That explains why the harbor logs claim 99 percent accuracy while half the cranes drop their loads. Let's seal all three Leakage Valves along the pier.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "unlock-codex", "codexId": "data-cleaning" },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "pelabuhan-dock-audit",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "All three valves are shut tight. The outflow water is running clean teal again, and our split checks show zero contamination.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Good. Clean inputs, clean scalers, honest timestamps. Now our numbers actually mean something when the next shipment rolls in.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "That moss-covered archway on the east pier just cleared its mist. Looks like the trail leads straight into Hutan Keputusan.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "set-flag", "key": "story.bab2.complete", "value": true },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "hutan-root-tablet",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "Brass gears woven straight into living oak trunks. Every fork in this glade has a glowing lantern measuring how cleanly a path separates the crowd.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Three Decision Shrines ahead are spinning red. Their splits have high Gini impurity, and the eastern canopy is overgrown with unpruned branches.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Then we tune the Root Split, the Entropy Branch, and the Max-Depth Pruning Lock. Keep the tree shallow enough to generalize.",
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "hutan-ensemble-shrine",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "All three Condition Lanterns are running pure teal. Look up at the Mother Tree, Hinel. Three crystal canopies are voting in sync.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "A Random Forest. Even if one gust rattles a single branch, the ensemble keeps its footing and cancels the variance.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "The east bridge just opened up toward the mountain ridges. Next stop is Puncak Gradien.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "unlock-codex", "codexId": "random-forest" },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": { "kind": "set-flag", "key": "story.bab3.complete", "value": true },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "puncak-basin-note",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "This hollow looks low from down inside, until you glance up at the east ridge and realize how much lower the true valley drops.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Classic local minimum trap. Our crosswind gusts are also pushing steps past the ridge whenever the learning rate spikes.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Let's lock all three gyro pylons: damp the step size, spin up the momentum flywheel, and engage the L2 ridge stabilizer.",
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "puncak-observatory-summit",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Observatory telemetry locked. Smooth convergence with zero overshoot, even in peak mountain gusts.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "Look through the south-east pass from up here. Smoke stacks, red furnace light, and iron walls built right into the cliff.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "That's Benteng Besi. Bob warned us about what those deep furnaces do to signal gradients. Let's head down.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "unlock-codex", "codexId": "regularization-l2" },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": { "kind": "set-flag", "key": "story.bab4.complete", "value": true },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "benteng-wanted-wall",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "The Authority nailed five scorched WANTED: DEAD OR ALIVE posters right onto the furnace control wall. Every single bounty is for an open-knowledge Machine Learning pioneer.",
+        "next": "c1"
+      },
+      "c1": {
+        "id": "c1",
+        "type": "choice",
+        "prompt": "Which WANTED poster do you inspect?",
+        "options": [
+          { "id": "opt-ng", "label": "1. ANDREW NG (50,000 Scrap)", "next": "p_ng" },
+          { "id": "opt-lecun", "label": "2. YANN LECUN (65,000 Scrap)", "next": "p_lecun" },
+          { "id": "opt-hinton", "label": "3. GEOFFREY HINTON (75,000 Scrap)", "next": "p_hinton" },
+          { "id": "opt-bengio", "label": "4. YOSHUA BENGIO (60,000 Scrap)", "next": "p_bengio" },
+          { "id": "opt-feifei", "label": "5. FEI-FEI LI (70,000 Scrap)", "next": "p_feifei" },
+          { "id": "opt-leave", "label": "Step away from the wall", "next": "a_codex" }
+        ]
+      },
+      "p_ng": {
+        "id": "p_ng",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "WANTED DEAD OR ALIVE: ANDREW NG ('The Course-Architect'), Bounty 50,000 Scrap. Charge: teaching unauthorized citizens Gradient Descent, diagnostics, and practical ML iteration in broad daylight.",
+        "next": "c1"
+      },
+      "p_lecun": {
+        "id": "p_lecun",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "WANTED DEAD OR ALIVE: YANN LECUN ('The Convolutionist'), Bounty 65,000 Scrap. Charge: smuggling Convolutional Neural Network blueprints and self-supervised vision ideas past the Iron Gate.",
+        "next": "c1"
+      },
+      "p_hinton": {
+        "id": "p_hinton",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "surprised",
+        "text": "WANTED DEAD OR ALIVE: GEOFFREY HINTON ('The Backprop Phantom'), Bounty 75,000 Scrap. Charge: reviving backpropagation across deep hidden layers and refusing to let neural weights stay shallow.",
+        "next": "c1"
+      },
+      "p_bengio": {
+        "id": "p_bengio",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "WANTED DEAD OR ALIVE: YOSHUA BENGIO ('The Sequence Weaver'), Bounty 60,000 Scrap. Charge: exposing Vanishing Gradients and mapping neural attention pathways across deep sequence vaults.",
+        "next": "c1"
+      },
+      "p_feifei": {
+        "id": "p_feifei",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "WANTED DEAD OR ALIVE: FEI-FEI LI ('The Vision Curator'), Bounty 70,000 Scrap. Charge: building ImageNet, proving clean large-scale data beats biased Authority archives every single time.",
+        "next": "c1"
+      },
+      "a_codex": {
+        "id": "a_codex",
+        "type": "action",
+        "action": { "kind": "unlock-codex", "codexId": "systemic-bias" },
+        "next": "l_out"
+      },
+      "l_out": {
+        "id": "l_out",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "No wonder Bob walked out on this citadel. They lock up anyone who teaches people how their black boxes actually work. Let's reverse-propagate the three furnace layers: Layer 3, then Layer 2, then Layer 1.",
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "benteng-furnace-core",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "All three furnace layers synced backward cleanly. Gradients reached Layer 1 intact, and the biased authority override just tripped offline.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Look past the eastern sea gate. The whole sky above the ocean is twisting into a violet spiral.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Pusat Frontal. Everything we learned from the workshop to these furnaces comes down to what waits inside that vortex.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "set-flag", "key": "story.bab5.complete", "value": true },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
+  },
+  {
+    "id": "pusat-final-vortex",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "All three Synthesis Resonators are locked. The magenta pull overhead is breaking apart against our teal calibration field.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "So that's what the Negative Frontal really is. Every citizen who forced themselves to memorize yesterday's noise until they broke under a single unseen morning.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "We don't beat burnout by building a rigid machine that never makes a mistake. We beat it by leaving room to generalize, adapt, and keep learning.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Singularity Core harmonized. All eight regions of HINEL now report steady validation readings. Ready to head back to the workshop whenever you are, Hinel.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": { "kind": "set-flag", "key": "story.finale.complete", "value": true },
+        "next": "end"
+      },
+      "end": { "id": "end", "type": "end" }
+    }
   }
 ]

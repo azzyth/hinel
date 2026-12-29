@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/zones/pelabuhan_data.gd" id="1_pelabuhan"]
+
+[node name="PelabuhanData" type="Node3D"]
+script = ExtResource("1_pelabuhan")

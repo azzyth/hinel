@@ -30,6 +30,7 @@ static func validate_all() -> Array[String]:
 	_check_duplicate_ids(db.syntax_fragments, "syntax", errors)
 	_check_duplicate_ids(db.items, "item", errors)
 	_check_duplicate_ids(db.codex, "codex", errors)
+	_check_duplicate_ids(db.zones, "zone", errors)
 
 	# Validate characters & art asset paths if non-empty
 	for c_var: Variant in db.characters:
@@ -127,7 +128,63 @@ static func validate_all() -> Array[String]:
 			if not db.codex_by_id.has(cid):
 				errors.append("enemy '%s': unknown reward codex '%s'" % [eid, cid])
 
+	# Validate 8-zone World Map graph, atmosphere profiles, portals, spawn tags & unlock flags
+	if db.zones.is_empty():
+		errors.append("zones.json: must define world zones")
+	for z_var: Variant in db.zones:
+		var z: Dictionary = z_var as Dictionary
+		var zid: String = str(z.get("id", ""))
+		if str(z.get("name", "")).is_empty():
+			errors.append("zone '%s': missing name" % zid)
+		var atmo_path: String = str(z.get("atmosphere_profile_path", ""))
+		if atmo_path.is_empty() or not FileAccess.file_exists(atmo_path):
+			errors.append("zone '%s': missing atmosphere_profile_path '%s'" % [zid, atmo_path])
+		var scene_path: String = str(z.get("scene_path", ""))
+		if scene_path.is_empty():
+			errors.append("zone '%s': missing scene_path" % zid)
+		elif bool(z.get("implemented", false)) and not FileAccess.file_exists(scene_path):
+			errors.append("zone '%s': implemented scene_path missing '%s'" % [zid, scene_path])
+		var uflag: String = str(z.get("unlock_flag", ""))
+		if not uflag.is_empty() and not _is_valid_flag_name(uflag):
+			errors.append("zone '%s': invalid unlock_flag format '%s'" % [zid, uflag])
+		var cflag: String = str(z.get("completed_flag", ""))
+		if not cflag.is_empty() and not _is_valid_flag_name(cflag):
+			errors.append("zone '%s': invalid completed_flag format '%s'" % [zid, cflag])
+		var spawns: Array = z.get("spawns", [])
+		var def_spawn: String = str(z.get("default_spawn", "default"))
+		if not spawns.has(def_spawn):
+			errors.append("zone '%s': default_spawn '%s' not listed in spawns" % [zid, def_spawn])
+		for npc_var: Variant in z.get("npcs", []):
+			var npc_id: String = str(npc_var)
+			if not db.characters_by_id.has(npc_id):
+				errors.append("zone '%s': unknown npc '%s'" % [zid, npc_id])
+		for en_var: Variant in z.get("enemies", []):
+			var en_id: String = str(en_var)
+			if not db.enemies_by_id.has(en_id):
+				errors.append("zone '%s': unknown enemy '%s'" % [zid, en_id])
+		for p_var: Variant in z.get("portals", []):
+			var p: Dictionary = p_var as Dictionary
+			var pid: String = str(p.get("id", ""))
+			var tzone: String = str(p.get("target_zone", ""))
+			var tspawn: String = str(p.get("target_spawn", ""))
+			if not db.zones_by_id.has(tzone):
+				errors.append("zone '%s' portal '%s': broken target_zone '%s'" % [zid, pid, tzone])
+			else:
+				var tz: Dictionary = db.zones_by_id[tzone] as Dictionary
+				var tz_spawns: Array = tz.get("spawns", [])
+				if tspawn.is_empty() or not tz_spawns.has(tspawn):
+					errors.append("zone '%s' portal '%s': unknown target_spawn '%s' in '%s'" % [zid, pid, tspawn, tzone])
+			var pflag: String = str(p.get("unlock_flag", ""))
+			if not pflag.is_empty() and not _is_valid_flag_name(pflag):
+				errors.append("zone '%s' portal '%s': invalid unlock_flag '%s'" % [zid, pid, pflag])
+
 	return errors
+
+
+static func _is_valid_flag_name(flag_name: String) -> bool:
+	if flag_name.is_empty() or flag_name.contains(" "):
+		return false
+	return flag_name.contains(".")
 
 
 static func _check_duplicate_ids(entries: Array, label: String, errors: Array[String]) -> void:

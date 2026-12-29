@@ -1,8 +1,9 @@
 class_name WorldRoot
 extends Node3D
 
-## Orchestrates the 3D HD-2D world: loads/swaps the 3 zones, positions Hinel & HINEL-0,
-## coordinates camera bounds & trauma shake, and hands off seamlessly to ArenaController during combat.
+## Orchestrates the 3D HD-2D world: data-driven 8-zone loader (zones.json), spawn_id placement,
+## BiomeAtmosphereManager transitions & dynamic mood, camera bounds & trauma shake,
+## and seamless handoff to ArenaController during combat.
 
 signal zone_loaded(zone_title: String, zone_subtitle: String)
 signal prompt_updated(text: String)
@@ -52,29 +53,61 @@ func set_world_input_locked(locked: bool) -> void:
 		player.input_locked = locked
 
 
-func load_zone(target_zone_id: String, spawn_tag: String = "default") -> void:
+func load_zone(target_zone_id: String, spawn_id: String = "default") -> void:
+	var canonical_id: String = GameState.db.resolve_zone_id(target_zone_id)
+	var zone_meta: Dictionary = GameState.db.get_zone(canonical_id)
+	var scene_path: String = str(zone_meta.get("scene_path", "res://world/zones/bengkel_hinel.tscn"))
+	var implemented: bool = bool(zone_meta.get("implemented", true))
+
+	if not implemented or not ResourceLoader.exists(scene_path):
+		var zname: String = str(zone_meta.get("name", canonical_id))
+		var chap: String = str(zone_meta.get("chapter", "upcoming chapter"))
+		GameState.emit_notice("%s (%s) is still under construction." % [zname, chap])
+		return
+
+	var atmo_mgr: Node = get_node_or_null("/root/BiomeAtmosphereManager")
+	var atmo_path: String = str(zone_meta.get("atmosphere_profile_path", ""))
+	var profile: BiomeAtmosphereProfile = null
+	if atmo_mgr != null and atmo_mgr.has_method("load_profile"):
+		profile = atmo_mgr.call("load_profile", atmo_path) as BiomeAtmosphereProfile
+
+	var is_transition: bool = current_zone != null and is_instance_valid(current_zone)
+	if is_transition and atmo_mgr != null and profile != null and atmo_mgr.has_method("play_transition_flash"):
+		atmo_mgr.call("play_transition_flash", profile, str(zone_meta.get("name", canonical_id)))
+
 	if player != null:
 		player.clear_nearby_props()
 	if current_zone != null and is_instance_valid(current_zone):
 		current_zone.queue_free()
 		current_zone = null
 
-	var next_zone: ZoneBase = null
-	match target_zone_id:
-		"distrik-kuningan":
-			next_zone = (load("res://world/zones/distrik_kuningan.tscn") as PackedScene).instantiate() as ZoneBase
-		"ruang-mental":
-			next_zone = (load("res://world/zones/ruang_mental.tscn") as PackedScene).instantiate() as ZoneBase
-		_:
-			next_zone = (load("res://world/zones/bengkel_hinel.tscn") as PackedScene).instantiate() as ZoneBase
-			target_zone_id = "bengkel-hinel"
+	var packed: PackedScene = load(scene_path) as PackedScene
+	if packed == null:
+		push_error("[WorldRoot] Failed to load zone scene: %s" % scene_path)
+		return
 
+	var next_zone: ZoneBase = packed.instantiate() as ZoneBase
 	_zone_holder.add_child(next_zone)
 	current_zone = next_zone
-	GameState.zone_id = target_zone_id
 
-	var spawn_pos: Vector3 = next_zone.get_spawn_position(spawn_tag)
-	if spawn_tag == "saved":
+	# Sync metadata from zones.json so scene titles/subtitles remain 100% data-driven
+	next_zone.zone_id = canonical_id
+	if not str(zone_meta.get("name", "")).is_empty():
+		next_zone.zone_title = str(zone_meta.get("name", next_zone.zone_title))
+	if not str(zone_meta.get("subtitle", "")).is_empty():
+		next_zone.zone_subtitle = str(zone_meta.get("subtitle", next_zone.zone_subtitle))
+
+	var resolved_spawn: String = spawn_id
+	if resolved_spawn.is_empty():
+		resolved_spawn = str(zone_meta.get("default_spawn", "default"))
+
+	GameState.zone_id = canonical_id
+	if resolved_spawn != "saved":
+		GameState.spawn_id = resolved_spawn
+	GameState.mark_zone_discovered(canonical_id)
+
+	var spawn_pos: Vector3 = next_zone.get_spawn_position(resolved_spawn)
+	if resolved_spawn == "saved":
 		spawn_pos = GameState.player_pos
 	player.global_position = spawn_pos + Vector3(0.0, 0.1, 0.0)
 	player.velocity = Vector3.ZERO
@@ -82,11 +115,15 @@ func load_zone(target_zone_id: String, spawn_tag: String = "default") -> void:
 	camera_rig.bounds_xz = next_zone.camera_bounds_xz
 	camera_rig.in_combat_framing = false
 	camera_rig.snap_to_target()
-	if PlatformGraphics != null:
+
+	# Apply Per-Zone Dynamic Atmosphere Profile + Wind Engine + Dual-Tier Graphics scaling
+	if atmo_mgr != null and profile != null and atmo_mgr.has_method("apply_zone_atmosphere"):
+		atmo_mgr.call("apply_zone_atmosphere", profile, next_zone, is_transition)
+	elif PlatformGraphics != null:
 		PlatformGraphics.apply_to_scene_root(self)
 
-	# Offline-first auto-save + background cloud push on zone transitions during active play
-	if spawn_tag != "default" and spawn_tag != "saved" and DisplayServer.get_name() != "headless":
+	# Offline-first auto-save + background cloud push on interactive zone transitions
+	if is_transition and resolved_spawn != "saved" and DisplayServer.get_name() != "headless":
 		GameState.save_game(true)
 
 	zone_loaded.emit(next_zone.zone_title, next_zone.zone_subtitle)

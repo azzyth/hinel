@@ -133,3 +133,5 @@ func activate() -> void:
 			GameState.begin_battle(target_id)
 		"codex":
 			GameState.codex_requested.emit()
+		"custom":
+			pass

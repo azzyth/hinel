@@ -1,0 +1,340 @@
+[
+  {
+    "id": "bengkel_hinel",
+    "legacy_id": "bengkel-hinel",
+    "name": "Bengkel HINEL",
+    "subtitle": "Hinel Danka's Workshop · ML Workbench & Calibration Hub",
+    "chapter": "Chapter 1 · Hub",
+    "ml_topic": "Generalization, Datasets & Cortex Calibration",
+    "scene_path": "res://world/zones/bengkel_hinel.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/bengkel_hinel.tres",
+    "biome_badge": "Amber Atelier",
+    "badge_color": "#FFD24A",
+    "unlock_flag": "",
+    "completed_flag": "story.bab1.intro-seen",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.145, 0.255],
+    "default_spawn": "default",
+    "spawns": ["default", "from_district"],
+    "npcs": ["automaton"],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "to-district",
+        "label": "Distrik Kuningan",
+        "target_zone": "distrik_kuningan",
+        "target_spawn": "from_workshop",
+        "unlock_flag": ""
+      }
+    ]
+  },
+  {
+    "id": "distrik_kuningan",
+    "legacy_id": "distrik-kuningan",
+    "name": "Distrik Kuningan",
+    "subtitle": "Steampunk-Neon Metropolis · Marta's Stall, Bob & Steam Railway",
+    "chapter": "Chapter 1 · Hub",
+    "ml_topic": "Scrap Economy, Burnout Lore & Regional Transit",
+    "scene_path": "res://world/zones/distrik_kuningan.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/distrik_kuningan.tres",
+    "biome_badge": "Neon Brass City",
+    "badge_color": "#22FFE5",
+    "unlock_flag": "",
+    "completed_flag": "story.bab1.complete",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.33, 0.32],
+    "default_spawn": "default",
+    "spawns": ["default", "from_workshop", "from_mental", "from_pelabuhan", "from_puncak"],
+    "npcs": ["bob-the-slayer", "shopkeeper-marta", "citizen-burnout"],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-workshop",
+        "label": "Bengkel HINEL",
+        "target_zone": "bengkel_hinel",
+        "target_spawn": "from_district",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-mental",
+        "label": "Ruang Mental Cellar",
+        "target_zone": "ruang_mental",
+        "target_spawn": "from_district",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-pelabuhan",
+        "label": "South Railway · Pelabuhan Data",
+        "target_zone": "pelabuhan_data",
+        "target_spawn": "from_district",
+        "unlock_flag": "story.bab1.complete"
+      },
+      {
+        "id": "to-puncak",
+        "label": "North Railway · Puncak Gradien",
+        "target_zone": "puncak_gradien",
+        "target_spawn": "from_district",
+        "unlock_flag": "story.bab3.complete"
+      }
+    ]
+  },
+  {
+    "id": "ruang_mental",
+    "legacy_id": "ruang-mental",
+    "name": "Ruang Mental",
+    "subtitle": "Violet Chalk Abyss · Negative Frontal Manifestations",
+    "chapter": "Chapter 1 · Dungeon",
+    "ml_topic": "Overfitting, Underfitting & Distribution Shift",
+    "scene_path": "res://world/zones/ruang_mental.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/ruang_mental.tres",
+    "biome_badge": "Violet Void",
+    "badge_color": "#C44DFF",
+    "unlock_flag": "",
+    "completed_flag": "story.bab1.complete",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.50, 0.51],
+    "default_spawn": "default",
+    "spawns": ["default", "from_district", "from_hutan"],
+    "npcs": [],
+    "enemies": ["scrap-hound", "nf-syntax", "nf-shifter"],
+    "portals": [
+      {
+        "id": "back-district",
+        "label": "Distrik Kuningan",
+        "target_zone": "distrik_kuningan",
+        "target_spawn": "from_mental",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-hutan-secret",
+        "label": "Root Conduit · Hutan Keputusan",
+        "target_zone": "hutan_keputusan",
+        "target_spawn": "from_mental",
+        "unlock_flag": "story.bab2.complete"
+      }
+    ]
+  },
+  {
+    "id": "pelabuhan_data",
+    "legacy_id": "pelabuhan-data",
+    "name": "Pelabuhan Data",
+    "subtitle": "Coastal Teal Mist · Cargo Docks & Leakage Valves",
+    "chapter": "Chapter 2",
+    "ml_topic": "Data Cleaning, Missing Values, Outliers & Data Leakage",
+    "scene_path": "res://world/zones/pelabuhan_data.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/pelabuhan_data.tres",
+    "biome_badge": "Coastal Teal Mist",
+    "badge_color": "#3FBF9F",
+    "unlock_flag": "story.bab1.complete",
+    "completed_flag": "story.bab2.complete",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.27, 0.70],
+    "default_spawn": "default",
+    "spawns": ["default", "from_district", "from_hutan"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-district",
+        "label": "Distrik Kuningan Station",
+        "target_zone": "distrik_kuningan",
+        "target_spawn": "from_pelabuhan",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-hutan",
+        "label": "Forest Trail · Hutan Keputusan",
+        "target_zone": "hutan_keputusan",
+        "target_spawn": "from_pelabuhan",
+        "unlock_flag": "story.bab2.complete"
+      }
+    ]
+  },
+  {
+    "id": "hutan_keputusan",
+    "legacy_id": "hutan-keputusan",
+    "name": "Hutan Keputusan",
+    "subtitle": "Emerald Clockwork Forest · Root Gate & Binary Crossroads",
+    "chapter": "Chapter 3",
+    "ml_topic": "Decision Trees, Gini/Entropy Splits, Pruning & Random Forest",
+    "scene_path": "res://world/zones/hutan_keputusan.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/hutan_keputusan.tres",
+    "biome_badge": "Emerald Wind Forest",
+    "badge_color": "#4FE09B",
+    "unlock_flag": "story.bab2.complete",
+    "completed_flag": "story.bab3.complete",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.59, 0.79],
+    "default_spawn": "default",
+    "spawns": ["default", "from_pelabuhan", "from_mental", "from_puncak", "from_benteng"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-pelabuhan",
+        "label": "Pelabuhan Data",
+        "target_zone": "pelabuhan_data",
+        "target_spawn": "from_hutan",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-mental-secret",
+        "label": "Abyss Conduit · Ruang Mental",
+        "target_zone": "ruang_mental",
+        "target_spawn": "from_hutan",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-puncak",
+        "label": "East Bridge · Puncak Gradien",
+        "target_zone": "puncak_gradien",
+        "target_spawn": "from_hutan",
+        "unlock_flag": "story.bab3.complete"
+      },
+      {
+        "id": "to-benteng",
+        "label": "Iron Rail · Benteng Besi",
+        "target_zone": "benteng_besi",
+        "target_spawn": "from_hutan",
+        "unlock_flag": "story.bab4.complete"
+      }
+    ]
+  },
+  {
+    "id": "puncak_gradien",
+    "legacy_id": "puncak-gradien",
+    "name": "Puncak Gradien",
+    "subtitle": "Alpine Sunset Contours · Wind Shear & Brass Observatory",
+    "chapter": "Chapter 4",
+    "ml_topic": "Gradient Descent, Learning Rate, Momentum & Local Minima",
+    "scene_path": "res://world/zones/puncak_gradien.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/puncak_gradien.tres",
+    "biome_badge": "Alpine Sunset",
+    "badge_color": "#F5B78A",
+    "unlock_flag": "story.bab3.complete",
+    "completed_flag": "story.bab4.complete",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.675, 0.30],
+    "default_spawn": "default",
+    "spawns": ["default", "from_district", "from_hutan", "from_benteng", "from_pusat"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-district",
+        "label": "Distrik Kuningan Express",
+        "target_zone": "distrik_kuningan",
+        "target_spawn": "from_puncak",
+        "unlock_flag": ""
+      },
+      {
+        "id": "back-hutan",
+        "label": "Hutan Keputusan",
+        "target_zone": "hutan_keputusan",
+        "target_spawn": "from_puncak",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-benteng",
+        "label": "Mountain Descent · Benteng Besi",
+        "target_zone": "benteng_besi",
+        "target_spawn": "from_puncak",
+        "unlock_flag": "story.bab4.complete"
+      },
+      {
+        "id": "to-pusat",
+        "label": "Singularity Rift · Pusat Frontal",
+        "target_zone": "pusat_frontal",
+        "target_spawn": "from_puncak",
+        "unlock_flag": "story.bab5.complete"
+      }
+    ]
+  },
+  {
+    "id": "benteng_besi",
+    "legacy_id": "benteng-besi",
+    "name": "Benteng Besi",
+    "subtitle": "Iron Furnace Citadel · Hidden Layers & Authority Control",
+    "chapter": "Chapter 5",
+    "ml_topic": "Neural Networks, Backpropagation, Vanishing Gradients & Bias",
+    "scene_path": "res://world/zones/benteng_besi.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/benteng_besi.tres",
+    "biome_badge": "Iron Forge",
+    "badge_color": "#FF5428",
+    "unlock_flag": "story.bab4.complete",
+    "completed_flag": "story.bab5.complete",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.835, 0.62],
+    "default_spawn": "default",
+    "spawns": ["default", "from_hutan", "from_puncak", "from_pusat"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-hutan",
+        "label": "Hutan Keputusan",
+        "target_zone": "hutan_keputusan",
+        "target_spawn": "from_benteng",
+        "unlock_flag": ""
+      },
+      {
+        "id": "back-puncak",
+        "label": "Puncak Gradien",
+        "target_zone": "puncak_gradien",
+        "target_spawn": "from_benteng",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-pusat",
+        "label": "Sea Rift · Pusat Frontal",
+        "target_zone": "pusat_frontal",
+        "target_spawn": "from_benteng",
+        "unlock_flag": "story.bab5.complete"
+      }
+    ]
+  },
+  {
+    "id": "pusat_frontal",
+    "legacy_id": "pusat-frontal",
+    "name": "Pusat Frontal",
+    "subtitle": "Cosmic Singularity Vortex · Origin of Burnout",
+    "chapter": "Finale",
+    "ml_topic": "Grand Synthesis — Generalization vs Memorization",
+    "scene_path": "res://world/zones/pusat_frontal.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/pusat_frontal.tres",
+    "biome_badge": "Cosmic Vortex",
+    "badge_color": "#EA4CFF",
+    "unlock_flag": "story.bab5.complete",
+    "completed_flag": "story.finale.complete",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.855, 0.24],
+    "default_spawn": "default",
+    "spawns": ["default", "from_puncak", "from_benteng"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-puncak",
+        "label": "Puncak Gradien",
+        "target_zone": "puncak_gradien",
+        "target_spawn": "from_pusat",
+        "unlock_flag": ""
+      },
+      {
+        "id": "back-benteng",
+        "label": "Benteng Besi",
+        "target_zone": "benteng_besi",
+        "target_spawn": "from_pusat",
+        "unlock_flag": ""
+      }
+    ]
+  }
+]

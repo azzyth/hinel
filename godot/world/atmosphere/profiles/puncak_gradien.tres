@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BiomeAtmosphereProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/atmosphere/biome_atmosphere_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+zone_id = "puncak_gradien"
+preset_name = "alpine_sunset_shear"
+sky_top_color = Color(0.118, 0.302, 0.482, 1)
+sky_horizon_color = Color(0.961, 0.718, 0.541, 1)
+sky_ground_color = Color(0.22, 0.26, 0.34, 1)
+ambient_light_color = Color(0.44, 0.50, 0.66, 1)
+ambient_light_energy = 0.72
+sun_color = Color(1, 0.78, 0.52, 1)
+sun_energy = 1.25
+sun_rotation_deg = Vector3(-20, -58, 0)
+fog_enabled = true
+fog_light_color = Color(0.56, 0.66, 0.80, 1)
+fog_density = 0.010
+fog_aerial_perspective = 0.68
+volumetric_fog_density = 0.016
+volumetric_fog_albedo = Color(0.76, 0.80, 0.90, 1)
+volumetric_fog_emission = Color(0.08, 0.09, 0.12, 1)
+volumetric_fog_anisotropy = 0.48
+glow_intensity = 0.62
+glow_bloom = 0.22
+glow_hdr_threshold = 1.08
+adjustment_brightness = 1.04
+adjustment_contrast = 1.12
+adjustment_saturation = 1.10
+color_tint = Color(1, 0.95, 0.90, 1)
+wind_direction = Vector2(0.96, -0.25)
+wind_strength = 1.50
+wind_gust_frequency = 1.30
+wind_gust_amplitude = 0.55
+biome_wetness = 0.15
+god_ray_color = Color(1, 0.82, 0.62, 1)
+god_ray_opacity = 0.32
+god_ray_angle = Vector3(12, 0, -52)
+particle_preset_id = "alpine_sunset_shear"
+ambience_bus_track = "alpine_wind"
+transition_tint = Color(0.16, 0.24, 0.38, 1)
+transition_style = "alpine_mist"

@@ -18,7 +18,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if GameState and GameState.reduce_flash:
+	var gs: Node = get_node_or_null("/root/GameState")
+	if gs != null and bool(gs.get("reduce_flash")):
 		light_energy = base_energy
 		return
 	_t += delta * flicker_speed

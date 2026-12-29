@@ -1,23 +1,30 @@
-# HINEL (`v1.20`)
+# HINEL (`v1.30`)
 
-![Version](https://img.shields.io/badge/Version-v1.20-brightgreen)
+![Version](https://img.shields.io/badge/Version-v1.30-brightgreen)
 [![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
 ![GDScript](https://img.shields.io/badge/GDScript-2.0-355570)
-![Forward+](https://img.shields.io/badge/Renderer-Forward%2B%203D-C9A227)
+![Cross-Platform](https://img.shields.io/badge/Platform-PC%20Forward%2B%20%7C%20Android%20Mobile-C9A227)
 [![Legacy Web](https://img.shields.io/badge/Legacy%20Web-v0.10%20React%20%2F%20TS-3178C6?logo=typescript&logoColor=white)](#legacy-web-prototype-v010)
 
 **H**ighly **I**ntegrated **N**eural **E**xplicit **L**ife is a steampunk 3D action RPG built in Godot 4.8 about teaching an automaton to learn from noisy data. You play as **Hinel Danka**, a young mechanic in the Brass District, training his brass automaton **HINEL-0** to generalize to unseen patterns while confronting **Negative Frontals**, entities born from human burnout and blind optimization.
 
-Current version: `v1.20` (Godot 4.8 3D Overhaul). The original browser prototype (`v0.10` in React + TypeScript) is preserved alongside it in `src/` as a reference.
+Current version: `v1.30` (Single-Codebase Dual-Tier PC GPU + Android Mobile, 8-Region Dynamic Biome World). The original browser prototype (`v0.10` in React + TypeScript) is preserved alongside it in `src/` as a reference.
 
 ## What's inside right now
 
-- **Three Interconnected 3D Zones (Chapter 1: Beep Bop):** Explore *Bengkel HINEL* (your workshop and ML workbench), *Distrik Kuningan* (dusk cobblestone square, Bob the Slayer, Marta's Brass Stall, and the Exhausted Draftsman), and *Ruang Mental* (an inverted void arena housing Scrap Hound, Syntax, and Shifter).
-- **Stylized 3D Cel-Shaded Characters & Animated 3D Portraits:** Articulated 3D character rigs with 3-step cel shading, inverted-hull ink outlines, stepped 10 FPS boss motion, and `.glb` auto-swap support (`godot/assets/models/<name>.glb`). Dialogue boxes, the Title Screen, and the Character Gallery use 3D-baked animated expression sprite sheets (6 expressions: `neutral`, `smile`, `sad`, `worried`, `determined`, `surprised`, with idle blinking and talking frames).
-- **Real-Time Combat + Tactical Slow-Mo ML Workbench (`0.1x`):** Move and dodge telegraphed waves in real time as Hinel while commanding HINEL-0 to strike or shield. Drop into `0.1x` Tactical Slow-Mo at any moment to inspect live decision boundaries or K-Means clusters, tune Learning Rate and Regularization, switch between Prototype and Logistic Regression, and cast unlocked syntax (`split_bersih()`, `early_stop()`, `keys_of_regression()`). Amber waves test seen training data; teal waves test unseen validation data.
-- **Diegetic Proximity Interaction & Riveted Steampunk HUD:** Approaching interactive props triggers a soft Fresnel rim highlight and a screen-clamped `[E]` floating prompt pill. The HUD tracks HINEL-0 HP, Compute (with smooth tweened bars), and a live Cortex Status LED (grey untrained, teal balanced, blinking crimson overfit).
-- **Dual-Tier Cross-Platform Graphics (`PlatformGraphics`):** Single codebase supporting PC GPU tiers (`PC Ultra`, `PC High`) and lightweight Mobile tiers (`Mobile Balanced`, `Mobile Lite`, plus `Simulate Mobile Mode` in the Pause Menu) via runtime `WorldEnvironment`, particle/LOD scaling, and a global `is_mobile_tier` shader fallback.
-- **Storytelling & Study Tools:** Scrollable Dialogue Backlog (`[H]`), *Hinel's Notebook* ML Codex (`[N]`) with unlocked formulas and lab notes, Marta's Scrap Shop, and an Insight Research Tree.
+- **8 Interconnected 3D Regions & Dynamic Biome Atmosphere Engine (`zones.json` + `[M]` World Map):**
+  1. *Bengkel HINEL* (Warm Amber Atelier, sunlit valley window, diagonal god-rays, ML Workbench)
+  2. *Distrik Kuningan* (Steampunk-Neon Metropolis, wet puddle reflections, cyan/magenta/amber neon signage, night drizzle, Marta's Stall, Bob the Slayer, Steam Railway Hub)
+  3. *Ruang Mental* (Violet Chalk Abyss, Kaanul energy tiles, floating void debris, Scrap Hound, Syntax & Shifter)
+  4. *Pelabuhan Data* (Coastal Teal Mist, wind-driven ocean & reactive data-leakage caustics, Ironclad Steamer, Rotating Lighthouse, 3-Valve *Leakage Valves* puzzle)
+  5. *Hutan Keputusan* (*Indivisible*-inspired Emerald Clockwork Forest, dappled sunlight, 7 diagonal god-rays, swirling falling leaves, 850+ wind grass & wildflowers, 3-Node *Binary Split* puzzle & Mother Tree Ensemble Shrine)
+  6. *Puncak Gradien* (Crisp Alpine Sunset & Wind Shear, snow-capped contour loss landscape, Brass Observatory, Local Minimum Basin vs Global Minimum Gyro-Pylons)
+  7. *Benteng Besi* (Iron Furnace Citadel, molten grates, patrol searchlights, rising embers + ash, strict Reverse-Order *Backpropagation* puzzle `3 -> 2 -> 1`, and the **5 "WANTED: DEAD OR ALIVE" ML Pioneers Poster Wall** featuring Andrew Ng, Yann LeCun, Geoffrey Hinton, Yoshua Bengio & Fei-Fei Li)
+  8. *Pusat Frontal* (Finale Cosmic Singularity Vortex with real-time animated spiral sky shader, orbital crystal shards, dimensional lightning, and 3 *Grand Synthesis* Resonators)
+- **Stylized 3D Cel-Shaded Characters & Animated 3D Portraits:** Articulated 3D character rigs with 3-step cel shading, inverted-hull ink outlines, stepped 10 FPS boss motion, `.glb` auto-swap support (`godot/assets/models/<name>.glb`), and 3D-baked 6-expression animated portrait sheets across Dialogue, Title Screen, and Gallery.
+- **Real-Time Combat + Tactical Slow-Mo ML Workbench (`0.1x`):** Move and dodge telegraphed waves in real time as Hinel while commanding HINEL-0 to strike or shield. Drop into `0.1x` Tactical Slow-Mo to inspect live decision boundaries or K-Means clusters, tune Learning Rate and Regularization, switch models, and cast syntax (`split_bersih()`, `early_stop()`, `keys_of_regression()`).
+- **Android-Ready Dual-Tier Architecture & Cross-Progression:** Pre-configured `godot/export_presets.cfg` (`Android` ARM64/ARMv7 + `Windows Desktop`, `*.json` packed, ETC2/ASTC VRAM compression, Sensor Landscape, `TouchControlsUI` Virtual Thumbstick + Slow-Mo toggle + safe-area HUD) and automatic GitHub Actions Android Debug APK builds (`.github/workflows/android-apk.yml`). Cross-save via `SaveManager` v4 (`current_zone_id` + `spawn_id` + SHA-256 checksum), offline `HINEL4:` Transfer Codes, or Supabase `CloudSyncManager`.
+- **Storytelling & Study Tools:** Illustrated World Map & Fast Travel (`[M]`), Scrollable Dialogue Backlog (`[H]`), *Hinel's Notebook* ML Codex (`[N]`, 15 entries), Marta's Scrap Shop, and Insight Research Tree.
 
 ## Play on PC (Godot 4.8)
 
@@ -45,15 +52,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bake-portraits.ps1
 
 | Action | Keys / Mouse |
 |---|---|
-| Move | `W A S D` or Arrow keys |
+| Move | `W A S D` or Arrow keys (Virtual Thumbstick on Android) |
 | Dash (i-frames) | `Space` |
 | Interact / Advance dialogue | `E` / `Enter` / `Left-Click` |
 | Command HINEL-0 Strike | `J` / `Left-Click` (in combat) |
 | Command HINEL-0 Shield | `K` (hold in combat) |
 | Tactical Slow-Mo ML Workbench | `Tab` / `Right-Click` (in combat) |
+| World Map & Fast Travel (8 Regions) | `M` |
 | Hinel's Notebook (ML Codex) | `N` |
 | Dialogue Backlog | `H` |
-| Pause / Graphics Settings | `Esc` |
+| Pause / Graphics & Mobile Settings | `Esc` |
+
+## Android Testing (APK Download or Local Export)
+
+1. **Direct GitHub Actions APK:** Open the **Actions** tab on GitHub -> **Build Android Debug APK (Godot 4.8)** -> download the `HINEL-v1.30-android-debug-apk` artifact and install on Android.
+2. **Local Godot 4.8 Export:** Open `godot/project.godot` -> `Project -> Export -> Android` (pre-configured in `godot/export_presets.cfg` with ARM64/ARMv7, Mobile Vulkan renderer, ETC2/ASTC compression, Sensor Landscape, and `*.json` data packing). See [`docs/09-cross-platform-build.md`](docs/09-cross-platform-build.md).
 
 ## Legacy Web Prototype (`v0.10`)
 
@@ -100,4 +113,4 @@ Project versioning follows: `0.10` baseline -> `+1.00` major (`1.10`) -> `+0.10`
 - `v0.10`: Original React/TypeScript web prototype (Chapter 1 turn-based slice).
 - `v1.10`: Full migration to Godot 4.8 Forward+ 3D, real-time + Slow-Mo ML combat, procedural PBR zones, and articulated cel-shaded 3D characters.
 - `v1.20`: 3D-baked animated expression portraits across all UI, full humanized prose pass, diegetic proximity interaction, riveted Steampunk HUD with Cortex LED, Dual-Tier `PlatformGraphics` (PC GPU + Mobile Lite), adaptive `TouchControlsUI` + safe-area HUD, and Cross-Progression (`SaveManager` v4 with SHA-256 checksum, Supabase `CloudSyncManager`, and offline `HINEL4:` Transfer Codes).
-- **Up next:** Chapter 2 (*Data Leakage & Validation Integrity*) and custom Blender `.glb` character imports. See [`docs/09-cross-platform-build.md`](docs/09-cross-platform-build.md) for Windows & Android export instructions.
+- `v1.30`: Complete 8-Region World of HINEL (`bengkel_hinel`, `distrik_kuningan`, `ruang_mental`, `pelabuhan_data`, `hutan_keputusan`, `puncak_gradien`, `benteng_besi` + 5 WANTED ML Pioneers Wall, `pusat_frontal` Finale), Dynamic `BiomeAtmosphereManager` + Wind Engine + 10 biome shaders, Illustrated World Map & Fast Travel (`[M]`), and Android-ready export preset + GitHub Actions Debug APK builder. See [`docs/08-world-map-spec.md`](docs/08-world-map-spec.md) and [`docs/09-cross-platform-build.md`](docs/09-cross-platform-build.md).

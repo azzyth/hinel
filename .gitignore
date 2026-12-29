@@ -4,9 +4,14 @@ dist/
 coverage/
 *.local
 
-# Godot 4 local cache & overrides
+# Godot 4 local cache, builds & keystores
 godot/.godot/
 godot/override.cfg
+build/
+*.apk
+*.aab
+*.keystore
+*.jks
 *.tmp
 
 # OS & local agent state

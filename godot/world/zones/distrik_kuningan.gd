@@ -11,7 +11,7 @@ var _gear_small: MeshInstance3D = null
 
 
 func _ready() -> void:
-	zone_id = "distrik-kuningan"
+	zone_id = "distrik_kuningan"
 	zone_title = "Brass District"
 	zone_subtitle = "Distrik Kuningan · Dusk Alleys, Marta's Stall & The Eastern Cellar"
 	camera_bounds_xz = Rect2(-8.2, -4.5, 16.4, 7.2)
@@ -19,6 +19,8 @@ func _ready() -> void:
 		"default": Vector3(-9.5, 0.0, 1.5),
 		"from_workshop": Vector3(-10.2, 0.0, 1.5),
 		"from_mental": Vector3(9.8, 0.0, 0.6),
+		"from_pelabuhan": Vector3(6.4, 0.0, 5.6),
+		"from_puncak": Vector3(-6.0, 0.0, 5.6),
 	}
 
 	setup_steampunk_environment(
@@ -32,7 +34,7 @@ func _ready() -> void:
 		Vector3(-34.0, -40.0, 0.0)
 	)
 
-	var cobble_mat: Material = ProceduralMaterials.cobblestone()
+	var cobble_mat: Material = ProceduralMaterials.neon_wet_surface(0.7)
 	var brick_mat: Material = ProceduralMaterials.brick_wall(0.95, Color(0.26, 0.14, 0.11), Color(0.19, 0.10, 0.09))
 	var brick_alt: Material = ProceduralMaterials.brick_wall(0.95, Color(0.22, 0.13, 0.13), Color(0.16, 0.09, 0.10))
 	var brass_mat: Material = ProceduralMaterials.brushed_brass()
@@ -75,7 +77,7 @@ func _ready() -> void:
 	back_door.position = Vector3(-13.15, 0.0, 1.5)
 	back_door.rotation_degrees = Vector3(0.0, 180.0, 0.0)
 	add_child(back_door)
-	add_interactable(Vector3(-11.7, 0.0, 1.5), "back-workshop", "Bengkel HINEL", "zone", "bengkel-hinel", {}, "from_district", 1.95, back_door, Vector3(-12.5, 2.35, 1.5))
+	add_interactable(Vector3(-11.7, 0.0, 1.5), "back-workshop", "Bengkel HINEL", "zone", "bengkel_hinel", {}, "from_district", 1.95, back_door, Vector3(-12.5, 2.35, 1.5))
 
 	# 2. Bob the Slayer (3D articulated rig in north-west alley corner + stacked crates)
 	var bob: NpcBillboard = NpcBillboard.new()
@@ -110,12 +112,51 @@ func _ready() -> void:
 
 	# 5. Eastern Cellar Archway -> Mind Realm (Ruang Mental)
 	var cellar_root: Node3D = _build_cellar_archway(Vector3(12.6, 0.0, 0.6), iron_mat, brass_mat, void_glass)
-	add_interactable(Vector3(11.1, 0.0, 0.6), "to-mental", "Mind Realm Cellar", "zone", "ruang-mental", {}, "from_district", 1.95, cellar_root, Vector3(12.0, 2.65, 0.6))
+	add_interactable(Vector3(11.1, 0.0, 0.6), "to-mental", "Mind Realm Cellar", "zone", "ruang_mental", {}, "from_district", 1.95, cellar_root, Vector3(12.0, 2.65, 0.6))
 
-	# Atmospheric dusk dust motes & cellar void mist
-	var motes: GPUParticles3D = SteampunkProps.build_dust_motes_particles(Vector3(11.0, 2.2, 6.0), Color(1.0, 0.82, 0.52, 0.32), 48)
-	motes.position = Vector3(0.0, 2.2, 0.0)
-	add_child(motes)
+	# === BIOME ATMOSPHERE: Steampunk-Neon Metropolis ===
+	# Neon vacuum-tube signage: cyan/mint over Marta's stall, amber on the main street, magenta/violet in Bob's alley
+	add_child(BiomeVfx.build_neon_signboard(Vector3(1.6, 4.3, -7.05), Vector2(3.0, 0.9), Color(0.133, 1.0, 0.898)))
+	add_child(BiomeVfx.build_neon_signboard(Vector3(6.8, 5.0, -7.05), Vector2(2.4, 0.8), Color(0.247, 0.749, 0.624)))
+	add_child(BiomeVfx.build_neon_signboard(Vector3(10.2, 3.6, -7.05), Vector2(2.2, 0.75), Color(1.0, 0.722, 0.2)))
+	add_child(BiomeVfx.build_neon_signboard(Vector3(-6.4, 3.9, -7.05), Vector2(2.6, 0.85), Color(1.0, 0.18, 0.576)))
+	add_child(BiomeVfx.build_neon_signboard(Vector3(-1.95, 4.4, -9.32), Vector2(2.0, 0.7), Color(0.608, 0.231, 1.0)))
+	# Cyan neon cone wash through the volumetric fog over the plaza
+	add_child(BiomeVfx.build_god_ray_shaft(Vector3(1.6, 2.2, -5.0), 1.8, 4.8, Vector3(10.0, 0.0, -8.0), Color(0.133, 0.96, 0.88), 0.22))
+	add_child(BiomeVfx.build_god_ray_shaft(Vector3(-6.4, 2.0, -5.4), 1.5, 4.4, Vector3(8.0, 0.0, 10.0), Color(1.0, 0.18, 0.58), 0.20))
+
+	# South Steam Railway gate (Pelabuhan Data, unlocks after Chapter 1) & North Express platform
+	var rail_gate: Node3D = BiomeVfx.build_neon_signboard(Vector3(6.4, 2.6, 7.4), Vector2(2.4, 0.6), Color(1.0, 0.722, 0.2), Vector3(0.0, 180.0, 0.0), false)
+	add_child(rail_gate)
+	add_interactable(Vector3(6.4, 0.0, 6.4), "to-pelabuhan", "South Railway: Pelabuhan Data", "zone", "pelabuhan_data", {"kind": "flag", "key": "story.bab1.complete"}, "from_district", 1.85, rail_gate, Vector3(6.4, 3.2, 7.2))
+	var north_gate: Node3D = BiomeVfx.build_neon_signboard(Vector3(-6.0, 2.6, 7.4), Vector2(2.4, 0.6), Color(0.133, 1.0, 0.898), Vector3(0.0, 180.0, 0.0), false)
+	add_child(north_gate)
+	add_interactable(Vector3(-6.0, 0.0, 6.4), "to-puncak", "North Express: Puncak Gradien", "zone", "puncak_gradien", {"kind": "flag", "key": "story.bab3.complete"}, "from_district", 1.85, north_gate, Vector3(-6.0, 3.2, 7.2))
+
+	# === DUAL-TIER GPU PARTICLES (PC Ultra counts; scaled to 0.75x / 0.35x / 0.20x per tier) ===
+	# Neon dust & electric embers: 600 PC
+	var neon_dust: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(12.0, 2.6, 6.5), Color(0.25, 1.0, 0.92, 0.55), 300, Vector3(0.05, 0.04, 0.0), 0.04, 0.14, Vector2(0.07, 0.07), 6.0)
+	neon_dust.position = Vector3(0.0, 2.4, 0.0)
+	add_child(neon_dust)
+	var magenta_embers: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(12.0, 2.6, 6.5), Color(1.0, 0.25, 0.62, 0.55), 300, Vector3(0.05, 0.05, 0.0), 0.04, 0.14, Vector2(0.07, 0.07), 6.0)
+	magenta_embers.position = Vector3(0.0, 2.4, 0.0)
+	add_child(magenta_embers)
+
+	# Light urban drizzle slanting with the night wind: 800 PC
+	var drizzle: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(13.0, 0.5, 8.0), Color(0.72, 0.86, 1.0, 0.32), 800, Vector3(1.4, -9.0, -0.6), 2.0, 3.2, Vector2(0.025, 0.42), 1.2, true, false, true)
+	drizzle.position = Vector3(0.0, 7.5, 0.0)
+	add_child(drizzle)
+
+	# Street steam vents from gutters: 250 PC split across 2 grates
+	for vpos: Vector3 in [Vector3(-4.6, 0.05, 1.2), Vector3(8.2, 0.05, 3.6)]:
+		var vent: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.78, 0.84, 0.95, 0.24), 125)
+		vent.position = vpos
+		add_child(vent)
+
+	# Burnout aura smoke curling around the Exhausted Draftsman: 120 PC
+	var burnout: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(0.7, 0.9, 0.7), Color(0.42, 0.18, 0.62, 0.45), 120, Vector3(0.0, 0.18, 0.0), 0.05, 0.2, Vector2(0.28, 0.28), 2.6, false)
+	burnout.position = Vector3(4.2, 1.1, 4.1)
+	add_child(burnout)
 
 	var void_motes: GPUParticles3D = SteampunkProps.build_dust_motes_particles(Vector3(1.8, 1.6, 2.2), Color(0.76, 0.32, 0.96, 0.52), 28)
 	void_motes.position = Vector3(11.6, 1.5, 0.6)

@@ -6,7 +6,7 @@ extends RefCounted
 ## last_platform, SHA-256 checksum), timestamp conflict comparison, and gzip+Base64 Transfer Codes.
 
 const SAVE_VERSION: int = 4
-const GAME_VERSION: String = "1.20"
+const GAME_VERSION: String = "1.30"
 const DEFAULT_SAVE_PATH: String = "user://hinel_save.json"
 const TRANSFER_PREFIX: String = "HINEL4:"
 
@@ -38,7 +38,49 @@ static func detect_platform_label() -> String:
 	return "pc"
 
 
+static func normalize_zone_id(raw_id: String) -> String:
+	var key: String = raw_id.strip_edges()
+	var legacy_map: Dictionary = {
+		"workshop-hub": "bengkel_hinel",
+		"city-district": "distrik_kuningan",
+		"mind-dungeon": "ruang_mental",
+		"bengkel-hinel": "bengkel_hinel",
+		"distrik-kuningan": "distrik_kuningan",
+		"ruang-mental": "ruang_mental",
+		"pelabuhan-data": "pelabuhan_data",
+		"hutan-keputusan": "hutan_keputusan",
+		"puncak-gradien": "puncak_gradien",
+		"benteng-besi": "benteng_besi",
+		"pusat-frontal": "pusat_frontal",
+	}
+	if legacy_map.has(key):
+		return str(legacy_map[key])
+	if key.is_empty():
+		return "bengkel_hinel"
+	return key.replace("-", "_")
+
+
 static func compute_state_checksum(data: Dictionary) -> String:
+	var zid: String = normalize_zone_id(str(data.get("current_zone_id", data.get("zone_id", "bengkel_hinel"))))
+	var core: Dictionary = {
+		"player": data.get("player", {}),
+		"robot": data.get("robot", {}),
+		"defeated_enemy_ids": data.get("defeated_enemy_ids", []),
+		"zone_id": zid,
+		"current_zone_id": zid,
+		"spawn_id": str(data.get("spawn_id", "default")),
+		"discovered_zones": data.get("discovered_zones", [zid]),
+		"player_pos": data.get("player_pos", [0.0, 0.0, 0.0]),
+		"unlocked_codex": data.get("unlocked_codex", []),
+		"seed": int(data.get("seed", 1)),
+	}
+	var normalized: Variant = JSON.parse_string(JSON.stringify(core, "", true))
+	var canonical: String = JSON.stringify(normalized, "", true)
+	return canonical.sha256_text()
+
+
+static func compute_legacy_checksum(data: Dictionary) -> String:
+	## Pre-v1.30 v4 checksum layout (kept so existing saves still load and get upgraded).
 	var core: Dictionary = {
 		"player": data.get("player", {}),
 		"robot": data.get("robot", {}),
@@ -49,8 +91,7 @@ static func compute_state_checksum(data: Dictionary) -> String:
 		"seed": int(data.get("seed", 1)),
 	}
 	var normalized: Variant = JSON.parse_string(JSON.stringify(core, "", true))
-	var canonical: String = JSON.stringify(normalized, "", true)
-	return canonical.sha256_text()
+	return JSON.stringify(normalized, "", true).sha256_text()
 
 
 static func verify_checksum(data: Dictionary) -> bool:
@@ -74,6 +115,15 @@ static func to_save_data(state: Dictionary, existing_uuid: String = "", platform
 		uuid = generate_uuid()
 
 	var plat: String = platform_override if not platform_override.is_empty() else detect_platform_label()
+	var zid: String = normalize_zone_id(str(state.get("current_zone_id", state.get("zone_id", "bengkel_hinel"))))
+	var disc_raw: Array = state.get("discovered_zones", [zid])
+	var disc: Array = []
+	for dz_var: Variant in disc_raw:
+		var n_dz: String = normalize_zone_id(str(dz_var))
+		if not disc.has(n_dz):
+			disc.append(n_dz)
+	if not disc.has(zid):
+		disc.append(zid)
 	var data: Dictionary = {
 		"version": SAVE_VERSION,
 		"game_version": GAME_VERSION,
@@ -81,7 +131,10 @@ static func to_save_data(state: Dictionary, existing_uuid: String = "", platform
 		"player": state.get("player", {}).duplicate(true),
 		"robot": state.get("robot", {}).duplicate(true),
 		"defeated_enemy_ids": state.get("defeated_enemy_ids", []).duplicate(true),
-		"zone_id": str(state.get("zone_id", "bengkel-hinel")),
+		"zone_id": zid,
+		"current_zone_id": zid,
+		"spawn_id": str(state.get("spawn_id", "default")),
+		"discovered_zones": disc,
 		"player_pos": state.get("player_pos", [0.0, 0.0, 0.0]).duplicate(true),
 		"unlocked_codex": state.get("unlocked_codex", []).duplicate(true),
 		"seed": int(state.get("seed", 1)),
@@ -121,16 +174,16 @@ static func migrate_save(raw: Variant) -> Dictionary:
 				data["version"] = 2
 			2:
 				# Legacy web v2 -> Godot 3D v3
-				var room_id: String = str(data.get("roomId", data.get("zone_id", "bengkel-hinel")))
-				var zone_map: Dictionary = {
-					"workshop-hub": "bengkel-hinel",
-					"city-district": "distrik-kuningan",
-					"mind-dungeon": "ruang-mental",
-				}
-				data["zone_id"] = str(zone_map.get(room_id, room_id))
+				var room_id: String = str(data.get("roomId", data.get("zone_id", "bengkel_hinel")))
+				data["zone_id"] = normalize_zone_id(room_id)
+				data["current_zone_id"] = data["zone_id"]
 				data["game_version"] = GAME_VERSION
 				if not data.has("player_pos"):
 					data["player_pos"] = [0.0, 0.0, 0.0]
+				if not data.has("spawn_id"):
+					data["spawn_id"] = "default"
+				if not data.has("discovered_zones"):
+					data["discovered_zones"] = [data["zone_id"]]
 				if not data.has("unlocked_codex"):
 					data["unlocked_codex"] = ["generalization"]
 				if data.has("defeatedEnemyIds") and not data.has("defeated_enemy_ids"):
@@ -148,8 +201,15 @@ static func migrate_save(raw: Variant) -> Dictionary:
 				ver = 3
 				data["version"] = 3
 			3:
-				# v3 -> v4: attach cross-progression sync_meta + SHA-256 checksum
+				# v3 -> v4: normalize zone_id, attach spawn_id/discovered_zones + sync_meta + SHA-256 checksum
 				var ts: int = int(data.get("saved_at", int(Time.get_unix_time_from_system())))
+				var zid3: String = normalize_zone_id(str(data.get("current_zone_id", data.get("zone_id", "bengkel_hinel"))))
+				data["zone_id"] = zid3
+				data["current_zone_id"] = zid3
+				if not data.has("spawn_id"):
+					data["spawn_id"] = "default"
+				if not data.has("discovered_zones"):
+					data["discovered_zones"] = [zid3]
 				data["game_version"] = GAME_VERSION
 				data["sync_meta"] = {
 					"save_uuid": generate_uuid(),
@@ -168,7 +228,19 @@ static func migrate_save(raw: Variant) -> Dictionary:
 	if not validate_save_shape(data):
 		return {}
 	if not verify_checksum(data):
-		return {}
+		# Upgrade legacy-layout v4 saves (hyphen zone ids, no spawn/discovery fields) in place
+		var meta_l: Dictionary = data["sync_meta"] as Dictionary
+		if str(meta_l.get("checksum", "")) != compute_legacy_checksum(data):
+			return {}
+		var zid4: String = normalize_zone_id(str(data.get("zone_id", "bengkel_hinel")))
+		data["zone_id"] = zid4
+		data["current_zone_id"] = zid4
+		if not data.has("spawn_id"):
+			data["spawn_id"] = "default"
+		if not data.has("discovered_zones"):
+			data["discovered_zones"] = [zid4]
+		meta_l["checksum"] = compute_state_checksum(data)
+		data["sync_meta"] = meta_l
 	return data
 
 
@@ -197,7 +269,8 @@ static func summarize_save(data: Dictionary) -> Dictionary:
 	var p: Dictionary = data.get("player", {}) as Dictionary
 	var m: Dictionary = data.get("sync_meta", {}) as Dictionary
 	return {
-		"zone_id": str(data.get("zone_id", "bengkel-hinel")),
+		"zone_id": normalize_zone_id(str(data.get("current_zone_id", data.get("zone_id", "bengkel_hinel")))),
+		"spawn_id": str(data.get("spawn_id", "default")),
 		"level": int(p.get("level", 1)),
 		"scrap": int(p.get("scrap", 0)),
 		"updated_at_unix": int(m.get("updated_at_unix", int(data.get("saved_at", 0)))),

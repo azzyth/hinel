@@ -21,7 +21,9 @@ var db: ContentDB = ContentDB.new()
 var player: Dictionary = {}
 var robot: Dictionary = {}
 var defeated_enemy_ids: Array = []
-var zone_id: String = "bengkel-hinel"
+var zone_id: String = "bengkel_hinel"
+var spawn_id: String = "default"
+var discovered_zones: Array = ["bengkel_hinel"]
 var player_pos: Vector3 = Vector3.ZERO
 var unlocked_codex: Array = ["generalization"]
 var seed_val: int = 1
@@ -55,7 +57,9 @@ func reset_runtime_state(new_seed: int) -> void:
 	player = CortexState.create_initial_player()
 	robot = CortexState.create_initial_robot()
 	defeated_enemy_ids = []
-	zone_id = "bengkel-hinel"
+	zone_id = "bengkel_hinel"
+	spawn_id = "default"
+	discovered_zones = ["bengkel_hinel"]
 	player_pos = Vector3(0.0, 0.0, 2.0)
 	unlocked_codex = ["generalization"]
 	last_saved_at = 0
@@ -68,7 +72,33 @@ func reset_runtime_state(new_seed: int) -> void:
 
 func new_game() -> void:
 	reset_runtime_state(_fresh_seed())
-	zone_requested.emit("bengkel-hinel", "default")
+	zone_requested.emit("bengkel_hinel", "default")
+
+
+func mark_zone_discovered(raw_zone_id: String) -> void:
+	var zid: String = db.resolve_zone_id(raw_zone_id)
+	if not discovered_zones.has(zid):
+		discovered_zones.append(zid)
+		state_changed.emit()
+
+
+func is_zone_discovered(raw_zone_id: String) -> bool:
+	var zid: String = db.resolve_zone_id(raw_zone_id)
+	return discovered_zones.has(zid)
+
+
+func is_zone_unlocked(zone_dict: Dictionary) -> bool:
+	var uflag: String = str(zone_dict.get("unlock_flag", ""))
+	if uflag.is_empty():
+		return true
+	return bool(get_flag(uflag, false))
+
+
+func is_zone_completed(zone_dict: Dictionary) -> bool:
+	var cflag: String = str(zone_dict.get("completed_flag", ""))
+	if cflag.is_empty():
+		return false
+	return bool(get_flag(cflag, false))
 
 
 func to_state_dict() -> Dictionary:
@@ -77,6 +107,9 @@ func to_state_dict() -> Dictionary:
 		"robot": robot,
 		"defeated_enemy_ids": defeated_enemy_ids,
 		"zone_id": zone_id,
+		"current_zone_id": zone_id,
+		"spawn_id": spawn_id,
+		"discovered_zones": discovered_zones,
 		"player_pos": [player_pos.x, player_pos.y, player_pos.z],
 		"unlocked_codex": unlocked_codex,
 		"seed": seed_val,
@@ -110,7 +143,11 @@ func apply_save_dict(data: Dictionary, persist_locally: bool = false) -> bool:
 	player = valid.get("player", CortexState.create_initial_player())
 	robot = valid.get("robot", CortexState.create_initial_robot())
 	defeated_enemy_ids = valid.get("defeated_enemy_ids", [])
-	zone_id = str(valid.get("zone_id", "bengkel-hinel"))
+	zone_id = db.resolve_zone_id(str(valid.get("current_zone_id", valid.get("zone_id", "bengkel_hinel"))))
+	spawn_id = str(valid.get("spawn_id", "default"))
+	discovered_zones = valid.get("discovered_zones", [zone_id]).duplicate(true)
+	if not discovered_zones.has(zone_id):
+		discovered_zones.append(zone_id)
 	var pos_arr: Array = valid.get("player_pos", [0.0, 0.0, 2.0])
 	if pos_arr.size() >= 3:
 		player_pos = Vector3(float(pos_arr[0]), float(pos_arr[1]), float(pos_arr[2]))

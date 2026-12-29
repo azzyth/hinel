@@ -8,6 +8,7 @@ extends Control
 ## - Screen-space clamped Floating Prompt Pill projected via Camera3D.unproject_position()
 
 signal notebook_clicked
+signal world_map_clicked
 signal backlog_clicked
 signal gallery_clicked
 signal sync_clicked
@@ -16,6 +17,10 @@ signal title_clicked
 var _zone_lbl: Label = null
 var _chapter_lbl: Label = null
 var _stats_lbl: Label = null
+var _map_btn: Button = null
+var _nb_btn: Button = null
+var _bl_btn: Button = null
+var _menu_btn: Button = null
 var _top_margin: MarginContainer = null
 var _hp_bar: ProgressBar = null
 var _hp_lbl: Label = null
@@ -112,20 +117,25 @@ func _ready() -> void:
 	_stats_lbl.add_theme_font_size_override("font_size", 14)
 	rh.add_child(_stats_lbl)
 
-	var nb_btn: Button = Button.new()
-	nb_btn.text = "Notebook [N]"
-	nb_btn.pressed.connect(func() -> void: notebook_clicked.emit())
-	rh.add_child(nb_btn)
+	_map_btn = Button.new()
+	_map_btn.text = "Map [M]"
+	_map_btn.pressed.connect(func() -> void: world_map_clicked.emit())
+	rh.add_child(_map_btn)
 
-	var bl_btn: Button = Button.new()
-	bl_btn.text = "Log [H]"
-	bl_btn.pressed.connect(func() -> void: backlog_clicked.emit())
-	rh.add_child(bl_btn)
+	_nb_btn = Button.new()
+	_nb_btn.text = "Notebook [N]"
+	_nb_btn.pressed.connect(func() -> void: notebook_clicked.emit())
+	rh.add_child(_nb_btn)
 
-	var menu_btn: Button = Button.new()
-	menu_btn.text = "Menu [Esc]"
-	menu_btn.pressed.connect(toggle_pause_menu)
-	rh.add_child(menu_btn)
+	_bl_btn = Button.new()
+	_bl_btn.text = "Log [H]"
+	_bl_btn.pressed.connect(func() -> void: backlog_clicked.emit())
+	rh.add_child(_bl_btn)
+
+	_menu_btn = Button.new()
+	_menu_btn.text = "Menu [Esc]"
+	_menu_btn.pressed.connect(toggle_pause_menu)
+	rh.add_child(_menu_btn)
 
 	# Boss bar (top-center during combat)
 	_boss_panel = SteampunkPanel.new()
@@ -456,6 +466,19 @@ func _apply_safe_area_and_mobile_layout() -> void:
 
 	if _bl_panel != null:
 		var mobile_ui: bool = PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode()
+		var btn_min_h: float = 46.0 if mobile_ui else 0.0
+		if _map_btn != null:
+			_map_btn.text = "Map" if mobile_ui else "Map [M]"
+			_map_btn.custom_minimum_size = Vector2(56.0 if mobile_ui else 0.0, btn_min_h)
+		if _nb_btn != null:
+			_nb_btn.text = "Notes" if mobile_ui else "Notebook [N]"
+			_nb_btn.custom_minimum_size = Vector2(64.0 if mobile_ui else 0.0, btn_min_h)
+		if _bl_btn != null:
+			_bl_btn.text = "Log" if mobile_ui else "Log [H]"
+			_bl_btn.custom_minimum_size = Vector2(52.0 if mobile_ui else 0.0, btn_min_h)
+		if _menu_btn != null:
+			_menu_btn.text = "Menu" if mobile_ui else "Menu [Esc]"
+			_menu_btn.custom_minimum_size = Vector2(62.0 if mobile_ui else 0.0, btn_min_h)
 		if mobile_ui:
 			# Shift HINEL-0 status plate cleanly under top-left banner so bottom-left thumbstick has full room
 			_bl_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)

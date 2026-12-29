@@ -9,10 +9,10 @@
 Rebuild HINEL in **Godot 4.8 Standard (GDScript)** inside `godot/` (Major Update **v1.10**) as an **HD-2D / 2.5D linear semi-open world RPG** combining **real-time 3D action + tactical slow-mo ML combat**, **three-layer ML learning**, and **full English VN-grade storytelling** covering the complete Chapter 1 ("Beep Bop") vertical slice.
 
 ## Next Step
-Cross-Platform & Cross-Progression Phase 7 (Steps 1–4) is 100% complete! Ready to commit & push to `origin/main` or begin Chapter 2 (*Data Leakage & Validation Integrity*).
+Dynamic Biome Atmosphere & World Building **Phase 8 (Steps 1–6 — All 8/8 World of HINEL Regions)** is 100% complete and verified! Ready to live-playtest, capture Forward+ GPU screenshots (`zone_shots.tscn`), or commit & push v1.30 to `https://github.com/azzyth/hinel`.
 
 ## Current Phase
-Phase 7 (Cross-Platform PC GPU + Mobile Lite & Cross-Progression) — complete (Steps 1–4 verified)
+Phase 8 (Dynamic Biome Atmosphere, Particle VFX & 8-Zone World Building) — COMPLETE (All 8/8 zones verified)
 
 ## Phases
 
