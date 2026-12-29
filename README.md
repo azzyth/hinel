@@ -1,6 +1,6 @@
-# HINEL (`v1.30`)
+# HINEL (`v1.31`)
 
-![Version](https://img.shields.io/badge/Version-v1.30-brightgreen)
+![Version](https://img.shields.io/badge/Version-v1.31-brightgreen)
 [![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
 ![GDScript](https://img.shields.io/badge/GDScript-2.0-355570)
 ![Cross-Platform](https://img.shields.io/badge/Platform-PC%20Forward%2B%20%7C%20Android%20Mobile-C9A227)
@@ -8,7 +8,7 @@
 
 **H**ighly **I**ntegrated **N**eural **E**xplicit **L**ife is a steampunk 3D action RPG built in Godot 4.8 about teaching an automaton to learn from noisy data. You play as **Hinel Danka**, a young mechanic in the Brass District, training his brass automaton **HINEL-0** to generalize to unseen patterns while confronting **Negative Frontals**, entities born from human burnout and blind optimization.
 
-Current version: `v1.30` (Single-Codebase Dual-Tier PC GPU + Android Mobile, 8-Region Dynamic Biome World). The original browser prototype (`v0.10` in React + TypeScript) is preserved alongside it in `src/` as a reference.
+Current version: `v1.31` (Single-Codebase Dual-Tier PC GPU + Android Mobile, 8-Region Live 3D Miniature Map & Dynamic Biome World). The original browser prototype (`v0.10` in React + TypeScript) is preserved alongside it in `src/` as a reference.
 
 ## What's inside right now
 
@@ -65,7 +65,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bake-portraits.ps1
 
 ## Android Testing (APK Download or Local Export)
 
-1. **Direct GitHub Actions APK:** Open the **Actions** tab on GitHub -> **Build Android Debug APK (Godot 4.8)** -> download the `HINEL-v1.30-android-debug-apk` artifact and install on Android.
+1. **Direct GitHub Actions APK:** Open the **Actions** tab on GitHub -> **Build Android Debug APK (Godot 4.8)** -> download the `HINEL-v1.31-android-debug-apk` artifact and install on Android.
 2. **Local Godot 4.8 Export:** Open `godot/project.godot` -> `Project -> Export -> Android` (pre-configured in `godot/export_presets.cfg` with ARM64/ARMv7, Mobile Vulkan renderer, ETC2/ASTC compression, Sensor Landscape, and `*.json` data packing). See [`docs/09-cross-platform-build.md`](docs/09-cross-platform-build.md).
 
 ## Legacy Web Prototype (`v0.10`)
@@ -113,4 +113,5 @@ Project versioning follows: `0.10` baseline -> `+1.00` major (`1.10`) -> `+0.10`
 - `v0.10`: Original React/TypeScript web prototype (Chapter 1 turn-based slice).
 - `v1.10`: Full migration to Godot 4.8 Forward+ 3D, real-time + Slow-Mo ML combat, procedural PBR zones, and articulated cel-shaded 3D characters.
 - `v1.20`: 3D-baked animated expression portraits across all UI, full humanized prose pass, diegetic proximity interaction, riveted Steampunk HUD with Cortex LED, Dual-Tier `PlatformGraphics` (PC GPU + Mobile Lite), adaptive `TouchControlsUI` + safe-area HUD, and Cross-Progression (`SaveManager` v4 with SHA-256 checksum, Supabase `CloudSyncManager`, and offline `HINEL4:` Transfer Codes).
-- `v1.30`: Complete 8-Region World of HINEL (`bengkel_hinel`, `distrik_kuningan`, `ruang_mental`, `pelabuhan_data`, `hutan_keputusan`, `puncak_gradien`, `benteng_besi` + 5 WANTED ML Pioneers Wall, `pusat_frontal` Finale), Dynamic `BiomeAtmosphereManager` + Wind Engine + 10 biome shaders, Illustrated World Map & Fast Travel (`[M]`), and Android-ready export preset + GitHub Actions Debug APK builder. See [`docs/08-world-map-spec.md`](docs/08-world-map-spec.md) and [`docs/09-cross-platform-build.md`](docs/09-cross-platform-build.md).
+- `v1.30`: Complete 8-Region World of HINEL (`bengkel_hinel`, `distrik_kuningan`, `ruang_mental`, `pelabuhan_data`, `hutan_keputusan`, `puncak_gradien`, `benteng_besi` + 5 WANTED ML Pioneers Wall, `pusat_frontal` Finale), Dynamic `BiomeAtmosphereManager` + Wind Engine + 10 biome shaders, World Map & Fast Travel (`[M]`), and Android-ready export preset + GitHub Actions Debug APK builder.
+- `v1.31`: Replaced static AI map image with a live 3D Miniature Diorama Map (`WorldMapDiorama3D` inside `SubViewport`, built 100% from HINEL's 3D procedural props & shaders) and added Developer Access password unlock inside the World Map (`[M]`) so developers can jump straight to any of the 8 zones during testing. See [`docs/08-world-map-spec.md`](docs/08-world-map-spec.md) and [`docs/09-cross-platform-build.md`](docs/09-cross-platform-build.md).

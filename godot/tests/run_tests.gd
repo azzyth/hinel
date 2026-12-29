@@ -101,7 +101,7 @@ func test_save_migrations() -> bool:
 	}
 	var migrated: Dictionary = SaveManager.migrate_save(v1)
 	assert_eq(int(migrated.get("version", 0)), SaveManager.SAVE_VERSION, "v1 migrated to v4")
-	assert_eq(str(migrated.get("game_version", "")), "1.30", "game version stamped 1.30")
+	assert_eq(str(migrated.get("game_version", "")), "1.31", "game version stamped 1.31")
 	assert_eq(int((migrated.get("player", {}) as Dictionary).get("insight", -1)), 0, "v1->v2 adds insight")
 	assert_eq(str(migrated.get("zone_id", "")), "distrik_kuningan", "v2->v3 maps city-district to distrik_kuningan")
 	assert_true(SaveManager.verify_checksum(migrated), "v3->v4 attaches valid SHA-256 checksum")
@@ -350,6 +350,8 @@ func test_world_zones_and_atmosphere() -> bool:
 			implemented += 1
 	assert_eq(implemented, 8, "Step 6 ships all 8/8 World of HINEL zones implemented")
 	assert_eq(ForgeProps.WANTED_PIONEERS.size(), 5, "Benteng Besi features 5 Wanted ML pioneers")
+	assert_true(not FileAccess.file_exists("res://assets/ui/world_map_hinel.jpg"), "No AI-illustrated world map image present")
+	assert_eq(WorldMapDiorama3D.REGION_POSITIONS.size(), 8, "3D World Map Diorama defines all 8 region anchors")
 	var forest: BiomeAtmosphereProfile = load("res://world/atmosphere/profiles/hutan_keputusan.tres") as BiomeAtmosphereProfile
 	var peak: BiomeAtmosphereProfile = load("res://world/atmosphere/profiles/puncak_gradien.tres") as BiomeAtmosphereProfile
 	assert_true(peak.wind_strength > forest.wind_strength, "Puncak Gradien has the strongest wind")

@@ -66,11 +66,19 @@ func _run() -> void:
 	_check(is_equal_approx(BiomeAtmosphereManager.current_wetness, 0.85), "Distrik sets biome_wetness 0.85")
 	_check(GameState.spawn_id == "from_workshop" and GameState.is_zone_discovered("distrik_kuningan"), "Zone load records spawn_id + discovery")
 
-	# World Map overlay opens and closes cleanly (all 8/8 regions live!)
+	# World Map 3D Diorama overlay & Developer Password ("turbo123") unlock test
 	var wm: WorldMapUI = main.get("world_map_ui") as WorldMapUI
 	wm.open_map()
 	await get_tree().process_frame
 	_check(wm.visible and wm._pin_buttons.size() == 8, "World Map shows 8 region pins")
+	_check(wm._diorama != null and wm._map_viewport != null, "World Map renders live 3D SubViewport Diorama")
+	var pusat_zone: Dictionary = GameState.db.get_zone("pusat_frontal")
+	_check(not GameState.is_zone_unlocked(pusat_zone), "Pusat Frontal is locked before Chapter 5 without Dev Mode")
+	_check(not GameState.unlock_dev_mode("wrongpass"), "Wrong developer password rejected")
+	_check(GameState.unlock_dev_mode("turbo123"), "Developer password turbo123 unlocks Dev Mode")
+	_check(GameState.is_zone_unlocked(pusat_zone), "Dev Mode makes locked Pusat Frontal immediately accessible")
+	GameState.lock_dev_mode()
+	_check(not GameState.is_zone_unlocked(pusat_zone), "Locking Dev Mode restores normal progression gates")
 	wm.close_map()
 
 	GameState.zone_requested.emit("ruang-mental", "from_district")
@@ -220,7 +228,7 @@ func _run() -> void:
 	_check(not saved.is_empty(), "Save written to disk")
 	var loaded: Dictionary = SaveManager.load_from_disk(tmp_path)
 	_check(int(loaded.get("version", 0)) == SaveManager.SAVE_VERSION, "Reloaded v4 save valid")
-	_check(str(loaded.get("game_version", "")) == "1.30", "Save preserves v1.30")
+	_check(str(loaded.get("game_version", "")) == "1.31", "Save preserves v1.31")
 	SaveManager.clear_save(tmp_path)
 
 	# 7. Workbench & Shop UI open/close cleanly

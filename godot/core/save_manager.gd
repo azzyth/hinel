@@ -6,7 +6,7 @@ extends RefCounted
 ## last_platform, SHA-256 checksum), timestamp conflict comparison, and gzip+Base64 Transfer Codes.
 
 const SAVE_VERSION: int = 4
-const GAME_VERSION: String = "1.30"
+const GAME_VERSION: String = "1.31"
 const DEFAULT_SAVE_PATH: String = "user://hinel_save.json"
 const TRANSFER_PREFIX: String = "HINEL4:"
 

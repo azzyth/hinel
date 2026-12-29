@@ -1,15 +1,17 @@
 class_name WorldMapUI
 extends Control
 
-## Illustrated World Map & Fast Travel Overlay ([M]) for HINEL.
-## Renders the 8 data-driven regions from zones.json on top of the World of HINEL cartography map,
-## displays Locked / Discovered / Completed / Current badges, biome mood tags, and Fast Travel controls.
+## Live 3D Miniature Diorama World Map & Fast Travel Overlay ([M]) for HINEL.
+## Renders a real-time 3D miniature continent assembled from HINEL's own 3D procedural props & shaders
+## inside an isolated SubViewport (zero AI artwork!), projects interactive region pins onto the 3D
+## landmarks, and includes Developer Password access ("turbo123") to unlock all 8 maps for testing.
 
 signal closed
 
-const MAP_TEXTURE_PATH: String = "res://assets/ui/world_map_hinel.jpg"
-
-var _map_canvas: Control = null
+var _map_viewport: SubViewport = null
+var _map_vp_container: SubViewportContainer = null
+var _diorama: WorldMapDiorama3D = null
+var _pin_overlay: Control = null
 var _pin_buttons: Dictionary = {}
 var _selected_zone_id: String = "bengkel_hinel"
 
@@ -22,6 +24,11 @@ var _sel_routes_lbl: Label = null
 var _travel_btn: Button = null
 var _close_btn: Button = null
 
+var _dev_row: HBoxContainer = null
+var _dev_input: LineEdit = null
+var _dev_btn: Button = null
+var _dev_status_lbl: Label = null
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -31,23 +38,23 @@ func _ready() -> void:
 
 	var backdrop: ColorRect = ColorRect.new()
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	backdrop.color = Color(0.04, 0.03, 0.025, 0.82)
+	backdrop.color = Color(0.04, 0.03, 0.025, 0.84)
 	add_child(backdrop)
 
 	var outer_margin: MarginContainer = MarginContainer.new()
 	outer_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	outer_margin.add_theme_constant_override("margin_left", 32)
-	outer_margin.add_theme_constant_override("margin_right", 32)
-	outer_margin.add_theme_constant_override("margin_top", 26)
-	outer_margin.add_theme_constant_override("margin_bottom", 26)
+	outer_margin.add_theme_constant_override("margin_left", 28)
+	outer_margin.add_theme_constant_override("margin_right", 28)
+	outer_margin.add_theme_constant_override("margin_top", 22)
+	outer_margin.add_theme_constant_override("margin_bottom", 22)
 	add_child(outer_margin)
 
 	var frame: SteampunkPanel = SteampunkPanel.new()
-	frame.content_pad = 16
+	frame.content_pad = 14
 	outer_margin.add_child(frame)
 
 	var root_v: VBoxContainer = VBoxContainer.new()
-	root_v.add_theme_constant_override("separation", 12)
+	root_v.add_theme_constant_override("separation", 10)
 	frame.add_child(root_v)
 
 	# Header bar
@@ -60,84 +67,93 @@ func _ready() -> void:
 	hdr_row.add_child(title_v)
 
 	var title_lbl: Label = Label.new()
-	title_lbl.text = "WORLD OF HINEL — CARTOGRAPHY & STEAM RAILWAY"
+	title_lbl.text = "WORLD OF HINEL — LIVE 3D MINIATURE MAP"
 	title_lbl.add_theme_font_size_override("font_size", 20)
 	title_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS)
 	title_v.add_child(title_lbl)
 
 	var legend_lbl: Label = Label.new()
-	legend_lbl.text = "Gold Ring: Here   ·   Teal Check: Completed   ·   Brass Pin: Unlocked   ·   Iron Lock: Locked"
+	legend_lbl.text = "Gold Beacon: Here   ·   Teal Check: Completed   ·   Brass Pin: Unlocked   ·   Iron Lock: Locked"
 	legend_lbl.add_theme_font_size_override("font_size", 12)
 	legend_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_PARCHMENT_DIM)
 	title_v.add_child(legend_lbl)
 
 	_close_btn = Button.new()
 	_close_btn.text = "Close [M / Esc]"
-	_close_btn.custom_minimum_size = Vector2(130, 40)
+	_close_btn.custom_minimum_size = Vector2(130, 44)
 	_close_btn.pressed.connect(close_map)
 	hdr_row.add_child(_close_btn)
 
-	# Main split: Illustrated Map (left) + Region Inspector (right)
+	# Main split: Live 3D Miniature Diorama (left) + Region Inspector & Dev Unlock (right)
 	var body_row: HBoxContainer = HBoxContainer.new()
 	body_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body_row.add_theme_constant_override("separation", 16)
+	body_row.add_theme_constant_override("separation", 14)
 	root_v.add_child(body_row)
 
 	var map_frame: PanelContainer = PanelContainer.new()
 	map_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	map_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	map_frame.size_flags_stretch_ratio = 2.4
-	map_frame.add_theme_stylebox_override("panel", SteampunkTheme.make_panel_style(Color(0.08, 0.06, 0.05, 1.0), SteampunkTheme.COL_BRASS, 2))
+	map_frame.size_flags_stretch_ratio = 2.35
+	map_frame.add_theme_stylebox_override("panel", SteampunkTheme.make_panel_style(Color(0.05, 0.07, 0.10, 1.0), SteampunkTheme.COL_BRASS, 2))
 	body_row.add_child(map_frame)
 
-	var aspect: AspectRatioContainer = AspectRatioContainer.new()
-	aspect.ratio = 16.0 / 9.0
-	aspect.stretch_mode = AspectRatioContainer.STRETCH_FIT
-	aspect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	aspect.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	map_frame.add_child(aspect)
+	var map_stack: Control = Control.new()
+	map_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	map_stack.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	map_stack.clip_contents = true
+	map_frame.add_child(map_stack)
 
-	_map_canvas = Control.new()
-	_map_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_map_canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	aspect.add_child(_map_canvas)
+	_map_vp_container = SubViewportContainer.new()
+	_map_vp_container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_map_vp_container.stretch = true
+	_map_vp_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_stack.add_child(_map_vp_container)
 
-	var map_tex_rect: TextureRect = TextureRect.new()
-	map_tex_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	map_tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	map_tex_rect.stretch_mode = TextureRect.STRETCH_SCALE
-	if ResourceLoader.exists(MAP_TEXTURE_PATH):
-		map_tex_rect.texture = load(MAP_TEXTURE_PATH) as Texture2D
-	_map_canvas.add_child(map_tex_rect)
+	_map_viewport = SubViewport.new()
+	_map_viewport.name = "WorldMap3DViewport"
+	_map_viewport.own_world_3d = true
+	_map_viewport.transparent_bg = false
+	_map_viewport.size = Vector2i(860, 520)
+	_map_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_map_vp_container.add_child(_map_viewport)
+
+	_diorama = WorldMapDiorama3D.new()
+	_diorama.name = "WorldMapDiorama3D"
+	_map_viewport.add_child(_diorama)
+
+	_pin_overlay = Control.new()
+	_pin_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_pin_overlay.mouse_filter = Control.MOUSE_FILTER_PASS
+	map_stack.add_child(_pin_overlay)
 
 	# Region Inspector Side Panel
 	var side_panel: SteampunkPanel = SteampunkPanel.new()
 	side_panel.content_pad = 14
-	side_panel.custom_minimum_size = Vector2(300, 0)
+	side_panel.custom_minimum_size = Vector2(315, 0)
 	side_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body_row.add_child(side_panel)
 
 	var sv: VBoxContainer = VBoxContainer.new()
-	sv.add_theme_constant_override("separation", 10)
+	sv.add_theme_constant_override("separation", 8)
 	side_panel.add_child(sv)
 
 	_sel_name_lbl = Label.new()
-	_sel_name_lbl.add_theme_font_size_override("font_size", 21)
+	_sel_name_lbl.add_theme_font_size_override("font_size", 20)
 	_sel_name_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS)
 	_sel_name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sv.add_child(_sel_name_lbl)
 
 	_sel_chapter_lbl = Label.new()
-	_sel_chapter_lbl.add_theme_font_size_override("font_size", 13)
+	_sel_chapter_lbl.add_theme_font_size_override("font_size", 12)
 	_sel_chapter_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_PARCHMENT_DIM)
 	sv.add_child(_sel_chapter_lbl)
 
 	_sel_badge_lbl = Label.new()
-	_sel_badge_lbl.add_theme_font_size_override("font_size", 14)
+	_sel_badge_lbl.add_theme_font_size_override("font_size", 13)
 	sv.add_child(_sel_badge_lbl)
 
 	_sel_status_lbl = Label.new()
-	_sel_status_lbl.add_theme_font_size_override("font_size", 13)
+	_sel_status_lbl.add_theme_font_size_override("font_size", 12)
 	_sel_status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sv.add_child(_sel_status_lbl)
 
@@ -145,24 +161,24 @@ func _ready() -> void:
 
 	var topic_hdr: Label = Label.new()
 	topic_hdr.text = "MACHINE LEARNING FOCUS"
-	topic_hdr.add_theme_font_size_override("font_size", 12)
+	topic_hdr.add_theme_font_size_override("font_size", 11)
 	topic_hdr.add_theme_color_override("font_color", SteampunkTheme.COL_TEAL)
 	sv.add_child(topic_hdr)
 
 	_sel_topic_lbl = Label.new()
 	_sel_topic_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_sel_topic_lbl.add_theme_font_size_override("font_size", 14)
+	_sel_topic_lbl.add_theme_font_size_override("font_size", 13)
 	sv.add_child(_sel_topic_lbl)
 
 	var route_hdr: Label = Label.new()
 	route_hdr.text = "CONNECTED ROUTES"
-	route_hdr.add_theme_font_size_override("font_size", 12)
+	route_hdr.add_theme_font_size_override("font_size", 11)
 	route_hdr.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS)
 	sv.add_child(route_hdr)
 
 	_sel_routes_lbl = Label.new()
 	_sel_routes_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_sel_routes_lbl.add_theme_font_size_override("font_size", 13)
+	_sel_routes_lbl.add_theme_font_size_override("font_size", 12)
 	_sel_routes_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_PARCHMENT_DIM)
 	_sel_routes_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sv.add_child(_sel_routes_lbl)
@@ -173,6 +189,40 @@ func _ready() -> void:
 	_travel_btn.pressed.connect(_on_fast_travel_pressed)
 	sv.add_child(_travel_btn)
 
+	# === DEVELOPER ACCESS SECTION (Password: turbo123 -> unlocks all 8 maps!) ===
+	sv.add_child(HSeparator.new())
+
+	var dev_hdr: Label = Label.new()
+	dev_hdr.text = "DEVELOPER ACCESS"
+	dev_hdr.add_theme_font_size_override("font_size", 11)
+	dev_hdr.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS)
+	sv.add_child(dev_hdr)
+
+	_dev_row = HBoxContainer.new()
+	_dev_row.add_theme_constant_override("separation", 6)
+	sv.add_child(_dev_row)
+
+	_dev_input = LineEdit.new()
+	_dev_input.placeholder_text = "Dev password..."
+	_dev_input.secret = true
+	_dev_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_dev_input.custom_minimum_size = Vector2(0, 42)
+	_dev_input.text_submitted.connect(func(txt: String) -> void: _attempt_dev_unlock(txt))
+	_dev_row.add_child(_dev_input)
+
+	_dev_btn = Button.new()
+	_dev_btn.text = "Unlock"
+	_dev_btn.custom_minimum_size = Vector2(82, 42)
+	_dev_btn.pressed.connect(_on_dev_button_pressed)
+	_dev_row.add_child(_dev_btn)
+
+	_dev_status_lbl = Label.new()
+	_dev_status_lbl.add_theme_font_size_override("font_size", 11)
+	_dev_status_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_PARCHMENT_DIM)
+	_dev_status_lbl.text = "Enter developer password to access all 8 maps."
+	_dev_status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sv.add_child(_dev_status_lbl)
+
 	_build_region_pins()
 	if GameState:
 		GameState.state_changed.connect(func() -> void:
@@ -182,33 +232,21 @@ func _ready() -> void:
 
 
 func _build_region_pins() -> void:
-	if not GameState or _map_canvas == null:
+	if not GameState or _pin_overlay == null:
 		return
 	for z_var: Variant in GameState.db.zones:
 		if not (z_var is Dictionary):
 			continue
 		var z: Dictionary = z_var as Dictionary
 		var zid: String = str(z.get("id", ""))
-		var pos_arr: Array = z.get("map_pos", [0.5, 0.5])
-		var nx: float = float(pos_arr[0]) if pos_arr.size() >= 2 else 0.5
-		var ny: float = float(pos_arr[1]) if pos_arr.size() >= 2 else 0.5
 
 		var btn: Button = Button.new()
-		btn.anchor_left = nx
-		btn.anchor_right = nx
-		btn.anchor_top = ny
-		btn.anchor_bottom = ny
-		btn.offset_left = -64.0
-		btn.offset_right = 64.0
-		btn.offset_top = -18.0
-		btn.offset_bottom = 18.0
 		btn.add_theme_font_size_override("font_size", 12)
 		btn.pressed.connect(func() -> void:
 			_selected_zone_id = zid
-			_refresh_inspector()
-			_refresh_pin_styles()
+			refresh()
 		)
-		_map_canvas.add_child(btn)
+		_pin_overlay.add_child(btn)
 		_pin_buttons[zid] = btn
 
 
@@ -216,6 +254,10 @@ func open_map() -> void:
 	if GameState:
 		_selected_zone_id = GameState.zone_id
 	visible = true
+	if _map_viewport != null:
+		var is_mob: bool = PlatformGraphics != null and PlatformGraphics.is_mobile_graphics_tier()
+		_map_viewport.msaa_3d = Viewport.MSAA_DISABLED if is_mob else Viewport.MSAA_2X
+		_map_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	refresh()
 	if _close_btn != null:
 		_close_btn.grab_focus()
@@ -223,6 +265,8 @@ func open_map() -> void:
 
 func close_map() -> void:
 	visible = false
+	if _map_viewport != null:
+		_map_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	closed.emit()
 
 
@@ -234,8 +278,12 @@ func toggle_map() -> void:
 
 
 func refresh() -> void:
+	if _diorama != null and GameState:
+		_diorama.set_markers(GameState.zone_id, _selected_zone_id)
 	_refresh_pin_styles()
+	_position_pins_on_3d_diorama()
 	_refresh_inspector()
+	_refresh_dev_controls()
 
 
 func _refresh_pin_styles() -> void:
@@ -263,13 +311,13 @@ func _refresh_pin_styles() -> void:
 		btn.text = prefix + str(z.get("name", zid))
 
 		var border_col: Color = Color(0.32, 0.28, 0.26)
-		var bg_col: Color = Color(0.10, 0.08, 0.07, 0.90)
+		var bg_col: Color = Color(0.08, 0.07, 0.07, 0.88)
 		if is_cur:
 			border_col = Color(1.0, 0.86, 0.30)
-			bg_col = Color(0.22, 0.16, 0.07, 0.95)
+			bg_col = Color(0.22, 0.16, 0.07, 0.94)
 		elif unlocked:
 			border_col = badge_col if zid == _selected_zone_id else SteampunkTheme.COL_BRASS
-			bg_col = Color(0.13, 0.11, 0.10, 0.92)
+			bg_col = Color(0.11, 0.10, 0.11, 0.90)
 		if zid == _selected_zone_id:
 			border_col = Color(1.0, 0.96, 0.80)
 
@@ -287,12 +335,41 @@ func _refresh_pin_styles() -> void:
 		btn.add_theme_stylebox_override("hover", sb)
 		btn.add_theme_stylebox_override("pressed", sb)
 		btn.add_theme_stylebox_override("focus", sb)
-		if mobile_ui:
-			btn.offset_top = -24.0
-			btn.offset_bottom = 24.0
+		btn.custom_minimum_size = Vector2(124.0, 44.0 if mobile_ui else 32.0)
+
+
+func _position_pins_on_3d_diorama() -> void:
+	if not GameState or _pin_overlay == null:
+		return
+	var overlay_sz: Vector2 = _pin_overlay.size
+	if overlay_sz.x < 10.0 or overlay_sz.y < 10.0:
+		overlay_sz = Vector2(860.0, 520.0)
+	var vp_sz: Vector2 = Vector2(_map_viewport.size) if (_map_viewport != null and _map_viewport.size.x > 0) else overlay_sz
+	var cam: Camera3D = _diorama.map_camera if _diorama != null else null
+
+	for z_var: Variant in GameState.db.zones:
+		var z: Dictionary = z_var as Dictionary
+		var zid: String = str(z.get("id", ""))
+		var btn: Button = _pin_buttons.get(zid, null) as Button
+		if btn == null:
+			continue
+
+		var pt: Vector2 = Vector2(overlay_sz.x * 0.5, overlay_sz.y * 0.5)
+		if cam != null and vp_sz.x > 1.0 and vp_sz.y > 1.0:
+			var world_pt: Vector3 = _diorama.get_region_world_pos(zid)
+			var raw_pt: Vector2 = cam.unproject_position(world_pt)
+			pt = Vector2(raw_pt.x * (overlay_sz.x / vp_sz.x), raw_pt.y * (overlay_sz.y / vp_sz.y))
 		else:
-			btn.offset_top = -18.0
-			btn.offset_bottom = 18.0
+			var pos_arr: Array = z.get("map_pos", [0.5, 0.5])
+			if pos_arr.size() >= 2:
+				pt = Vector2(float(pos_arr[0]) * overlay_sz.x, float(pos_arr[1]) * overlay_sz.y)
+
+		var bsz: Vector2 = btn.get_combined_minimum_size()
+		btn.size = bsz
+		btn.position = Vector2(
+			clampf(pt.x - bsz.x * 0.5, 8.0, maxf(8.0, overlay_sz.x - bsz.x - 8.0)),
+			clampf(pt.y - bsz.y * 0.5, 8.0, maxf(8.0, overlay_sz.y - bsz.y - 8.0))
+		)
 
 
 func _refresh_inspector() -> void:
@@ -318,6 +395,9 @@ func _refresh_inspector() -> void:
 	if is_cur:
 		_sel_status_lbl.text = "Status: Current Location"
 		_sel_status_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS)
+	elif GameState.dev_mode_unlocked:
+		_sel_status_lbl.text = "Status: Developer Unlocked · Fast Travel Ready"
+		_sel_status_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_TEAL)
 	elif completed:
 		_sel_status_lbl.text = "Status: Completed · Fast Travel Ready"
 		_sel_status_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_TEAL)
@@ -335,7 +415,8 @@ func _refresh_inspector() -> void:
 		var tz: Dictionary = GameState.db.get_zone(tz_id)
 		var tz_name: String = str(tz.get("name", tz_id))
 		var pflag: String = str(p.get("unlock_flag", ""))
-		var p_lock: String = "" if (pflag.is_empty() or bool(GameState.get_flag(pflag, false))) else " [Locked]"
+		var p_open: bool = GameState.dev_mode_unlocked or pflag.is_empty() or bool(GameState.get_flag(pflag, false))
+		var p_lock: String = "" if p_open else " [Locked]"
 		route_lines.append("-> %s%s" % [tz_name, p_lock])
 	_sel_routes_lbl.text = "\n".join(route_lines)
 
@@ -356,6 +437,47 @@ func _refresh_inspector() -> void:
 		_travel_btn.text = "Fast Travel to %s" % str(z.get("name", zid))
 
 
+func _refresh_dev_controls() -> void:
+	if not GameState or _dev_btn == null:
+		return
+	var mobile_ui: bool = PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode()
+	var h: float = 48.0 if mobile_ui else 40.0
+	_dev_input.custom_minimum_size = Vector2(0, h)
+	_dev_btn.custom_minimum_size = Vector2(88, h)
+
+	if GameState.dev_mode_unlocked:
+		_dev_input.visible = false
+		_dev_btn.text = "Lock Dev"
+		_dev_status_lbl.text = "DEV MODE ACTIVE: All 8 regions & portals unlocked."
+		_dev_status_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_TEAL)
+	else:
+		_dev_input.visible = true
+		_dev_btn.text = "Unlock"
+		_dev_status_lbl.text = "Developer password unlocks all 8 maps for testing."
+		_dev_status_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_PARCHMENT_DIM)
+
+
+func _on_dev_button_pressed() -> void:
+	if not GameState:
+		return
+	if GameState.dev_mode_unlocked:
+		GameState.lock_dev_mode()
+		refresh()
+	else:
+		_attempt_dev_unlock(_dev_input.text)
+
+
+func _attempt_dev_unlock(pwd: String) -> void:
+	if not GameState:
+		return
+	if GameState.unlock_dev_mode(pwd):
+		_dev_input.text = ""
+		refresh()
+	else:
+		_dev_status_lbl.text = "Wrong password. Try again."
+		_dev_status_lbl.add_theme_color_override("font_color", Color(0.94, 0.38, 0.42))
+
+
 func _on_fast_travel_pressed() -> void:
 	if not GameState or GameState.in_battle:
 		return
@@ -367,3 +489,8 @@ func _on_fast_travel_pressed() -> void:
 	var def_spawn: String = str(z.get("default_spawn", "default"))
 	close_map()
 	GameState.zone_requested.emit(str(z.get("id", "bengkel_hinel")), def_spawn)
+
+
+func _process(_delta: float) -> void:
+	if visible:
+		_position_pins_on_3d_diorama()

@@ -104,7 +104,10 @@ func _apply_overlay_recursive(node: Node, overlay_mat: Material) -> void:
 func refresh_availability() -> void:
 	var available: bool = true
 	if not condition.is_empty() and GameState:
-		available = GameState.eval_condition(condition)
+		if action_kind == "zone" and GameState.dev_mode_unlocked:
+			available = true
+		else:
+			available = GameState.eval_condition(condition)
 	visible = available
 	set_deferred("monitoring", available)
 	set_deferred("monitorable", available)

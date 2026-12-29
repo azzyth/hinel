@@ -4,6 +4,7 @@ extends Node
 ## Owns player/robot progression, flags, Codex, save/load, and cross-scene signals.
 
 const GAME_VERSION: String = SaveManager.GAME_VERSION
+const DEV_PASSWORD: String = "turbo123"
 
 signal state_changed
 signal notice_emitted(text: String)
@@ -34,10 +35,11 @@ var in_battle: bool = false
 var active_enemy_id: String = ""
 var current_dataset_key: String = "training-sim"
 
-# Accessibility & feel toggles
+# Accessibility, feel & developer access toggles
 var reduce_shake: bool = false
 var reduce_flash: bool = false
 var mute_audio: bool = false
+var dev_mode_unlocked: bool = false
 
 
 func _ready() -> void:
@@ -88,10 +90,33 @@ func is_zone_discovered(raw_zone_id: String) -> bool:
 
 
 func is_zone_unlocked(zone_dict: Dictionary) -> bool:
+	if dev_mode_unlocked:
+		return true
 	var uflag: String = str(zone_dict.get("unlock_flag", ""))
 	if uflag.is_empty():
 		return true
 	return bool(get_flag(uflag, false))
+
+
+func unlock_dev_mode(password: String) -> bool:
+	if password.strip_edges() != DEV_PASSWORD:
+		emit_notice("Invalid developer password.")
+		return false
+	dev_mode_unlocked = true
+	for z_var: Variant in db.zones:
+		if z_var is Dictionary:
+			var zid: String = str((z_var as Dictionary).get("id", ""))
+			if not zid.is_empty() and not discovered_zones.has(zid):
+				discovered_zones.append(zid)
+	emit_notice("Developer Mode active: all 8 World of HINEL maps unlocked!")
+	state_changed.emit()
+	return true
+
+
+func lock_dev_mode() -> void:
+	dev_mode_unlocked = false
+	emit_notice("Developer Mode locked.")
+	state_changed.emit()
 
 
 func is_zone_completed(zone_dict: Dictionary) -> bool:
