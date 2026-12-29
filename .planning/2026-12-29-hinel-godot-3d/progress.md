@@ -72,3 +72,18 @@
 - Dynamically adapts `WorldEnvironment` (SDFGI/SSR/SSAO/SSIL/Volumetric Fog/AgX/HDR Glow vs exponential fog + compensated ambient), Camera Bokeh DoF, shadow atlas, OmniLight shadows, `GPUParticles3D` `amount_ratio`/collision, procedural texture resolution, and clutter LOD (`clutter_lod` group).
 - Added `global uniform bool is_mobile_tier;` mobile fallback paths to 7 spatial shaders (`stylized_toon_char`, `stylized_toon_outline`, `wood_planks`, `brick_wall`, `cobblestone`, `brushed_metal`, `void_chalk_floor`).
 - Added Graphics Tier dropdown & `Simulate Mobile Mode` toggle in Pause Menu (`godot/ui/hud_overlay.gd`) and integration assertions in `godot/tests/test_runtime_integration.gd`.
+
+## Session Update — 2026-12-29 (Cross-Platform Step 2: Touch Controls & Responsive Safe-Area HUD)
+- Created `godot/ui/touch_controls.gd` + `godot/ui/touch_controls.tscn` (`TouchControlsUI` CanvasLayer): Floating Steampunk Virtual Thumbstick (analog `move_up/down/left/right`, touch + PC mouse-test support), ergonomic thumb cluster (Attack, Dash, Shield hold, Tactical Slow-Mo `[0.1x]` tap toggle, and contextual Interact button visible only inside `InteractableProp` `Area3D`).
+- Upgraded `HudOverlayUI` with `DisplayServer.get_display_safe_area()` inset clamping and automatic Mobile layout shift (moves HINEL-0 status plate beneath top-left zone chip so it never overlaps the bottom-left thumbstick).
+- Upgraded `CortexWorkbenchUI` and `DialogueBoxUI` to automatically enforce `>= 48px` touch targets on sliders, syntax/item/choice/backlog buttons, and larger readable text in Mobile mode.
+- Wired `TouchControlsUI` in `godot/main.gd` and verified in `godot/tests/test_runtime_integration.gd`.
+
+## Session Update — 2026-12-29 (Cross-Platform Step 3: Save v4, CloudSync & Transfer Code)
+- Upgraded `SaveManager` (`godot/core/save_manager.gd`) to `SAVE_VERSION = 4` with `sync_meta` (`save_uuid`, `updated_at_unix`, `last_platform`, SHA-256 `checksum`), automatic `v1 -> v2 -> v3 -> v4` migration, `verify_checksum()`, `compare_saves()` conflict/timestamp comparator, and gzip+Base64 `HINEL4:...` Transfer Code encode/decode.
+- Created `CloudSyncManager` autoload (`godot/core/cloud_sync.gd`, registered in `project.godot`) with non-blocking `HTTPRequest` Supabase PostgREST adapter reading config from `user://cloud_config.json` or env vars (zero hardcoded keys), offline-first local save + background push on Save Notebook, zone transition, and battle victory.
+- Built `SyncTransferModalUI` (`godot/ui/sync_modal.gd`) wired into Title Screen, Pause Menu, and `main.gd` with Copy/Paste Transfer Code, Cloud Check, and side-by-side Cloud Conflict Resolution UI.
+
+## Session Update — 2026-12-29 (Cross-Platform Step 4: Unit Tests & Export Guide)
+- Added `test_save_v4_transfer_and_conflict` to `godot/tests/run_tests.gd` covering v3->v4 migration, SHA-256 tamper detection, gzip+Base64 `HINEL4:` Transfer Code round-trip & malformed rejection, and `compare_saves()` timestamp/UUID conflict resolution.
+- Authored `docs/09-cross-platform-build.md` covering Windows Desktop (Forward+ Vulkan), Android APK (Mobile Renderer, ARM64, ETC2/ASTC), Supabase `player_saves` Cloud Sync + offline Transfer Code setup, and release verification commands.

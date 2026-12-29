@@ -99,5 +99,5 @@ Project versioning follows: `0.10` baseline -> `+1.00` major (`1.10`) -> `+0.10`
 
 - `v0.10`: Original React/TypeScript web prototype (Chapter 1 turn-based slice).
 - `v1.10`: Full migration to Godot 4.8 Forward+ 3D, real-time + Slow-Mo ML combat, procedural PBR zones, and articulated cel-shaded 3D characters.
-- `v1.20`: 3D-baked animated expression portraits across all UI, full humanized prose pass, diegetic proximity interaction, riveted Steampunk HUD with Cortex LED, and Dual-Tier `PlatformGraphics` (Cross-Platform Step 1).
-- **Up next:** Cross-Platform Step 2 (Virtual Joystick + Touch Controls + Safe-Area Mobile HUD), Step 3 (Save v4 + Cloud Sync + Portable Transfer Code), Step 4 (Windows & Android export presets), and Chapter 2 (*Data Leakage & Validation Integrity*).
+- `v1.20`: 3D-baked animated expression portraits across all UI, full humanized prose pass, diegetic proximity interaction, riveted Steampunk HUD with Cortex LED, Dual-Tier `PlatformGraphics` (PC GPU + Mobile Lite), adaptive `TouchControlsUI` + safe-area HUD, and Cross-Progression (`SaveManager` v4 with SHA-256 checksum, Supabase `CloudSyncManager`, and offline `HINEL4:` Transfer Codes).
+- **Up next:** Chapter 2 (*Data Leakage & Validation Integrity*) and custom Blender `.glb` character imports. See [`docs/09-cross-platform-build.md`](docs/09-cross-platform-build.md) for Windows & Android export instructions.

@@ -14,6 +14,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 [autoload]
 
 PlatformGraphics="*res://autoload/platform_graphics.gd"
+CloudSyncManager="*res://core/cloud_sync.gd"
 GameState="*res://autoload/game_state.gd"
 DialogueRunner="*res://autoload/dialogue_runner.gd"
 TimeController="*res://autoload/time_controller.gd"

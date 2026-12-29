@@ -24,6 +24,7 @@ var _reg_val_lbl: Label = null
 var _model_btn: Button = null
 var _mode_btn: Button = null
 var _train_btn: Button = null
+var _reset_btn: Button = null
 var _analyze_btn: Button = null
 var _syntax_box: VBoxContainer = null
 var _item_box: HBoxContainer = null
@@ -164,13 +165,13 @@ func _ready() -> void:
 	_train_btn.pressed.connect(_on_train_pressed)
 	act_row.add_child(_train_btn)
 
-	var reset_btn: Button = Button.new()
-	reset_btn.text = "Reset Weights"
-	reset_btn.pressed.connect(func() -> void:
+	_reset_btn = Button.new()
+	_reset_btn.text = "Reset Weights"
+	_reset_btn.pressed.connect(func() -> void:
 		GameState.reset_robot_epochs()
 		refresh()
 	)
-	act_row.add_child(reset_btn)
+	act_row.add_child(_reset_btn)
 
 	_analyze_btn = Button.new()
 	_analyze_btn.text = "Analyze Target (1 Compute)"
@@ -202,6 +203,9 @@ func _ready() -> void:
 			if visible:
 				refresh()
 		)
+	if PlatformGraphics:
+		PlatformGraphics.mobile_mode_changed.connect(func(_m: bool) -> void: _apply_touch_sizing())
+	_apply_touch_sizing()
 
 
 func open_workbench(p_dataset_key: String, p_combat_mode: bool) -> void:
@@ -289,6 +293,8 @@ func refresh() -> void:
 			var btn: Button = Button.new()
 			btn.text = "Cast %s" % str(sdef.get("name", sid))
 			btn.tooltip_text = str(sdef.get("description", ""))
+			if PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode():
+				btn.custom_minimum_size = Vector2(48.0, 48.0)
 			btn.pressed.connect(func() -> void:
 				GameState.cast_active_syntax(sid, dataset_key)
 				refresh()
@@ -307,11 +313,22 @@ func refresh() -> void:
 		var idef: Dictionary = GameState.db.items_by_id.get(iid, {})
 		var ibtn: Button = Button.new()
 		ibtn.text = "%s x%d" % [str(idef.get("name", iid)), cnt]
+		if PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode():
+			ibtn.custom_minimum_size = Vector2(48.0, 48.0)
 		ibtn.pressed.connect(func() -> void:
 			GameState.use_item(iid)
 			refresh()
 		)
 		_item_box.add_child(ibtn)
+	_apply_touch_sizing()
+
+
+func _apply_touch_sizing() -> void:
+	var mobile: bool = PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode()
+	var min_h: float = 48.0 if mobile else 0.0
+	for ctrl: Control in [_lr_slider, _reg_slider, _train_btn, _reset_btn, _analyze_btn, _model_btn, _mode_btn, _close_btn]:
+		if ctrl != null:
+			ctrl.custom_minimum_size.y = min_h
 
 
 func _on_lr_changed(val: float) -> void:

@@ -26,6 +26,7 @@ var player_pos: Vector3 = Vector3.ZERO
 var unlocked_codex: Array = ["generalization"]
 var seed_val: int = 1
 var last_saved_at: int = 0
+var save_uuid: String = ""
 
 var in_battle: bool = false
 var active_enemy_id: String = ""
@@ -58,6 +59,7 @@ func reset_runtime_state(new_seed: int) -> void:
 	player_pos = Vector3(0.0, 0.0, 2.0)
 	unlocked_codex = ["generalization"]
 	last_saved_at = 0
+	save_uuid = SaveManager.generate_uuid()
 	in_battle = false
 	active_enemy_id = ""
 	current_dataset_key = "training-sim"
@@ -81,14 +83,47 @@ func to_state_dict() -> Dictionary:
 	}
 
 
-func save_game() -> bool:
-	var saved: Dictionary = SaveManager.save_to_disk(to_state_dict())
+func save_game(silent: bool = false) -> bool:
+	var saved: Dictionary = SaveManager.save_to_disk(to_state_dict(), SaveManager.DEFAULT_SAVE_PATH, save_uuid)
 	if saved.is_empty():
-		emit_notice("Failed to save progress.")
+		if not silent:
+			emit_notice("Failed to save progress.")
 		return false
+	var meta: Dictionary = saved.get("sync_meta", {}) as Dictionary
+	save_uuid = str(meta.get("save_uuid", save_uuid))
 	last_saved_at = int(saved.get("saved_at", 0))
-	emit_notice("Progress saved (v%s)." % GAME_VERSION)
+	if CloudSyncManager != null:
+		CloudSyncManager.push_save_async(saved)
+	if not silent:
+		emit_notice("Progress saved (v%s)." % GAME_VERSION)
 	state_changed.emit()
+	return true
+
+
+func apply_save_dict(data: Dictionary, persist_locally: bool = false) -> bool:
+	var valid: Dictionary = SaveManager.migrate_save(data)
+	if valid.is_empty():
+		emit_notice("Invalid or corrupted save data.")
+		return false
+	if persist_locally:
+		SaveManager.write_raw_save_to_disk(valid)
+	player = valid.get("player", CortexState.create_initial_player())
+	robot = valid.get("robot", CortexState.create_initial_robot())
+	defeated_enemy_ids = valid.get("defeated_enemy_ids", [])
+	zone_id = str(valid.get("zone_id", "bengkel-hinel"))
+	var pos_arr: Array = valid.get("player_pos", [0.0, 0.0, 2.0])
+	if pos_arr.size() >= 3:
+		player_pos = Vector3(float(pos_arr[0]), float(pos_arr[1]), float(pos_arr[2]))
+	unlocked_codex = valid.get("unlocked_codex", ["generalization"])
+	seed_val = int(valid.get("seed", 1))
+	last_saved_at = int(valid.get("saved_at", 0))
+	var meta: Dictionary = valid.get("sync_meta", {}) as Dictionary
+	save_uuid = str(meta.get("save_uuid", SaveManager.generate_uuid()))
+	in_battle = false
+	active_enemy_id = ""
+	state_changed.emit()
+	emit_notice("Save loaded.")
+	zone_requested.emit(zone_id, "saved")
 	return true
 
 
@@ -97,22 +132,20 @@ func load_game() -> bool:
 	if data.is_empty():
 		emit_notice("No valid save file found.")
 		return false
-	player = data.get("player", CortexState.create_initial_player())
-	robot = data.get("robot", CortexState.create_initial_robot())
-	defeated_enemy_ids = data.get("defeated_enemy_ids", [])
-	zone_id = str(data.get("zone_id", "bengkel-hinel"))
-	var pos_arr: Array = data.get("player_pos", [0.0, 0.0, 2.0])
-	if pos_arr.size() >= 3:
-		player_pos = Vector3(float(pos_arr[0]), float(pos_arr[1]), float(pos_arr[2]))
-	unlocked_codex = data.get("unlocked_codex", ["generalization"])
-	seed_val = int(data.get("seed", 1))
-	last_saved_at = int(data.get("saved_at", 0))
-	in_battle = false
-	active_enemy_id = ""
-	state_changed.emit()
-	emit_notice("Save loaded.")
-	zone_requested.emit(zone_id, "saved")
-	return true
+	return apply_save_dict(data, false)
+
+
+func export_transfer_code() -> String:
+	var data: Dictionary = SaveManager.to_save_data(to_state_dict(), save_uuid)
+	return SaveManager.encode_transfer_code(data)
+
+
+func import_transfer_code(code: String) -> bool:
+	var decoded: Dictionary = SaveManager.decode_transfer_code(code)
+	if decoded.is_empty():
+		emit_notice("Invalid or corrupted Transfer Code.")
+		return false
+	return apply_save_dict(decoded, true)
 
 
 func has_save() -> bool:
@@ -310,6 +343,9 @@ func complete_battle_victory(enemy_id: String, already_granted: bool = false) ->
 	robot["compute"] = int(frame.get("max_compute", 6))
 	in_battle = false
 	active_enemy_id = ""
+	# Offline-first auto-save + background cloud push after winning a battle
+	if DisplayServer.get_name() != "headless":
+		save_game(true)
 	state_changed.emit()
 	battle_ended.emit(true, enemy_id)
 	var def_dlg: String = str(enemy.get("defeatDialogueId", ""))

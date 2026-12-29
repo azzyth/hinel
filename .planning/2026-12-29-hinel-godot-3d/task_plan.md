@@ -9,10 +9,10 @@
 Rebuild HINEL in **Godot 4.8 Standard (GDScript)** inside `godot/` (Major Update **v1.10**) as an **HD-2D / 2.5D linear semi-open world RPG** combining **real-time 3D action + tactical slow-mo ML combat**, **three-layer ML learning**, and **full English VN-grade storytelling** covering the complete Chapter 1 ("Beep Bop") vertical slice.
 
 ## Next Step
-Confirm **Cross-Platform Step 1** (Dual Graphics Profile `PlatformGraphics` + `is_mobile_tier` shader fallback + Settings UI), then proceed to **Step 2** (`touch_controls.tscn` + responsive safe-area HUD + touch-friendly Cortex Workbench).
+Cross-Platform & Cross-Progression Phase 7 (Steps 1–4) is 100% complete! Ready to commit & push to `origin/main` or begin Chapter 2 (*Data Leakage & Validation Integrity*).
 
 ## Current Phase
-Phase 7 (Cross-Platform PC GPU + Mobile Lite & Cross-Progression) — Step 1 complete, awaiting confirmation for Step 2
+Phase 7 (Cross-Platform PC GPU + Mobile Lite & Cross-Progression) — complete (Steps 1–4 verified)
 
 ## Phases
 

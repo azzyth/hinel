@@ -10,11 +10,13 @@ extends Control
 signal notebook_clicked
 signal backlog_clicked
 signal gallery_clicked
+signal sync_clicked
 signal title_clicked
 
 var _zone_lbl: Label = null
 var _chapter_lbl: Label = null
 var _stats_lbl: Label = null
+var _top_margin: MarginContainer = null
 var _hp_bar: ProgressBar = null
 var _hp_lbl: Label = null
 var _comp_bar: ProgressBar = null
@@ -65,18 +67,18 @@ func _ready() -> void:
 	_slowmo_tint.visible = false
 	add_child(_slowmo_tint)
 
-	# Top bar with generous safe-area margins
-	var top_margin: MarginContainer = MarginContainer.new()
-	top_margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top_margin.add_theme_constant_override("margin_left", 24)
-	top_margin.add_theme_constant_override("margin_right", 24)
-	top_margin.add_theme_constant_override("margin_top", 18)
-	add_child(top_margin)
+	# Top bar with generous safe-area margins (dynamically expanded for mobile notch cutouts)
+	_top_margin = MarginContainer.new()
+	_top_margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_top_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_top_margin.add_theme_constant_override("margin_left", 24)
+	_top_margin.add_theme_constant_override("margin_right", 24)
+	_top_margin.add_theme_constant_override("margin_top", 18)
+	add_child(_top_margin)
 
 	var top_row: HBoxContainer = HBoxContainer.new()
 	top_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top_margin.add_child(top_row)
+	_top_margin.add_child(top_row)
 
 	var left_chip: SteampunkPanel = SteampunkPanel.new()
 	left_chip.content_pad = 12
@@ -296,9 +298,14 @@ func _ready() -> void:
 		)
 	if PlatformGraphics:
 		PlatformGraphics.graphics_tier_changed.connect(func(_t: int, _lbl: String) -> void: _sync_graphics_controls())
-		PlatformGraphics.mobile_mode_changed.connect(func(_m: bool) -> void: _sync_graphics_controls())
+		PlatformGraphics.mobile_mode_changed.connect(func(_m: bool) -> void:
+			_sync_graphics_controls()
+			_apply_safe_area_and_mobile_layout()
+		)
+	get_viewport().size_changed.connect(_apply_safe_area_and_mobile_layout)
 	refresh()
 	_sync_graphics_controls()
+	_apply_safe_area_and_mobile_layout()
 
 
 func _build_pause_menu() -> void:
@@ -347,6 +354,14 @@ func _build_pause_menu() -> void:
 		gallery_clicked.emit()
 	)
 	v.add_child(gal_b)
+
+	var sync_b: Button = Button.new()
+	sync_b.text = "Cross-Save / Transfer Code"
+	sync_b.pressed.connect(func() -> void:
+		_pause_panel.visible = false
+		sync_clicked.emit()
+	)
+	v.add_child(sync_b)
 
 	# Cross-Platform Graphics Tier & Mobile Simulation Settings
 	var gfx_sep: HSeparator = HSeparator.new()
@@ -421,6 +436,39 @@ func _sync_graphics_controls() -> void:
 			PlatformGraphics.get_resolution_scale(),
 			"ON" if PlatformGraphics.is_mobile_ui_mode() else "OFF",
 		]
+
+
+func _apply_safe_area_and_mobile_layout() -> void:
+	var inset: Vector4 = TouchControlsUI._compute_safe_insets()
+	var ui_sz: Vector2 = get_viewport_rect().size
+	var win_sz: Vector2 = Vector2(DisplayServer.window_get_size()) if DisplayServer.get_name() != "headless" else ui_sz
+	var scale_x: float = (ui_sz.x / win_sz.x) if (win_sz.x > 0.0 and ui_sz.x > 0.0) else 1.0
+	var scale_y: float = (ui_sz.y / win_sz.y) if (win_sz.y > 0.0 and ui_sz.y > 0.0) else 1.0
+	var s_left: int = ceili(inset.x * scale_x)
+	var s_top: int = ceili(inset.y * scale_y)
+	var s_right: int = ceili(inset.z * scale_x)
+	var s_bottom: int = ceili(inset.w * scale_y)
+
+	if _top_margin != null:
+		_top_margin.add_theme_constant_override("margin_left", 24 + s_left)
+		_top_margin.add_theme_constant_override("margin_right", 24 + s_right)
+		_top_margin.add_theme_constant_override("margin_top", 18 + s_top)
+
+	if _bl_panel != null:
+		var mobile_ui: bool = PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode()
+		if mobile_ui:
+			# Shift HINEL-0 status plate cleanly under top-left banner so bottom-left thumbstick has full room
+			_bl_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+			_bl_panel.offset_left = 24.0 + float(s_left)
+			_bl_panel.offset_right = 344.0 + float(s_left)
+			_bl_panel.offset_top = 102.0 + float(s_top)
+			_bl_panel.offset_bottom = 232.0 + float(s_top)
+		else:
+			_bl_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+			_bl_panel.offset_left = 24.0 + float(s_left)
+			_bl_panel.offset_right = 344.0 + float(s_left)
+			_bl_panel.offset_top = -152.0 - float(s_bottom)
+			_bl_panel.offset_bottom = -22.0 - float(s_bottom)
 
 
 func set_camera(cam: Camera3D) -> void:

@@ -114,7 +114,7 @@ func _run() -> void:
 	var saved: Dictionary = SaveManager.save_to_disk(GameState.to_state_dict(), tmp_path)
 	_check(not saved.is_empty(), "Save written to disk")
 	var loaded: Dictionary = SaveManager.load_from_disk(tmp_path)
-	_check(int(loaded.get("version", 0)) == SaveManager.SAVE_VERSION, "Reloaded v3 save valid")
+	_check(int(loaded.get("version", 0)) == SaveManager.SAVE_VERSION, "Reloaded v4 save valid")
 	_check(str(loaded.get("game_version", "")) == "1.20", "Save preserves v1.20")
 	SaveManager.clear_save(tmp_path)
 
@@ -160,9 +160,18 @@ func _run() -> void:
 
 	PlatformGraphics.set_graphics_mode("auto", false)
 	PlatformGraphics.set_simulate_mobile_mode(true, false)
+	await get_tree().process_frame
 	_check(PlatformGraphics.is_mobile_ui_mode() and PlatformGraphics.is_mobile_graphics_tier(), "Simulate Mobile Mode switches auto tier to mobile")
+	var touch_ui: TouchControlsUI = main.get("touch_ui") as TouchControlsUI
+	_check(touch_ui != null and touch_ui.visible, "TouchControlsUI visible when Simulate Mobile Mode is ON during gameplay")
+	wb.open_workbench("training-sim", false)
+	await get_tree().process_frame
+	_check(wb._lr_slider.custom_minimum_size.y >= 48.0 and wb._train_btn.custom_minimum_size.y >= 48.0, "CortexWorkbench enforces >=48px touch targets in Mobile mode")
+	wb.close_workbench()
 	PlatformGraphics.set_simulate_mobile_mode(false, false)
+	await get_tree().process_frame
 	_check(not PlatformGraphics.is_mobile_ui_mode() and not PlatformGraphics.is_mobile_graphics_tier(), "Disabling Simulate Mobile Mode restores PC tier")
+	_check(not touch_ui.visible, "TouchControlsUI hidden automatically on PC mode")
 
 	TimeController.reset_time()
 	main.queue_free()

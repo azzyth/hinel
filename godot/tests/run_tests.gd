@@ -13,6 +13,7 @@ func _initialize() -> void:
 		"test_rng_determinism",
 		"test_condition_eval",
 		"test_save_migrations",
+		"test_save_v4_transfer_and_conflict",
 		"test_dataset_determinism_and_noise",
 		"test_prototype_classifier_memorization",
 		"test_logistic_classifier_determinism",
@@ -98,12 +99,80 @@ func test_save_migrations() -> bool:
 		"seed": 42,
 	}
 	var migrated: Dictionary = SaveManager.migrate_save(v1)
-	assert_eq(int(migrated.get("version", 0)), SaveManager.SAVE_VERSION, "v1 migrated to v3")
+	assert_eq(int(migrated.get("version", 0)), SaveManager.SAVE_VERSION, "v1 migrated to v4")
 	assert_eq(str(migrated.get("game_version", "")), "1.20", "game version stamped 1.20")
 	assert_eq(int((migrated.get("player", {}) as Dictionary).get("insight", -1)), 0, "v1->v2 adds insight")
 	assert_eq(str(migrated.get("zone_id", "")), "distrik-kuningan", "v2->v3 maps city-district to distrik-kuningan")
+	assert_true(SaveManager.verify_checksum(migrated), "v3->v4 attaches valid SHA-256 checksum")
 	assert_true(SaveManager.migrate_save({"version": 99}).is_empty(), "rejects future save version")
 	assert_true(SaveManager.migrate_save(null).is_empty(), "rejects null save")
+	return true
+
+
+func test_save_v4_transfer_and_conflict() -> bool:
+	# 1. Explicit v3 -> v4 migration preserves fields & adds sync_meta
+	var v3: Dictionary = {
+		"version": 3,
+		"game_version": "1.10",
+		"saved_at": 1700000100,
+		"player": {"scrap": 45, "xp": 90, "level": 2, "insight": 2, "inventory": {"item-repair-kit": 1}, "flags": {"story.bab1.intro-seen": true}},
+		"robot": CortexState.create_initial_robot(),
+		"defeated_enemy_ids": ["scrap-hound"],
+		"zone_id": "ruang-mental",
+		"player_pos": [1.5, 0.0, -2.0],
+		"unlocked_codex": ["generalization", "overfitting"],
+		"seed": 77,
+	}
+	var m4: Dictionary = SaveManager.migrate_save(v3)
+	assert_eq(int(m4.get("version", 0)), 4, "v3 migrates cleanly to v4")
+	assert_eq(str(m4.get("zone_id", "")), "ruang-mental", "v3->v4 preserves zone_id")
+	assert_eq(int((m4["player"] as Dictionary).get("scrap", 0)), 45, "v3->v4 preserves scrap")
+	var meta: Dictionary = m4.get("sync_meta", {}) as Dictionary
+	assert_true(not str(meta.get("save_uuid", "")).is_empty(), "v4 generates save_uuid")
+	assert_eq(int(meta.get("updated_at_unix", 0)), 1700000100, "v4 preserves v3 saved_at timestamp")
+	assert_true(SaveManager.verify_checksum(m4), "v4 checksum verifies cleanly")
+
+	# 2. Tamper detection rejects altered state
+	var tampered: Dictionary = m4.duplicate(true)
+	(tampered["player"] as Dictionary)["scrap"] = 9999
+	assert_true(not SaveManager.verify_checksum(tampered), "checksum catches tampered scrap value")
+	assert_true(SaveManager.migrate_save(tampered).is_empty(), "migrate_save rejects tampered v4 save")
+
+	# 3. Portable Transfer Code (gzip + Base64) round-trip
+	var code: String = SaveManager.encode_transfer_code(m4)
+	assert_true(code.begins_with(SaveManager.TRANSFER_PREFIX), "transfer code starts with HINEL4:")
+	var decoded: Dictionary = SaveManager.decode_transfer_code(code)
+	assert_true(not decoded.is_empty(), "transfer code decodes cleanly")
+	assert_eq(int((decoded["player"] as Dictionary).get("scrap", 0)), 45, "transfer code preserves scrap")
+	assert_eq(str((decoded["sync_meta"] as Dictionary).get("save_uuid", "")), str(meta.get("save_uuid", "")), "transfer code preserves save_uuid")
+	assert_true(SaveManager.decode_transfer_code("HINEL4:not-valid-base64!!!").is_empty(), "rejects malformed transfer code")
+	assert_true(SaveManager.decode_transfer_code("BADPREFIX:abc").is_empty(), "rejects wrong prefix")
+
+	# 4. Timestamp & conflict resolution (PC <-> Mobile)
+	var base_state: Dictionary = {
+		"player": CortexState.create_initial_player(),
+		"robot": CortexState.create_initial_robot(),
+		"defeated_enemy_ids": [],
+		"zone_id": "bengkel-hinel",
+		"player_pos": [0.0, 0.0, 2.0],
+		"unlocked_codex": ["generalization"],
+		"seed": 11,
+	}
+	var save_pc: Dictionary = SaveManager.to_save_data(base_state, "slot-shared-uuid", "pc")
+	(save_pc["sync_meta"] as Dictionary)["updated_at_unix"] = 1000
+	assert_eq(str(SaveManager.compare_saves(save_pc, save_pc.duplicate(true))["status"]), "equal", "identical checksums compare equal")
+
+	var newer_state: Dictionary = base_state.duplicate(true)
+	(newer_state["player"] as Dictionary)["scrap"] = 80
+	var save_mobile: Dictionary = SaveManager.to_save_data(newer_state, "slot-shared-uuid", "mobile")
+	(save_mobile["sync_meta"] as Dictionary)["updated_at_unix"] = 2000
+	assert_eq(str(SaveManager.compare_saves(save_pc, save_mobile)["status"]), "remote_newer", "newer remote timestamp resolves remote_newer")
+	assert_eq(str(SaveManager.compare_saves(save_mobile, save_pc)["status"]), "local_newer", "newer local timestamp resolves local_newer")
+
+	var divergent_mobile: Dictionary = SaveManager.to_save_data(newer_state, "slot-other-uuid", "mobile")
+	(divergent_mobile["sync_meta"] as Dictionary)["updated_at_unix"] = 2000
+	assert_eq(str(SaveManager.compare_saves(save_pc, divergent_mobile)["status"]), "conflict", "different save_uuid resolves conflict")
+	assert_eq(str(SaveManager.compare_saves({}, save_mobile)["status"]), "remote_newer", "empty local resolves remote_newer")
 	return true
 
 

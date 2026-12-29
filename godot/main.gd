@@ -7,6 +7,7 @@ var world: WorldRoot = null
 var arena: ArenaController = null
 
 var ui_layer: CanvasLayer = null
+var touch_ui: TouchControlsUI = null
 var title_ui: TitleScreenUI = null
 var hud_ui: HudOverlayUI = null
 var dialogue_ui: DialogueBoxUI = null
@@ -14,6 +15,7 @@ var workbench_ui: CortexWorkbenchUI = null
 var codex_ui: CodexNotebookUI = null
 var shop_ui: ShopMenuUI = null
 var gallery_ui: GalleryScreenUI = null
+var sync_ui: SyncTransferModalUI = null
 
 
 func _ready() -> void:
@@ -55,10 +57,21 @@ func _ready() -> void:
 	title_ui = TitleScreenUI.new()
 	ui_layer.add_child(title_ui)
 
+	sync_ui = SyncTransferModalUI.new()
+	ui_layer.add_child(sync_ui)
+
+	var touch_scene: PackedScene = load("res://ui/touch_controls.tscn") as PackedScene
+	touch_ui = touch_scene.instantiate() as TouchControlsUI if touch_scene != null else TouchControlsUI.new()
+	add_child(touch_ui)
+
 	# Wire world & combat signals
 	world.zone_loaded.connect(hud_ui.set_zone_banner)
 	world.prompt_updated.connect(hud_ui.set_prompt)
-	world.active_prop_changed.connect(hud_ui.set_active_prop)
+	world.active_prop_changed.connect(func(prop: InteractableProp) -> void:
+		hud_ui.set_active_prop(prop)
+		if touch_ui != null:
+			touch_ui.set_active_prop(prop)
+	)
 	if world.camera_rig != null and world.camera_rig.camera != null:
 		hud_ui.set_camera(world.camera_rig.camera)
 	arena.boss_hud_updated.connect(hud_ui.set_boss_hud)
@@ -68,12 +81,27 @@ func _ready() -> void:
 	title_ui.start_new_game.connect(_on_new_game)
 	title_ui.continue_game.connect(_on_continue_game)
 	title_ui.open_gallery_requested.connect(func() -> void: gallery_ui.open_gallery())
+	title_ui.open_sync_requested.connect(func() -> void: sync_ui.open_modal())
 
 	# Wire HUD & Modal overlays
 	hud_ui.notebook_clicked.connect(func() -> void: _open_codex())
 	hud_ui.backlog_clicked.connect(func() -> void: dialogue_ui.toggle_backlog())
 	hud_ui.gallery_clicked.connect(func() -> void: gallery_ui.open_gallery())
+	hud_ui.sync_clicked.connect(func() -> void:
+		sync_ui.open_modal()
+		_refresh_input_lock()
+	)
 	hud_ui.title_clicked.connect(_return_to_title)
+
+	sync_ui.closed.connect(func() -> void:
+		title_ui.refresh()
+		_refresh_input_lock()
+	)
+	sync_ui.save_imported.connect(func() -> void:
+		title_ui.visible = false
+		hud_ui.visible = true
+		_refresh_input_lock()
+	)
 
 	workbench_ui.closed.connect(_on_workbench_closed)
 	workbench_ui.analyze_requested.connect(arena.perform_analyze)
@@ -101,6 +129,8 @@ func _ready() -> void:
 	# Preload Bengkel HINEL behind the translucent steampunk Title Screen so 3D diorama is alive immediately!
 	world.load_zone("bengkel-hinel", "default")
 	world.set_world_input_locked(true)
+	if CloudSyncManager != null and CloudSyncManager.is_configured():
+		CloudSyncManager.check_remote_save()
 
 
 func _on_new_game() -> void:
@@ -124,6 +154,7 @@ func _return_to_title() -> void:
 	codex_ui.visible = false
 	shop_ui.visible = false
 	gallery_ui.visible = false
+	sync_ui.visible = false
 	hud_ui.visible = false
 	title_ui.visible = true
 	title_ui.refresh()
@@ -170,9 +201,12 @@ func _refresh_input_lock() -> void:
 		or codex_ui.visible
 		or shop_ui.visible
 		or gallery_ui.visible
+		or sync_ui.visible
 		or hud_ui.is_pause_open()
 	)
 	world.set_world_input_locked(blocked)
+	if touch_ui != null:
+		touch_ui.set_gameplay_active(not blocked)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -191,7 +225,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_refresh_input_lock()
 		return
 	if event.is_action_pressed("pause_menu"):
-		if not DialogueRunner.is_active() and not workbench_ui.visible and not codex_ui.visible and not shop_ui.visible and not gallery_ui.visible and not dialogue_ui.is_backlog_open():
+		if not DialogueRunner.is_active() and not workbench_ui.visible and not codex_ui.visible and not shop_ui.visible and not gallery_ui.visible and not sync_ui.visible and not dialogue_ui.is_backlog_open():
 			get_viewport().set_input_as_handled()
 			hud_ui.toggle_pause_menu()
 			_refresh_input_lock()

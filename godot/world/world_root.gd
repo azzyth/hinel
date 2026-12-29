@@ -85,6 +85,10 @@ func load_zone(target_zone_id: String, spawn_tag: String = "default") -> void:
 	if PlatformGraphics != null:
 		PlatformGraphics.apply_to_scene_root(self)
 
+	# Offline-first auto-save + background cloud push on zone transitions during active play
+	if spawn_tag != "default" and spawn_tag != "saved" and DisplayServer.get_name() != "headless":
+		GameState.save_game(true)
+
 	zone_loaded.emit(next_zone.zone_title, next_zone.zone_subtitle)
 
 

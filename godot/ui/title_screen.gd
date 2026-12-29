@@ -6,6 +6,7 @@ extends Control
 signal start_new_game
 signal continue_game
 signal open_gallery_requested
+signal open_sync_requested
 
 const TITLE_EXPRESSIONS: Array[String] = ["neutral", "smile", "determined"]
 
@@ -97,6 +98,11 @@ func _ready() -> void:
 	gal_btn.text = "Characters"
 	gal_btn.pressed.connect(func() -> void: open_gallery_requested.emit())
 	btn_row.add_child(gal_btn)
+
+	var sync_btn: Button = Button.new()
+	sync_btn.text = "Cross-Save"
+	sync_btn.pressed.connect(func() -> void: open_sync_requested.emit())
+	btn_row.add_child(sync_btn)
 
 	var quit_btn: Button = Button.new()
 	quit_btn.text = "Quit"

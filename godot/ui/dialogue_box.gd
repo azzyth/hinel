@@ -12,6 +12,7 @@ var _portrait: AnimatedPortraitUI = null
 var _speaker_lbl: Label = null
 var _text_lbl: RichTextLabel = null
 var _hint_lbl: Label = null
+var _log_btn: Button = null
 var _choices_box: VBoxContainer = null
 var _backlog_modal: PanelContainer = null
 var _backlog_list: VBoxContainer = null
@@ -70,10 +71,10 @@ func _ready() -> void:
 	_speaker_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_row.add_child(_speaker_lbl)
 
-	var log_btn: Button = Button.new()
-	log_btn.text = "Backlog [H]"
-	log_btn.pressed.connect(toggle_backlog)
-	top_row.add_child(log_btn)
+	_log_btn = Button.new()
+	_log_btn.text = "Backlog [H]"
+	_log_btn.pressed.connect(toggle_backlog)
+	top_row.add_child(_log_btn)
 
 	_text_lbl = RichTextLabel.new()
 	_text_lbl.fit_content = true
@@ -98,6 +99,23 @@ func _ready() -> void:
 
 	DialogueRunner.node_changed.connect(_on_node_changed)
 	DialogueRunner.dialogue_ended.connect(_on_dialogue_ended)
+	if PlatformGraphics:
+		PlatformGraphics.mobile_mode_changed.connect(func(_m: bool) -> void: _apply_touch_sizing())
+	_apply_touch_sizing()
+
+
+func _apply_touch_sizing() -> void:
+	var mobile: bool = PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode()
+	if _log_btn != null:
+		_log_btn.custom_minimum_size = Vector2(124.0, 48.0) if mobile else Vector2.ZERO
+	if _text_lbl != null:
+		_text_lbl.add_theme_font_size_override("normal_font_size", 19 if mobile else 17)
+	if _hint_lbl != null:
+		_hint_lbl.text = "Tap anywhere to continue" if mobile else "Enter, Space, or click to continue"
+	if _choices_box != null:
+		for c: Node in _choices_box.get_children():
+			if c is Button:
+				(c as Button).custom_minimum_size.y = 50.0 if mobile else 0.0
 
 
 func _build_backlog_modal() -> void:
@@ -197,6 +215,8 @@ func _on_node_changed(node: Dictionary) -> void:
 			var btn: Button = Button.new()
 			btn.text = str(opt.get("label", ""))
 			btn.disabled = not avail
+			if PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode():
+				btn.custom_minimum_size = Vector2(48.0, 50.0)
 			var idx: int = i
 			btn.pressed.connect(func() -> void: DialogueRunner.choose_option(idx))
 			_choices_box.add_child(btn)
