@@ -1,7 +1,7 @@
 # 07 — Art Prompts (8-bit)
 
 Dokumen ini berisi **prompt generasi gambar 8-bit** untuk aset visual HINEL: karakter, latar, dan atribut item.
-Sumber referensi: canon Bab 1 di `05-story-workshop.md` dan konten nyata di `src/content/`.
+Sumber referensi: canon Bab 1 di `../02-cerita/05-story-workshop.md` dan konten nyata di `src/content/`.
 Sejak 2026-10-24, Bab 1 sudah terintegrasi: Hinel Danka, HINEL-0, Syntax, dan Shifter adalah nama canon.
 
 Penggunaan: salin blok prompt apa adanya ke generator gambar (Midjourney / DALL-E / Stable Diffusion / dll).

@@ -138,3 +138,13 @@
 - Added Developer Mode unlock (`GameState.unlock_dev_mode("turbo123")` / `lock_dev_mode()`) wired into `WorldMapUI` (touch-friendly password `LineEdit` + Unlock/Lock button) and `InteractableProp` (lets developers fast-travel or walk through all 8/8 region portals directly during testing).
 - Configured Android export readiness (`godot/project.godot` ETC2/ASTC + Mobile Vulkan + Sensor Landscape + disabled long-press right-click, `godot/export_presets.cfg` with `include_filter="*.json"`, and `.github/workflows/android-apk.yml` auto-building `HINEL-v1.31-android-debug.apk`).
 - Verified all gates green: `check_godot_project.py` (0 err / 0 warn, 237 files), `check_scripts_compile.gd` (87/87), `compile_shaders.gd` (21/21), `check_3d_scene.gd` (0 issues), `content_validator.gd` valid, `run_tests.gd` (108/108), `integration_runner.tscn` (91/91), legacy web `npm test` (19/19), `npm run build`, `npm run validate-content`.
+
+## Session Update — 2026-12-31 (v1.31 — Standalone Windows `.exe` Export & Repo Documentation Tidying)
+- Downloaded official Godot 4.8-stable Windows x86_64 export templates (CRC32-verified) into `%APPDATA%\Godot\export_templates\4.8.stable\`.
+- Exported single self-contained executable `build/windows/HINEL-v1.31.exe` (`113.2 MB`, `embed_pck=true`, all 9 `content/data/*.json` files verified packed, 0 savepack errors/warnings, headless smoke test exit 0).
+- Removed stray untracked duplicate folder `docs/.commandcode/`.
+- Added `docs/README.md` index (active `v1.31` specs vs design refs vs raw art + AI brainstorming file guide).
+- Updated `README.md` (fixed stale test counts `108`/`91`, `SaveManager v1->v4`, `8 zones`, Windows `.exe` launch instructions, and Quick Folder Guide table) and `scripts/play-godot.ps1` (`v1.31` banner).
+- Kept `godot/`, `src/`, `public/`, `package.json`, etc. at root so Godot `res://`, legacy web npm scripts, and GitHub Actions CI stay 100% intact.
+- Grouped `docs/` into themed subfolders (`01-desain/`, `02-cerita/`, `03-combat/`, `04-roadmap-mobile-pc/`) preserving `docs/8bits visual/` untouched, and updated live links in `README.md`, `docs/README.md`, and docs cross-references.
+- Added `scripts/sync-ai-context.ps1` generating gitignored drag-and-drop snapshot packs under `ai-context/` (`01-wajib/`, `02-desain/`, `03-cerita/`, `04-combat/`, `05-roadmap-mobile-pc/`) so AI brainstorming packs include live JSON/config copies without moving any Godot runtime files.

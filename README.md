@@ -26,9 +26,13 @@ Current version: `v1.31` (Single-Codebase Dual-Tier PC GPU + Android Mobile, 8-R
 - **Android-Ready Dual-Tier Architecture & Cross-Progression:** Pre-configured `godot/export_presets.cfg` (`Android` ARM64/ARMv7 + `Windows Desktop`, `*.json` packed, ETC2/ASTC VRAM compression, Sensor Landscape, `TouchControlsUI` Virtual Thumbstick + Slow-Mo toggle + safe-area HUD) and automatic GitHub Actions Android Debug APK builds (`.github/workflows/android-apk.yml`). Cross-save via `SaveManager` v4 (`current_zone_id` + `spawn_id` + SHA-256 checksum), offline `HINEL4:` Transfer Codes, or Supabase `CloudSyncManager`.
 - **Storytelling & Study Tools:** Illustrated World Map & Fast Travel (`[M]`), Scrollable Dialogue Backlog (`[H]`), *Hinel's Notebook* ML Codex (`[N]`, 15 entries), Marta's Scrap Shop, and Insight Research Tree.
 
-## Play on PC (Godot 4.8)
+## Play on PC (Windows `.exe` or Godot 4.8)
 
-Requires [Godot Engine 4.8 Standard](https://godotengine.org/) (installed via winget or standalone binary).
+**Fastest launch (standalone `.exe`, no editor needed):**
+
+Run `build/windows/HINEL-v1.31.exe` (when exported locally with Godot 4.8 Windows Desktop preset — `build/` is gitignored).
+
+**Or launch via Godot 4.8:** Requires [Godot Engine 4.8 Standard](https://godotengine.org/) (installed via winget or standalone binary).
 
 Launch directly from PowerShell on Windows:
 
@@ -41,7 +45,7 @@ Or open `godot/project.godot` in the Godot 4.8 editor and press **F5**.
 ### Tests & Tooling
 
 ```powershell
-# Full Godot 4.8 verification suite (import, static check, GDScript/shader compile, 3D scene check, content validator, 56 unit tests, 41 integration tests)
+# Full Godot 4.8 verification suite (import, static check, GDScript/shader compile, 3D scene check, content validator, 108 unit tests, 91 integration tests)
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-godot-tests.ps1
 
 # Re-bake all 7 animated 3D expression portrait sheets (1536x1536 PNGs)
@@ -66,7 +70,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bake-portraits.ps1
 ## Android Testing (APK Download or Local Export)
 
 1. **Direct GitHub Actions APK:** Open the **Actions** tab on GitHub -> **Build Android Debug APK (Godot 4.8)** -> download the `HINEL-v1.31-android-debug-apk` artifact and install on Android.
-2. **Local Godot 4.8 Export:** Open `godot/project.godot` -> `Project -> Export -> Android` (pre-configured in `godot/export_presets.cfg` with ARM64/ARMv7, Mobile Vulkan renderer, ETC2/ASTC compression, Sensor Landscape, and `*.json` data packing). See [`docs/09-cross-platform-build.md`](docs/09-cross-platform-build.md).
+2. **Local Godot 4.8 Export:** Open `godot/project.godot` -> `Project -> Export -> Android` (pre-configured in `godot/export_presets.cfg` with ARM64/ARMv7, Mobile Vulkan renderer, ETC2/ASTC compression, Sensor Landscape, and `*.json` data packing). See [`docs/04-roadmap-mobile-pc/09-cross-platform-build.md`](docs/04-roadmap-mobile-pc/09-cross-platform-build.md).
 
 ## Legacy Web Prototype (`v0.10`)
 
@@ -85,24 +89,39 @@ npm run build            # TypeScript check + Vite production build
 npm run validate-content # Zod schema & dialogue graph validation
 ```
 
+## Quick Folder Guide
+
+| Folder | Status | Purpose |
+|---|---|---|
+| `godot/` | **Active (`v1.31`)** | Main Godot 4.8 3D game (code, scenes, shaders, JSON data, tests) |
+| `build/` | Generated (gitignored) | Local exported builds (e.g. `build/windows/HINEL-v1.31.exe`) |
+| `docs/` | Active + Ref | Grouped docs: `01-desain/`, `02-cerita/`, `03-combat/`, `04-roadmap-mobile-pc/`, raw art ([index](docs/README.md)) |
+| `ai-context/` | Generated (gitignored) | Ready-to-upload AI context packs (`01-wajib/`..`05-roadmap-mobile-pc/`) synced via `scripts/sync-ai-context.ps1` |
+| `.planning/` | Active | File-based planning & session logs (`task_plan.md`, `findings.md`, `progress.md`) |
+| `scripts/` | Active + Legacy | PowerShell launchers (`play-godot.ps1`, `run-godot-tests.ps1`, `bake-portraits.ps1`) & content/art scripts |
+| `.github/` | Active | GitHub Actions CI (`android-apk.yml` auto-builds Android Debug APK) |
+| `src/`, `public/`, `package.json`, `vite.config.ts`, `tsconfig.json`, `eslint.config.js`, `index.html` | Legacy (`v0.10`) | Original React/TS web prototype kept at root so `npm test` & `npm run build` still work |
+| `.agents/`, `.commandcode/` | Tooling | Local AI agent skills & editor notes |
+
 ## Project Structure
 
 ```text
 godot/
   project.godot          Godot 4.8 Forward+ config, InputMap, autoloads, shader globals
+  export_presets.cfg     Windows Desktop (.exe) & Android (APK) export presets
   autoload/              PlatformGraphics, GameState, DialogueRunner, TimeController, AudioManager
-  core/                  Deterministic RNG, condition evaluator, versioned SaveManager (v1->v3)
+  core/                  Deterministic RNG, condition evaluator, SaveManager (v1->v4 + SHA-256), CloudSyncManager
   systems/               Cortex ML (Prototype, Logistic, K-Means, metrics), combat math, progression
-  content/               Chapter 1 JSON data (characters, dialogues, codex, enemies, items, syntax) + validator
+  content/               Data-driven JSON (characters, dialogues, codex, zones, enemies, items, syntax) + validator
   actors/                Articulated 3D rigs, PlayerHinel, CompanionHinel0, NPCs, bosses, interactables
-  world/                 WorldRoot, HD-2D camera rig, steampunk props, 3 interconnected 3D zones
+  world/                 WorldRoot, HD-2D camera rig, BiomeAtmosphereManager, props, 8 interconnected 3D zones
   combat/                Real-time ArenaController, seen/unseen telegraphs, Data Shards, 3D ML hologram
-  ui/                    hud.tscn, SteampunkPanel, CortexStatusLed, AnimatedPortraitUI, Workbench, Codex, Gallery
-  assets/                Procedural PBR & toon shaders, baked 3D portrait sheets, .glb drop-in folder
+  ui/                    hud.tscn, TouchControls, WorldMapDiorama3D, Workbench, Codex, Gallery, SyncModal
+  assets/                Procedural PBR, toon & 10 biome shaders, baked 3D portrait sheets, .glb drop-in folder
   tools/                 Reproducible 3D-to-2D portrait sprite sheet baker
-  tests/                 Headless unit tests, shader compiler check, end-to-end integration runner
-scripts/                 PowerShell launchers for play, full test suite, and 3D portrait baking
-docs/                    Design docs, story canon, and original reference art
+  tests/                 Headless unit tests, shader compiler check, end-to-end integration runner, zone shots
+scripts/                 PowerShell launchers for play, full test suite, portrait baking & legacy extraction
+docs/                    Index (README.md), design docs, world/build specs, and original reference art
 src/                     Legacy v0.10 React + TypeScript web prototype
 ```
 
@@ -114,4 +133,4 @@ Project versioning follows: `0.10` baseline -> `+1.00` major (`1.10`) -> `+0.10`
 - `v1.10`: Full migration to Godot 4.8 Forward+ 3D, real-time + Slow-Mo ML combat, procedural PBR zones, and articulated cel-shaded 3D characters.
 - `v1.20`: 3D-baked animated expression portraits across all UI, full humanized prose pass, diegetic proximity interaction, riveted Steampunk HUD with Cortex LED, Dual-Tier `PlatformGraphics` (PC GPU + Mobile Lite), adaptive `TouchControlsUI` + safe-area HUD, and Cross-Progression (`SaveManager` v4 with SHA-256 checksum, Supabase `CloudSyncManager`, and offline `HINEL4:` Transfer Codes).
 - `v1.30`: Complete 8-Region World of HINEL (`bengkel_hinel`, `distrik_kuningan`, `ruang_mental`, `pelabuhan_data`, `hutan_keputusan`, `puncak_gradien`, `benteng_besi` + 5 WANTED ML Pioneers Wall, `pusat_frontal` Finale), Dynamic `BiomeAtmosphereManager` + Wind Engine + 10 biome shaders, World Map & Fast Travel (`[M]`), and Android-ready export preset + GitHub Actions Debug APK builder.
-- `v1.31`: Replaced static AI map image with a live 3D Miniature Diorama Map (`WorldMapDiorama3D` inside `SubViewport`, built 100% from HINEL's 3D procedural props & shaders) and added Developer Access password unlock inside the World Map (`[M]`) so developers can jump straight to any of the 8 zones during testing. See [`docs/08-world-map-spec.md`](docs/08-world-map-spec.md) and [`docs/09-cross-platform-build.md`](docs/09-cross-platform-build.md).
+- `v1.31`: Replaced static AI map image with a live 3D Miniature Diorama Map (`WorldMapDiorama3D` inside `SubViewport`, built 100% from HINEL's 3D procedural props & shaders) and added Developer Access password unlock inside the World Map (`[M]`) so developers can jump straight to any of the 8 zones during testing. See [`docs/01-desain/08-world-map-spec.md`](docs/01-desain/08-world-map-spec.md) and [`docs/04-roadmap-mobile-pc/09-cross-platform-build.md`](docs/04-roadmap-mobile-pc/09-cross-platform-build.md).

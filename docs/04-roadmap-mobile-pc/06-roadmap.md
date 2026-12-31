@@ -31,7 +31,7 @@
 - Toko dan ekonomi scrap.
 
 ### Fase 3 — Presentasi
-- [x] Prompt aset 8-bit tersedia di `docs/07-art-prompts.md` (karakter, latar, item).
+- [x] Prompt aset 8-bit tersedia di `docs/01-desain/07-art-prompts.md` (karakter, latar, item).
 - [x] Potret karakter 8-bit (Hinel, HINEL-0, Bob) di dialog, judul, dan galeri.
 - [x] Galeri Karakter + lightbox sheet lengkap.
 - [x] Sprite bergerak 4 arah (Hinel, HINEL-0, Bob) + animasi di galeri dan Bob di Distrik.

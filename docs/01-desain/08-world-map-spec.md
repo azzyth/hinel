@@ -110,7 +110,7 @@ Registered as an Autoload and called by `WorldRoot.load_zone(zone_id, spawn_id)`
 
 ## 5. Phased Execution Roadmap
 
-1. **Step 1 (Active):** `docs/08-world-map-spec.md`, `zones.json` + validator, `BiomeAtmosphereProfile`, `BiomeAtmosphereManager`, 5 biome shaders, 8 `.tres` atmosphere profiles, `world_root.gd` spawn/transition upgrade, World Map Overlay (`[M]`), and visual/atmosphere upgrade of all 3 Chapter 1 zones (`bengkel_hinel`, `distrik_kuningan`, `ruang_mental`).
+1. **Step 1 (Active):** `docs/01-desain/08-world-map-spec.md`, `zones.json` + validator, `BiomeAtmosphereProfile`, `BiomeAtmosphereManager`, 5 biome shaders, 8 `.tres` atmosphere profiles, `world_root.gd` spawn/transition upgrade, World Map Overlay (`[M]`), and visual/atmosphere upgrade of all 3 Chapter 1 zones (`bengkel_hinel`, `distrik_kuningan`, `ruang_mental`).
 2. **Step 2:** Build Zone 4 — `pelabuhan_data.tscn` (harbor docks, ironclad steamer, teal ocean shader, Leakage Valves puzzle).
 3. **Step 3:** Build Zone 5 — `hutan_keputusan.tscn` (lush emerald clockwork forest, falling leaves, wind grass/flowers, gnarled roots over mossy bevelled stone, Indivisible god-rays, Binary Split puzzle).
 4. **Step 4:** Build Zone 6 — `puncak_gradien.tscn` (terraced snow contours, alpine sunset, wind shear overshoot mechanic, brass observatory).
