@@ -367,7 +367,7 @@ func test_content_validation() -> bool:
 func test_world_zones_and_atmosphere() -> bool:
 	var db: ContentDB = ContentDB.new()
 	db.load_all()
-	assert_eq(db.zones.size(), 12, "zones.json defines 8 main regions + 4 transitional sub-maps")
+	assert_eq(db.zones.size(), 28, "zones.json defines 8 main regions + 4 transitional routes + 16 sub-maps")
 	assert_eq(db.resolve_zone_id("distrik-kuningan"), "distrik_kuningan", "legacy hyphen zone id resolves")
 	assert_eq(db.resolve_zone_id("unknown-place"), "bengkel_hinel", "unknown zone falls back to hub")
 	var implemented: int = 0
@@ -376,10 +376,22 @@ func test_world_zones_and_atmosphere() -> bool:
 		var prof: Resource = load(str(z.get("atmosphere_profile_path", "")))
 		assert_true(prof is BiomeAtmosphereProfile, "atmosphere profile loads for '%s'" % str(z.get("id", "")))
 		if prof is BiomeAtmosphereProfile:
-			assert_eq((prof as BiomeAtmosphereProfile).zone_id, str(z.get("id", "")), "profile zone_id matches '%s'" % str(z.get("id", "")))
+			assert_eq((prof as BiomeAtmosphereProfile).zone_id, str(z.get("parent_zone", z.get("id", ""))), "profile zone_id matches '%s'" % str(z.get("id", "")))
 		if bool(z.get("implemented", false)):
 			implemented += 1
-	assert_eq(implemented, 12, "All 12/12 zones including 4 transitional sub-maps implemented")
+	assert_eq(implemented, 28, "All 28/28 zones implemented")
+	var sub_counts: Dictionary = {}
+	for z_var: Variant in db.zones:
+		var z: Dictionary = z_var as Dictionary
+		var parent: String = str(z.get("parent_zone", ""))
+		if parent.is_empty():
+			continue
+		sub_counts[parent] = int(sub_counts.get(parent, 0)) + 1
+		assert_true(PainterlyScenery.THEMES.has(str(z.get("scenery", ""))), "sub-map '%s' has a scenery theme" % str(z.get("id", "")))
+		assert_true(db.dialogues_by_id.has(str((z.get("sub", {}) as Dictionary).get("lore_id", ""))), "sub-map '%s' has its lore dialogue" % str(z.get("id", "")))
+	assert_eq(sub_counts.size(), 8, "every main region has sub-maps")
+	for parent: String in sub_counts:
+		assert_eq(int(sub_counts[parent]), 2, "'%s' has two sub-maps" % parent)
 	assert_eq(ForgeProps.WANTED_PIONEERS.size(), 5, "Benteng Besi features 5 Wanted ML pioneers")
 	assert_true(not FileAccess.file_exists("res://assets/ui/world_map_hinel.jpg"), "No AI-illustrated world map image present")
 	assert_eq(WorldMapDiorama3D.REGION_POSITIONS.size(), 12, "3D World Map Diorama defines all 12 region & route anchors")

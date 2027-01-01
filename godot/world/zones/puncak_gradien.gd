@@ -68,13 +68,11 @@ func _ready() -> void:
 
 	# === TERRACED ALPINE SNOW & CONTOUR LOSS-LANDSCAPE FLOOR (34 x 18 m) ===
 	add_solid_box(Vector3(0.0, -0.5, 0.0), Vector3(34.0, 1.0, 18.0), ground_mat, "AlpineContourFloor")
-	add_solid_box(Vector3(0.0, 1.5, -8.8), Vector3(34.0, 4.0, 2.2), rock_mat, "NorthRidgeCliff")
+	add_solid_box(Vector3(0.0, -0.3, -8.8), Vector3(34.0, 1.0, 2.2), rock_mat, "NorthRidgeCliff")
+	add_invisible_boundary(Vector3(0.0, 1.4, -7.9), Vector3(34.0, 2.8, 0.4), "NorthRidgeGuard")
 	add_invisible_boundary(Vector3(0.0, 1.2, 7.6), Vector3(34.0, 2.6, 0.5), "SouthCliffGuard")
 	add_invisible_boundary(Vector3(-16.4, 1.2, 0.0), Vector3(0.5, 2.6, 18.0), "WestRidgeGuard")
 	add_invisible_boundary(Vector3(16.4, 1.2, 0.0), Vector3(0.5, 2.6, 18.0), "EastRidgeGuard")
-
-	# Colossal snow-capped alpine peaks in distant aerial haze
-	add_child(AlpineProps.build_mountain_crag_backdrop())
 
 	# Terraced snow-capped contour stone steps flanking the north observatory ridge
 	for bx: float in [-11.5, -5.2, 5.2, 11.8]:

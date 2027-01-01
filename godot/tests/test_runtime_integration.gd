@@ -457,6 +457,7 @@ func _run() -> void:
 	_check(BiomeAtmosphereManager.active_profile.preset_name == "cosmic_singularity", "Pusat Frontal applies cosmic_singularity atmosphere")
 	var pf_we: WorldEnvironment = world.current_zone.get_node_or_null("WorldEnvironment") as WorldEnvironment
 	_check(pf_we != null and pf_we.environment.sky.sky_material is ShaderMaterial, "Pusat Frontal mounts custom animated cosmic_vortex_sky ShaderMaterial")
+	_check(pf_we != null and (pf_we.environment.sky.sky_material as ShaderMaterial).shader.resource_path.ends_with("cosmic_vortex_sky.gdshader"), "Painted look keeps the cosmic vortex sky")
 	var pusat: ZonePusatFrontal = world.current_zone as ZonePusatFrontal
 	_check(pusat != null and pusat.get_awakened_resonator_count() == 0, "Pusat Frontal starts with 0 awakened Synthesis Resonators")
 	pusat.call("_on_resonator_activated", "puzzle.pusat.synth_data", "Mem I", "ok1")
@@ -542,7 +543,39 @@ func _run() -> void:
 	_check(not PlatformGraphics.is_mobile_ui_mode() and not PlatformGraphics.is_mobile_graphics_tier(), "Disabling Simulate Mobile Mode restores PC tier")
 	_check(not touch_ui.visible, "TouchControlsUI hidden automatically on PC mode")
 
+	# Sub-maps: walk through every gate and back again
+	for z_var: Variant in GameState.db.zones:
+		var sub_z: Dictionary = z_var as Dictionary
+		var parent_id: String = str(sub_z.get("parent_zone", ""))
+		if parent_id.is_empty():
+			continue
+		var sub_id: String = str(sub_z.get("id", ""))
+		GameState.zone_requested.emit(parent_id, "default")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var gate: InteractableProp = _find_portal(world.current_zone, sub_id)
+		_check(gate != null, "%s has a gate to %s" % [parent_id, sub_id])
+		GameState.zone_requested.emit(sub_id, "default")
+		for i: int in 20:
+			await get_tree().physics_frame
+		_check(world.current_zone.zone_id == sub_id, "Loaded sub-map %s" % sub_id)
+		_check(world.player.global_position.y > -0.2, "%s spawn stands on solid ground" % sub_id)
+		var back: InteractableProp = _find_portal(world.current_zone, parent_id)
+		_check(back != null and back.spawn_tag == "from_" + sub_id, "%s has a way back" % sub_id)
+		GameState.zone_requested.emit(parent_id, "from_" + sub_id)
+		for i: int in 20:
+			await get_tree().physics_frame
+		_check(world.current_zone.zone_id == parent_id and world.current_zone.spawn_points.has("from_" + sub_id), "Returned from %s" % sub_id)
+		_check(world.player.global_position.y > -0.2, "Return spawn from %s stands on solid ground" % sub_id)
+
 	TimeController.reset_time()
 	main.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame
+
+
+func _find_portal(zone: Node, target_id: String) -> InteractableProp:
+	for child: Node in zone.get_children():
+		if child is InteractableProp and (child as InteractableProp).action_kind == "zone" and (child as InteractableProp).target_id == target_id:
+			return child as InteractableProp
+	return null

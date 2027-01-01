@@ -125,25 +125,23 @@ static func build_clockwork_tree(pos: Vector3, scale_fac: float = 1.0, seed_val:
 		[Vector3(0.15, 5.65, -0.35), Vector3(1.70, 1.15, 1.55), canopy_sun],
 		[Vector3(-0.55, 4.2, -1.1), Vector3(1.55, 1.10, 1.45), canopy_deep],
 	]
+	var leaf_deep: Material = PainterlyScenery.foliage_material(1, Color(0.04, 0.20, 0.17), Color(0.22, 0.52, 0.24), Color.WHITE, 0.10)
+	var leaf_sun: Material = PainterlyScenery.foliage_material(1, Color(0.13, 0.38, 0.18), Color(0.66, 0.82, 0.28), Color.WHITE, 0.12)
+	var crown_idx: int = 0
 	for cd: Array in canopy_offsets:
-		var sph: SphereMesh = SphereMesh.new()
-		sph.radius = 1.0
-		sph.height = 2.0
-		sph.radial_segments = 10
-		sph.rings = 6
-		var mi: MeshInstance3D = _mesh(sph, cd[0] as Vector3, cd[2] as Material)
-		mi.scale = cd[1] as Vector3
-		root.add_child(mi)
+		var lit: bool = cd[2] == canopy_sun
+		root.add_child(PainterlyScenery.leaf_crown(cd[0] as Vector3, cd[1] as Vector3, leaf_sun if lit else leaf_deep, 24, seed_val + crown_idx * 13))
+		crown_idx += 1
 
 	# Hanging wind-swaying vines draped from the lower canopy
 	for vi in 4:
 		var vx: float = -1.6 + float(vi) * 1.08
 		var vine: MeshInstance3D = MeshInstance3D.new()
 		var vq: QuadMesh = QuadMesh.new()
-		vq.size = Vector2(0.28, 1.75)
+		vq.size = Vector2(0.55, 1.75)
 		vine.mesh = vq
 		vine.position = Vector3(vx, 3.0, 1.05)
-		vine.material_override = canopy_sun
+		vine.material_override = PainterlyScenery.foliage_material(3, Color(0.08, 0.28, 0.18), Color(0.48, 0.74, 0.26), Color.WHITE, 0.2)
 		root.add_child(vine)
 
 	return {"root": root, "gear": gear}
@@ -300,18 +298,14 @@ static func build_grass_and_wildflower_meadow(
 	var root: Node3D = Node3D.new()
 	root.name = "EmeraldWildflowerMeadow"
 
-	var grass_mat: ShaderMaterial = ProceduralMaterials.wind_foliage(
-		Color(0.12, 0.44, 0.16), Color(0.48, 0.86, 0.24), 0.44
-	)
-	var flower_mat: ShaderMaterial = ProceduralMaterials.wind_foliage(
-		Color(0.32, 0.62, 0.28), Color(0.98, 0.78, 0.86), 0.40
-	)
+	var grass_mat: ShaderMaterial = PainterlyScenery.foliage_material(0, Color(0.07, 0.27, 0.18), Color(0.58, 0.80, 0.26))
+	var flower_mat: ShaderMaterial = PainterlyScenery.foliage_material(2, Color(0.10, 0.34, 0.20), Color(0.52, 0.74, 0.30), Color(1.0, 0.66, 0.62))
 
 	var grass_mm: MultiMesh = MultiMesh.new()
 	grass_mm.transform_format = MultiMesh.TRANSFORM_3D
 	var blade: QuadMesh = QuadMesh.new()
-	blade.size = Vector2(0.42, 0.64)
-	blade.center_offset = Vector3(0.0, 0.32, 0.0)
+	blade.size = Vector2(0.62, 0.52)
+	blade.center_offset = Vector3(0.0, 0.26, 0.0)
 	grass_mm.mesh = blade
 	grass_mm.instance_count = grass_count
 

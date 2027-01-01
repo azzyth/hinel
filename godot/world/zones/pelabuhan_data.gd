@@ -101,8 +101,10 @@ func _ready() -> void:
 	# === MAIN WET TIMBER PIER & NORTH STONE QUAY ===
 	add_solid_box(Vector3(0.0, -0.5, -0.3), Vector3(31.0, 1.0, 11.4), pier_wood, "HarborTimberPier")
 	# Bevelled stone quay retaining wall along north edge
-	add_solid_box(Vector3(0.0, 1.8, -6.4), Vector3(32.0, 4.4, 1.4), quay_stone, "NorthQuayWall")
-	add_decor_box(Vector3(0.0, 4.05, -5.65), Vector3(32.2, 0.22, 0.45), iron_mat)
+	add_solid_box(Vector3(0.0, -0.85, -6.4), Vector3(32.0, 2.4, 1.4), quay_stone, "NorthQuayWall")
+	add_invisible_boundary(Vector3(0.0, 1.4, -6.0), Vector3(32.0, 2.8, 0.4), "NorthQuayGuard")
+	add_decor_box(Vector3(12.2, -0.8, -8.8), Vector3(3.4, 3.2, 3.4), quay_stone) # lighthouse footing
+	add_decor_box(Vector3(0.0, 0.42, -5.75), Vector3(32.2, 0.14, 0.22), iron_mat) # low quay rail
 	# Invisible perimeter pier boundaries (zero foreground wall bars)
 	add_invisible_boundary(Vector3(0.0, 1.2, 5.35), Vector3(31.2, 2.6, 0.4), "SouthPierGuard")
 	add_invisible_boundary(Vector3(-15.4, 1.2, 0.0), Vector3(0.5, 2.6, 12.0), "WestPierGuard")
@@ -485,8 +487,9 @@ func _ready() -> void:
 	# Warm pier lanterns along north quay
 	for lx: float in [-9.2, 0.6, 7.8]:
 		var sc: Node3D = SteampunkProps.build_wall_sconce(2.2, 9.5, lx * 0.3)
-		sc.position = Vector3(lx, 2.8, -5.62)
+		sc.position = Vector3(lx, 2.3, -5.62)
 		add_child(sc)
+		add_decor_box(Vector3(lx, 1.15, -5.78), Vector3(0.16, 2.3, 0.16), ProceduralMaterials.forged_iron())
 
 	if GameState:
 		GameState.state_changed.connect(_sync_harbor_state)

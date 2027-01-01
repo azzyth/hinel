@@ -53,6 +53,7 @@ func _ready() -> void:
 	_build_route_connections()
 	_build_all_8_miniature_landmarks()
 	_build_active_markers()
+	_build_sub_map_orbs()
 
 
 func _setup_lighting_and_camera() -> void:
@@ -340,7 +341,36 @@ func _build_active_markers() -> void:
 	add_child(_select_ring)
 
 
+## Small brass orbs circling each region, one per sub-map.
+func _game_db() -> ContentDB:
+	# looked up by path so headless test scripts can compile this class without autoloads
+	var gs: Node = get_node_or_null("/root/GameState")
+	return gs.get("db") as ContentDB if gs != null else null
+
+
+func _build_sub_map_orbs() -> void:
+	var db: ContentDB = _game_db()
+	if db == null:
+		return
+	var orb_mat: Material = ProceduralMaterials.glowing_glass(Color(0.42, 0.96, 0.9), 2.4, 0.9)
+	var counts: Dictionary = {}
+	for z_var: Variant in db.zones:
+		var z: Dictionary = z_var as Dictionary
+		var parent: String = str(z.get("parent_zone", ""))
+		if parent.is_empty() or not REGION_POSITIONS.has(parent):
+			continue
+		var i: int = int(counts.get(parent, 0))
+		counts[parent] = i + 1
+		var at: Vector3 = (REGION_POSITIONS[parent] as Vector3) + Vector3(-1.35 if i % 2 == 0 else 1.35, 0.35, 0.85)
+		_mini_cyl(self, 0.02, 0.2, 0.22, at + Vector3(0.0, 0.11, 0.0), orb_mat)
+		_mini_cyl(self, 0.2, 0.02, 0.22, at + Vector3(0.0, -0.11, 0.0), orb_mat)
+
+
 func set_markers(current_zone_id: String, selected_zone_id: String) -> void:
+	var db: ContentDB = _game_db()
+	if db != null:
+		current_zone_id = str(db.get_zone(current_zone_id).get("parent_zone", current_zone_id))
+		selected_zone_id = str(db.get_zone(selected_zone_id).get("parent_zone", selected_zone_id))
 	if _beacon != null and REGION_POSITIONS.has(current_zone_id):
 		var cp: Vector3 = REGION_POSITIONS[current_zone_id] as Vector3
 		_beacon.position = Vector3(cp.x, cp.y, cp.z)

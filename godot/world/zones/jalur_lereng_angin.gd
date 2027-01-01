@@ -105,9 +105,6 @@ func _ready() -> void:
 		Vector3(2.4, 2.4, 1.8)
 	)
 
-	# Tier 3 alpine backdrop crags
-	add_child(AlpineProps.build_mountain_crag_backdrop())
-
 	# West portal -> Hutan Keputusan
 	var west_arch: Node3D = ForestProps.build_root_gate_arch(Vector3(-14.2, 0.0, 0.8), 0.0)
 	add_child(west_arch)

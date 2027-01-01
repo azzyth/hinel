@@ -654,8 +654,9 @@ func refresh() -> void:
 	var slot: Dictionary = GameState.get_curriculum_slot()
 
 	var z_slot: Dictionary = {}
+	var cur_zone: String = str(GameState.db.get_zone(GameState.zone_id).get("parent_zone", GameState.zone_id))
 	for cur_var: Variant in GameState.db.curriculum:
-		if cur_var is Dictionary and str((cur_var as Dictionary).get("zoneId", "")) == GameState.zone_id:
+		if cur_var is Dictionary and str((cur_var as Dictionary).get("zoneId", "")) == cur_zone:
 			z_slot = cur_var as Dictionary
 			break
 	if z_slot.is_empty():

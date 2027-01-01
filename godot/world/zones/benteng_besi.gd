@@ -75,8 +75,9 @@ func _ready() -> void:
 
 	# === MOLTEN GRATE FORGE FLOOR & IRON CITADEL WALLS (34 x 18 m) ===
 	add_solid_box(Vector3(0.0, -0.5, 0.0), Vector3(34.0, 1.0, 18.0), _floor_mat, "ForgeGrateFloor")
-	add_solid_box(Vector3(0.0, 2.8, -8.4), Vector3(34.0, 6.0, 1.6), fortress_wall, "NorthFortressWall")
-	add_decor_box(Vector3(0.0, 5.8, -7.5), Vector3(34.2, 0.35, 0.65), iron_mat)
+	add_solid_box(Vector3(0.0, 0.1, -8.4), Vector3(34.0, 1.4, 1.6), fortress_wall, "NorthFortressWall")
+	add_invisible_boundary(Vector3(0.0, 1.8, -8.0), Vector3(34.0, 3.6, 0.4), "NorthForgeGuard")
+	add_decor_box(Vector3(0.0, 0.92, -7.65), Vector3(34.2, 0.18, 0.4), iron_mat)
 	add_invisible_boundary(Vector3(0.0, 1.2, 7.6), Vector3(34.0, 2.6, 0.5), "SouthForgeGuard")
 	add_invisible_boundary(Vector3(-16.4, 1.2, 0.0), Vector3(0.5, 2.6, 18.0), "WestForgeGuard")
 	add_invisible_boundary(Vector3(16.4, 1.2, 0.0), Vector3(0.5, 2.6, 18.0), "EastForgeGuard")

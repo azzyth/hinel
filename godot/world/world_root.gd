@@ -87,6 +87,7 @@ func load_zone(target_zone_id: String, spawn_id: String = "default") -> void:
 		return
 
 	var next_zone: ZoneBase = packed.instantiate() as ZoneBase
+	next_zone.set_meta("zone_meta", zone_meta)
 	_zone_holder.add_child(next_zone)
 	current_zone = next_zone
 
@@ -106,6 +107,8 @@ func load_zone(target_zone_id: String, spawn_id: String = "default") -> void:
 		GameState.spawn_id = resolved_spawn
 	GameState.mark_zone_discovered(canonical_id)
 
+	_add_sub_map_gates(next_zone, canonical_id, str(zone_meta.get("scenery", "")))
+
 	var spawn_pos: Vector3 = next_zone.get_spawn_position(resolved_spawn)
 	if resolved_spawn == "saved":
 		spawn_pos = GameState.player_pos
@@ -114,13 +117,20 @@ func load_zone(target_zone_id: String, spawn_id: String = "default") -> void:
 	companion.global_position = player.global_position + Vector3(-1.3, 0.0, -0.7)
 	camera_rig.bounds_xz = next_zone.camera_bounds_xz
 	camera_rig.in_combat_framing = false
+	var scenery: String = str(zone_meta.get("scenery", ""))
+	camera_rig.base_offset = Hd2dCameraRig.ROOM_OFFSET if scenery.is_empty() else PainterlyScenery.VISTA_OFFSET
+	if not scenery.is_empty():
+		next_zone.add_child(PainterlyScenery.build_vista(scenery, -2.4, float(hash(canonical_id) % 97)))
 	camera_rig.snap_to_target()
 
 	# Apply Per-Zone Dynamic Atmosphere Profile + Wind Engine + Dual-Tier Graphics scaling
 	if atmo_mgr != null and profile != null and atmo_mgr.has_method("apply_zone_atmosphere"):
-		atmo_mgr.call("apply_zone_atmosphere", profile, next_zone, is_transition)
+		atmo_mgr.call("apply_zone_atmosphere", profile, next_zone, is_transition and scenery.is_empty())
 	elif PlatformGraphics != null:
 		PlatformGraphics.apply_to_scene_root(self)
+
+	if not scenery.is_empty():
+		PainterlyScenery.apply_look(next_zone, scenery)
 
 	# Offline-first auto-save + background cloud push on interactive zone transitions
 	if is_transition and resolved_spawn != "saved" and DisplayServer.get_name() != "headless":
@@ -128,6 +138,25 @@ func load_zone(target_zone_id: String, spawn_id: String = "default") -> void:
 
 	zone_loaded.emit(next_zone.zone_title, next_zone.zone_subtitle)
 	GameState.notify_zone_entered(canonical_id)
+
+
+## Places a gate for every sub-map whose parent_zone is this zone, plus the spawn used on the way back.
+func _add_sub_map_gates(zone: ZoneBase, parent_id: String, scenery: String) -> void:
+	for z_var: Variant in GameState.db.zones:
+		var child: Dictionary = z_var as Dictionary
+		if str(child.get("parent_zone", "")) != parent_id:
+			continue
+		var cid: String = str(child.get("id", ""))
+		var at: Array = (child.get("sub", {}) as Dictionary).get("gate_pos", [0.0, 0.0, 0.0]) as Array
+		var pos: Vector3 = Vector3(float(at[0]), float(at[1]), float(at[2]))
+		var gate: Node3D = PainterlyScenery.build_gate(scenery if not scenery.is_empty() else "dawn_city")
+		gate.name = "Gate_" + cid
+		gate.position = pos
+		if pos.z > 2.0:
+			gate.scale = Vector3(0.5, 0.5, 0.5) # keep foreground gates from covering the player
+		zone.add_child(gate)
+		zone.add_interactable(pos, "to-" + cid.replace("_", "-"), str(child.get("name", cid)), "zone", cid, {}, "default", 1.6, gate)
+		zone.spawn_points["from_" + cid] = pos + Vector3(0.0, 0.0, 1.3 if pos.z < 2.0 else -1.3)
 
 
 func _on_battle_requested(enemy_id: String) -> void:

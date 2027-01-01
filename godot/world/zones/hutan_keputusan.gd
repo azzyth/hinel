@@ -73,14 +73,11 @@ func _ready() -> void:
 	# === LUSH DAPPLED EMERALD FOREST FLOOR (34 x 18 m) ===
 	add_solid_box(Vector3(0.0, -0.5, 0.0), Vector3(34.0, 1.0, 18.0), ground_mat, "ForestGladeFloor")
 	# Terraced mossy stone ruins along north edge (Indivisible depth framing!)
-	add_solid_box(Vector3(0.0, 1.6, -8.8), Vector3(34.0, 4.2, 2.2), moss_stone, "NorthRuinTerrace")
+	add_solid_box(Vector3(0.0, -0.3, -8.8), Vector3(34.0, 1.0, 2.2), moss_stone, "NorthRuinTerrace")
+	add_invisible_boundary(Vector3(0.0, 1.4, -7.9), Vector3(34.0, 2.8, 0.4), "NorthForestGuard")
 	add_invisible_boundary(Vector3(0.0, 1.2, 7.6), Vector3(34.0, 2.6, 0.5), "SouthForestGuard")
 	add_invisible_boundary(Vector3(-16.4, 1.2, 0.0), Vector3(0.5, 2.6, 18.0), "WestForestGuard")
 	add_invisible_boundary(Vector3(16.4, 1.2, 0.0), Vector3(0.5, 2.6, 18.0), "EastForestGuard")
-
-	# Distant ruined Kaanul watchtower silhouette behind the canopy
-	add_decor_box(Vector3(-2.5, 6.4, -14.5), Vector3(4.2, 12.8, 3.6), moss_stone)
-	add_decor_box(Vector3(-2.5, 13.0, -14.5), Vector3(4.8, 0.8, 4.2), moss_stone)
 
 	# === GNARLED CLOCKWORK EMERALD TREES & MULTI-MESH GRASS / WILDFLOWERS ===
 	var tree_spots: Array = [
@@ -88,9 +85,8 @@ func _ready() -> void:
 		[Vector3(-7.4, 0.0, -6.8), 1.25, 22],
 		[Vector3(-1.8, 0.0, -6.5), 1.10, 33],
 		[Vector3(12.2, 0.0, -6.4), 1.20, 44],
-		[Vector3(-13.8, 0.0, 5.4), 0.95, 55],
-		[Vector3(2.8, 0.0, 6.8), 1.05, 66],
-		[Vector3(13.6, 0.0, 6.2), 1.00, 77],
+		[Vector3(-16.2, 0.0, -1.0), 0.95, 55],
+		[Vector3(16.2, 0.0, -0.5), 1.00, 77],
 	]
 	for tdata: Array in tree_spots:
 		var tp: Dictionary = ForestProps.build_clockwork_tree(tdata[0] as Vector3, float(tdata[1]), int(tdata[2]))

@@ -16,7 +16,7 @@
     "fast_travel_enabled": true,
     "map_pos": [0.145, 0.255],
     "default_spawn": "default",
-    "spawns": ["default", "from_district"],
+    "spawns": ["default", "from_district", "from_bengkel_taman_atap", "from_bengkel_kanal_belakang"],
     "npcs": ["automaton"],
     "enemies": [],
     "portals": [
@@ -25,6 +25,20 @@
         "label": "Distrik Kuningan",
         "target_zone": "distrik_kuningan",
         "target_spawn": "from_workshop",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-bengkel-taman-atap",
+        "label": "Taman Atap",
+        "target_zone": "bengkel_taman_atap",
+        "target_spawn": "default",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-bengkel-kanal-belakang",
+        "label": "Kanal Belakang",
+        "target_zone": "bengkel_kanal_belakang",
+        "target_spawn": "default",
         "unlock_flag": ""
       }
     ]
@@ -36,6 +50,7 @@
     "subtitle": "Steampunk-Neon Metropolis · Marta's Stall, Bob & Steam Railway",
     "chapter": "Chapter 1 · Hub",
     "ml_topic": "Scrap Economy, Burnout Lore & Regional Transit",
+    "scenery": "neon_city",
     "scene_path": "res://world/zones/distrik_kuningan.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/distrik_kuningan.tres",
     "biome_badge": "Neon Brass City",
@@ -46,7 +61,7 @@
     "fast_travel_enabled": true,
     "map_pos": [0.33, 0.32],
     "default_spawn": "default",
-    "spawns": ["default", "from_workshop", "from_mental", "from_pelabuhan", "from_puncak"],
+    "spawns": ["default", "from_workshop", "from_mental", "from_pelabuhan", "from_puncak", "from_distrik_pasar_lentera", "from_distrik_menara_jam"],
     "npcs": ["bob-the-slayer", "shopkeeper-marta", "citizen-burnout"],
     "enemies": [],
     "portals": [
@@ -77,6 +92,20 @@
         "target_zone": "puncak_gradien",
         "target_spawn": "from_district",
         "unlock_flag": "story.bab3.complete"
+      },
+      {
+        "id": "to-distrik-pasar-lentera",
+        "label": "Pasar Lentera",
+        "target_zone": "distrik_pasar_lentera",
+        "target_spawn": "default",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-distrik-menara-jam",
+        "label": "Pelataran Menara Jam",
+        "target_zone": "distrik_menara_jam",
+        "target_spawn": "default",
+        "unlock_flag": ""
       }
     ]
   },
@@ -87,6 +116,7 @@
     "subtitle": "Violet Chalk Abyss · Negative Frontal Manifestations",
     "chapter": "Chapter 1 · Dungeon",
     "ml_topic": "Overfitting, Underfitting & Distribution Shift",
+    "scenery": "void",
     "scene_path": "res://world/zones/ruang_mental.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/ruang_mental.tres",
     "biome_badge": "Violet Void",
@@ -95,9 +125,9 @@
     "completed_flag": "story.bab1.complete",
     "implemented": true,
     "fast_travel_enabled": true,
-    "map_pos": [0.50, 0.51],
+    "map_pos": [0.5, 0.51],
     "default_spawn": "default",
-    "spawns": ["default", "from_district", "from_hutan"],
+    "spawns": ["default", "from_district", "from_hutan", "from_mental_taman_gema", "from_mental_jembatan_pikiran"],
     "npcs": [],
     "enemies": ["scrap-hound", "nf-syntax", "nf-shifter"],
     "portals": [
@@ -114,6 +144,20 @@
         "target_zone": "hutan_keputusan",
         "target_spawn": "from_mental",
         "unlock_flag": "story.bab2.complete"
+      },
+      {
+        "id": "to-mental-taman-gema",
+        "label": "Taman Gema",
+        "target_zone": "mental_taman_gema",
+        "target_spawn": "default",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-mental-jembatan-pikiran",
+        "label": "Jembatan Pikiran",
+        "target_zone": "mental_jembatan_pikiran",
+        "target_spawn": "default",
+        "unlock_flag": ""
       }
     ]
   },
@@ -124,6 +168,7 @@
     "subtitle": "Coastal Teal Mist · Cargo Docks & Leakage Valves",
     "chapter": "Chapter 2",
     "ml_topic": "Data Cleaning, Missing Values, Outliers & Data Leakage",
+    "scenery": "harbor",
     "scene_path": "res://world/zones/pelabuhan_data.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/pelabuhan_data.tres",
     "biome_badge": "Coastal Teal Mist",
@@ -132,9 +177,9 @@
     "completed_flag": "story.bab2.complete",
     "implemented": true,
     "fast_travel_enabled": true,
-    "map_pos": [0.27, 0.70],
+    "map_pos": [0.27, 0.7],
     "default_spawn": "default",
-    "spawns": ["default", "from_district", "from_hutan"],
+    "spawns": ["default", "from_district", "from_hutan", "from_pelabuhan_mercusuar", "from_pelabuhan_rawa_bakau"],
     "npcs": ["npc-nora-tides"],
     "enemies": ["nf-sludge-mire", "nf-leakage-illusionist"],
     "portals": [
@@ -151,6 +196,20 @@
         "target_zone": "jalur_kabut_akar",
         "target_spawn": "from_pelabuhan",
         "unlock_flag": "story.bab2.complete"
+      },
+      {
+        "id": "to-pelabuhan-mercusuar",
+        "label": "Karang Mercusuar",
+        "target_zone": "pelabuhan_mercusuar",
+        "target_spawn": "default",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-pelabuhan-rawa-bakau",
+        "label": "Rawa Bakau",
+        "target_zone": "pelabuhan_rawa_bakau",
+        "target_spawn": "default",
+        "unlock_flag": ""
       }
     ]
   },
@@ -161,6 +220,7 @@
     "subtitle": "Salt-to-Canopy Causeway · Border Road & Roaming Anomalies",
     "chapter": "Chapter 2→3 · Route",
     "ml_topic": "Transition: Noisy Brine Data -> Decision Splits",
+    "scenery": "forest",
     "scene_path": "res://world/zones/jalur_kabut_akar.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/jalur_kabut_akar.tres",
     "biome_badge": "Mist & Canopy",
@@ -198,6 +258,7 @@
     "subtitle": "Emerald Clockwork Forest · Root Gate & Binary Crossroads",
     "chapter": "Chapter 3",
     "ml_topic": "Decision Trees, Gini/Entropy Splits, Pruning & Random Forest",
+    "scenery": "forest",
     "scene_path": "res://world/zones/hutan_keputusan.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/hutan_keputusan.tres",
     "biome_badge": "Emerald Wind Forest",
@@ -208,7 +269,7 @@
     "fast_travel_enabled": true,
     "map_pos": [0.59, 0.79],
     "default_spawn": "default",
-    "spawns": ["default", "from_pelabuhan", "from_mental", "from_puncak", "from_benteng"],
+    "spawns": ["default", "from_pelabuhan", "from_mental", "from_puncak", "from_benteng", "from_hutan_danau_teratai", "from_hutan_rongga_akar"],
     "npcs": ["npc-tala-bough"],
     "enemies": ["nf-briar-judge", "nf-splintered-self"],
     "portals": [
@@ -239,6 +300,20 @@
         "target_zone": "benteng_besi",
         "target_spawn": "from_hutan",
         "unlock_flag": "story.bab4.complete"
+      },
+      {
+        "id": "to-hutan-danau-teratai",
+        "label": "Danau Teratai",
+        "target_zone": "hutan_danau_teratai",
+        "target_spawn": "default",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-hutan-rongga-akar",
+        "label": "Rongga Akar Tua",
+        "target_zone": "hutan_rongga_akar",
+        "target_spawn": "default",
+        "unlock_flag": ""
       }
     ]
   },
@@ -249,6 +324,7 @@
     "subtitle": "3-Tier Emerald-to-Alpine Ascent · Greenery -> Climb -> Peak",
     "chapter": "Chapter 3→4 · Route",
     "ml_topic": "Transition: Forest Splits -> Steep Loss Slopes",
+    "scenery": "falls",
     "scene_path": "res://world/zones/jalur_lereng_angin.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/jalur_lereng_angin.tres",
     "biome_badge": "3-Tier Ascent",
@@ -286,6 +362,7 @@
     "subtitle": "Alpine Sunset Contours · Wind Shear & Brass Observatory",
     "chapter": "Chapter 4",
     "ml_topic": "Gradient Descent, Learning Rate, Momentum & Local Minima",
+    "scenery": "alpine",
     "scene_path": "res://world/zones/puncak_gradien.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/puncak_gradien.tres",
     "biome_badge": "Alpine Sunset",
@@ -294,9 +371,9 @@
     "completed_flag": "story.bab4.complete",
     "implemented": true,
     "fast_travel_enabled": true,
-    "map_pos": [0.675, 0.30],
+    "map_pos": [0.675, 0.3],
     "default_spawn": "default",
-    "spawns": ["default", "from_district", "from_hutan", "from_benteng", "from_pusat"],
+    "spawns": ["default", "from_district", "from_hutan", "from_benteng", "from_pusat", "from_puncak_air_terjun", "from_puncak_teras_awan"],
     "npcs": ["npc-kaelen-warden"],
     "enemies": ["nf-overshoot-stag", "nf-vanishing-wraith"],
     "portals": [
@@ -327,6 +404,20 @@
         "target_zone": "jalur_celah_frontal",
         "target_spawn": "from_puncak",
         "unlock_flag": "story.bab5.complete"
+      },
+      {
+        "id": "to-puncak-air-terjun",
+        "label": "Air Terjun Bertingkat",
+        "target_zone": "puncak_air_terjun",
+        "target_spawn": "default",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-puncak-teras-awan",
+        "label": "Teras Awan",
+        "target_zone": "puncak_teras_awan",
+        "target_spawn": "default",
+        "unlock_flag": ""
       }
     ]
   },
@@ -337,6 +428,7 @@
     "subtitle": "3-Tier Alpine-to-Furnace Descent · Snow -> Ash Pipes -> Forge Gate",
     "chapter": "Chapter 4→5 · Route",
     "ml_topic": "Transition: Alpine Slopes -> Deep Iron Layers",
+    "scenery": "forge",
     "scene_path": "res://world/zones/jalur_abu_besi.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/jalur_abu_besi.tres",
     "biome_badge": "3-Tier Descent",
@@ -374,6 +466,7 @@
     "subtitle": "Iron Furnace Citadel · Hidden Layers & Authority Control",
     "chapter": "Chapter 5",
     "ml_topic": "Neural Networks, Backpropagation, Vanishing Gradients & Bias",
+    "scenery": "forge",
     "scene_path": "res://world/zones/benteng_besi.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/benteng_besi.tres",
     "biome_badge": "Iron Forge",
@@ -384,7 +477,7 @@
     "fast_travel_enabled": true,
     "map_pos": [0.835, 0.62],
     "default_spawn": "default",
-    "spawns": ["default", "from_hutan", "from_puncak", "from_pusat"],
+    "spawns": ["default", "from_hutan", "from_puncak", "from_pusat", "from_benteng_tambang_bara", "from_benteng_halaman_roda"],
     "npcs": ["npc-kaelen-warden"],
     "enemies": ["nf-false-positive-phantom", "nf-furnace-warden"],
     "portals": [
@@ -408,6 +501,20 @@
         "target_zone": "jalur_celah_frontal",
         "target_spawn": "from_benteng",
         "unlock_flag": "story.bab5.complete"
+      },
+      {
+        "id": "to-benteng-tambang-bara",
+        "label": "Tambang Bara",
+        "target_zone": "benteng_tambang_bara",
+        "target_spawn": "default",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-benteng-halaman-roda",
+        "label": "Halaman Roda Gigi",
+        "target_zone": "benteng_halaman_roda",
+        "target_spawn": "default",
+        "unlock_flag": ""
       }
     ]
   },
@@ -418,6 +525,7 @@
     "subtitle": "3-Tier Fractured Approach · Frost & Iron -> Quiet Camp -> Singularity Rim",
     "chapter": "Chapter 5→Finale · Route",
     "ml_topic": "Transition: Deep Audits -> Facing Burnout & Generalization",
+    "scenery": "void",
     "scene_path": "res://world/zones/jalur_celah_frontal.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/jalur_celah_frontal.tres",
     "biome_badge": "Quiet Camp Approach",
@@ -462,6 +570,7 @@
     "subtitle": "Cosmic Singularity Vortex · Origin of Burnout",
     "chapter": "Finale",
     "ml_topic": "Grand Synthesis — Generalization vs Memorization",
+    "scenery": "void",
     "scene_path": "res://world/zones/pusat_frontal.tscn",
     "atmosphere_profile_path": "res://world/atmosphere/profiles/pusat_frontal.tres",
     "biome_badge": "Cosmic Vortex",
@@ -472,7 +581,7 @@
     "fast_travel_enabled": true,
     "map_pos": [0.855, 0.24],
     "default_spawn": "default",
-    "spawns": ["default", "from_puncak", "from_benteng"],
+    "spawns": ["default", "from_puncak", "from_benteng", "from_pusat_pecahan_memori", "from_pusat_tangga_bintang"],
     "npcs": [],
     "enemies": ["mc-negafront"],
     "portals": [
@@ -489,7 +598,645 @@
         "target_zone": "jalur_celah_frontal",
         "target_spawn": "from_pusat",
         "unlock_flag": ""
+      },
+      {
+        "id": "to-pusat-pecahan-memori",
+        "label": "Pecahan Memori",
+        "target_zone": "pusat_pecahan_memori",
+        "target_spawn": "default",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-pusat-tangga-bintang",
+        "label": "Tangga Bintang",
+        "target_zone": "pusat_tangga_bintang",
+        "target_spawn": "default",
+        "unlock_flag": ""
       }
     ]
+  },
+  {
+    "id": "bengkel_taman_atap",
+    "legacy_id": "bengkel-taman-atap",
+    "name": "Taman Atap",
+    "subtitle": "Rooftop Garden Above the Workshop",
+    "chapter": "Chapter 1 · Hub",
+    "ml_topic": "Generalization, Datasets & Cortex Calibration",
+    "parent_zone": "bengkel_hinel",
+    "scenery": "dawn_city",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/bengkel_hinel.tres",
+    "biome_badge": "Amber Atelier",
+    "badge_color": "#FFD24A",
+    "unlock_flag": "",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.1, 0.185],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-bengkel-taman-atap",
+        "label": "Back to Bengkel HINEL",
+        "target_zone": "bengkel_hinel",
+        "target_spawn": "from_bengkel_taman_atap",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "courtyard",
+      "landmark": "garden",
+      "gate_pos": [-3.2, 0.0, 3.4],
+      "lore_id": "lore-bengkel-taman-atap",
+      "lore_label": "Seedling Ledger"
+    }
+  },
+  {
+    "id": "bengkel_kanal_belakang",
+    "legacy_id": "bengkel-kanal-belakang",
+    "name": "Kanal Belakang",
+    "subtitle": "The Old Waterwheel Behind the Shop",
+    "chapter": "Chapter 1 · Hub",
+    "ml_topic": "Generalization, Datasets & Cortex Calibration",
+    "parent_zone": "bengkel_hinel",
+    "scenery": "dawn_city",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/bengkel_hinel.tres",
+    "biome_badge": "Amber Atelier",
+    "badge_color": "#FFD24A",
+    "unlock_flag": "",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.19, 0.185],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-bengkel-kanal-belakang",
+        "label": "Back to Bengkel HINEL",
+        "target_zone": "bengkel_hinel",
+        "target_spawn": "from_bengkel_kanal_belakang",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "causeway",
+      "landmark": "waterwheel",
+      "gate_pos": [2.8, 0.0, 3.4],
+      "lore_id": "lore-bengkel-kanal-belakang",
+      "lore_label": "Wheel Maintenance Plate"
+    }
+  },
+  {
+    "id": "distrik_pasar_lentera",
+    "legacy_id": "distrik-pasar-lentera",
+    "name": "Pasar Lentera",
+    "subtitle": "Lantern Market on the Brass Canal",
+    "chapter": "Chapter 1 · Hub",
+    "ml_topic": "Scrap Economy, Burnout Lore & Regional Transit",
+    "parent_zone": "distrik_kuningan",
+    "scenery": "neon_city",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/distrik_kuningan.tres",
+    "biome_badge": "Neon Brass City",
+    "badge_color": "#22FFE5",
+    "unlock_flag": "",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.285, 0.25],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-distrik-pasar-lentera",
+        "label": "Back to Distrik Kuningan",
+        "target_zone": "distrik_kuningan",
+        "target_spawn": "from_distrik_pasar_lentera",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "causeway",
+      "landmark": "stalls",
+      "gate_pos": [-2.2, 0.0, -5.3],
+      "lore_id": "lore-distrik-pasar-lentera",
+      "lore_label": "Price Board"
+    }
+  },
+  {
+    "id": "distrik_menara_jam",
+    "legacy_id": "distrik-menara-jam",
+    "name": "Pelataran Menara Jam",
+    "subtitle": "Courtyard of the District Clock",
+    "chapter": "Chapter 1 · Hub",
+    "ml_topic": "Scrap Economy, Burnout Lore & Regional Transit",
+    "parent_zone": "distrik_kuningan",
+    "scenery": "neon_city",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/distrik_kuningan.tres",
+    "biome_badge": "Neon Brass City",
+    "badge_color": "#22FFE5",
+    "unlock_flag": "",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.375, 0.25],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-distrik-menara-jam",
+        "label": "Back to Distrik Kuningan",
+        "target_zone": "distrik_kuningan",
+        "target_spawn": "from_distrik_menara_jam",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "courtyard",
+      "landmark": "clocktower",
+      "gate_pos": [9.8, 0.0, -5.3],
+      "lore_id": "lore-distrik-menara-jam",
+      "lore_label": "Clockkeeper Note"
+    }
+  },
+  {
+    "id": "mental_taman_gema",
+    "legacy_id": "mental-taman-gema",
+    "name": "Taman Gema",
+    "subtitle": "Garden of Echoes",
+    "chapter": "Chapter 1 · Dungeon",
+    "ml_topic": "Overfitting, Underfitting & Distribution Shift",
+    "parent_zone": "ruang_mental",
+    "scenery": "void",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/ruang_mental.tres",
+    "biome_badge": "Violet Void",
+    "badge_color": "#C44DFF",
+    "unlock_flag": "",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.455, 0.44],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-mental-taman-gema",
+        "label": "Back to Ruang Mental",
+        "target_zone": "ruang_mental",
+        "target_spawn": "from_mental_taman_gema",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "islands",
+      "landmark": "shards",
+      "gate_pos": [-7.2, 0.0, -5.3],
+      "lore_id": "lore-mental-taman-gema",
+      "lore_label": "Echoing Stone"
+    }
+  },
+  {
+    "id": "mental_jembatan_pikiran",
+    "legacy_id": "mental-jembatan-pikiran",
+    "name": "Jembatan Pikiran",
+    "subtitle": "A Bridge Between Two Thoughts",
+    "chapter": "Chapter 1 · Dungeon",
+    "ml_topic": "Overfitting, Underfitting & Distribution Shift",
+    "parent_zone": "ruang_mental",
+    "scenery": "void",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/ruang_mental.tres",
+    "biome_badge": "Violet Void",
+    "badge_color": "#C44DFF",
+    "unlock_flag": "",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.545, 0.44],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-mental-jembatan-pikiran",
+        "label": "Back to Ruang Mental",
+        "target_zone": "ruang_mental",
+        "target_spawn": "from_mental_jembatan_pikiran",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "causeway",
+      "landmark": "shards",
+      "gate_pos": [4.8, 0.0, -5.3],
+      "lore_id": "lore-mental-jembatan-pikiran",
+      "lore_label": "Half-built Span"
+    }
+  },
+  {
+    "id": "pelabuhan_mercusuar",
+    "legacy_id": "pelabuhan-mercusuar",
+    "name": "Karang Mercusuar",
+    "subtitle": "Lighthouse Reef",
+    "chapter": "Chapter 2",
+    "ml_topic": "Data Cleaning, Missing Values, Outliers & Data Leakage",
+    "parent_zone": "pelabuhan_data",
+    "scenery": "harbor",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/pelabuhan_data.tres",
+    "biome_badge": "Coastal Teal Mist",
+    "badge_color": "#3FBF9F",
+    "unlock_flag": "story.bab1.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.225, 0.63],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-pelabuhan-mercusuar",
+        "label": "Back to Pelabuhan Data",
+        "target_zone": "pelabuhan_data",
+        "target_spawn": "from_pelabuhan_mercusuar",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "terraces",
+      "landmark": "lighthouse",
+      "gate_pos": [12.5, 0.0, -4.0],
+      "lore_id": "lore-pelabuhan-mercusuar",
+      "lore_label": "Keeper Logbook"
+    }
+  },
+  {
+    "id": "pelabuhan_rawa_bakau",
+    "legacy_id": "pelabuhan-rawa-bakau",
+    "name": "Rawa Bakau",
+    "subtitle": "Mangrove Shallows",
+    "chapter": "Chapter 2",
+    "ml_topic": "Data Cleaning, Missing Values, Outliers & Data Leakage",
+    "parent_zone": "pelabuhan_data",
+    "scenery": "harbor",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/pelabuhan_data.tres",
+    "biome_badge": "Coastal Teal Mist",
+    "badge_color": "#3FBF9F",
+    "unlock_flag": "story.bab1.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.315, 0.63],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-pelabuhan-rawa-bakau",
+        "label": "Back to Pelabuhan Data",
+        "target_zone": "pelabuhan_data",
+        "target_spawn": "from_pelabuhan_rawa_bakau",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "islands",
+      "landmark": "mangrove",
+      "gate_pos": [-10.5, 0.0, -4.0],
+      "lore_id": "lore-pelabuhan-rawa-bakau",
+      "lore_label": "Tide Gauge"
+    }
+  },
+  {
+    "id": "hutan_danau_teratai",
+    "legacy_id": "hutan-danau-teratai",
+    "name": "Danau Teratai",
+    "subtitle": "Lotus Lake and the Sunken Wheel",
+    "chapter": "Chapter 3",
+    "ml_topic": "Decision Trees, Gini/Entropy Splits, Pruning & Random Forest",
+    "parent_zone": "hutan_keputusan",
+    "scenery": "lotus",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/hutan_keputusan.tres",
+    "biome_badge": "Emerald Wind Forest",
+    "badge_color": "#4FE09B",
+    "unlock_flag": "story.bab2.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.545, 0.72],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-hutan-danau-teratai",
+        "label": "Back to Hutan Keputusan",
+        "target_zone": "hutan_keputusan",
+        "target_spawn": "from_hutan_danau_teratai",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "islands",
+      "landmark": "waterwheel",
+      "gate_pos": [-11.0, 0.0, -5.2],
+      "lore_id": "lore-hutan-danau-teratai",
+      "lore_label": "Lily Marker"
+    }
+  },
+  {
+    "id": "hutan_rongga_akar",
+    "legacy_id": "hutan-rongga-akar",
+    "name": "Rongga Akar Tua",
+    "subtitle": "Hollow of the Old Roots",
+    "chapter": "Chapter 3",
+    "ml_topic": "Decision Trees, Gini/Entropy Splits, Pruning & Random Forest",
+    "parent_zone": "hutan_keputusan",
+    "scenery": "forest",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/hutan_keputusan.tres",
+    "biome_badge": "Emerald Wind Forest",
+    "badge_color": "#4FE09B",
+    "unlock_flag": "story.bab2.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.635, 0.72],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-hutan-rongga-akar",
+        "label": "Back to Hutan Keputusan",
+        "target_zone": "hutan_keputusan",
+        "target_spawn": "from_hutan_rongga_akar",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "courtyard",
+      "landmark": "roots",
+      "gate_pos": [9.0, 0.0, -5.3],
+      "lore_id": "lore-hutan-rongga-akar",
+      "lore_label": "Carved Root"
+    }
+  },
+  {
+    "id": "puncak_air_terjun",
+    "legacy_id": "puncak-air-terjun",
+    "name": "Air Terjun Bertingkat",
+    "subtitle": "Terraced Falls",
+    "chapter": "Chapter 4",
+    "ml_topic": "Gradient Descent, Learning Rate, Momentum & Local Minima",
+    "parent_zone": "puncak_gradien",
+    "scenery": "falls",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/puncak_gradien.tres",
+    "biome_badge": "Alpine Sunset",
+    "badge_color": "#F5B78A",
+    "unlock_flag": "story.bab3.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.63, 0.23],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-puncak-air-terjun",
+        "label": "Back to Puncak Gradien",
+        "target_zone": "puncak_gradien",
+        "target_spawn": "from_puncak_air_terjun",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "terraces",
+      "landmark": "falls",
+      "gate_pos": [-5.0, 0.0, -5.3],
+      "lore_id": "lore-puncak-air-terjun",
+      "lore_label": "Spray-worn Post"
+    }
+  },
+  {
+    "id": "puncak_teras_awan",
+    "legacy_id": "puncak-teras-awan",
+    "name": "Teras Awan",
+    "subtitle": "Cloud Terraces",
+    "chapter": "Chapter 4",
+    "ml_topic": "Gradient Descent, Learning Rate, Momentum & Local Minima",
+    "parent_zone": "puncak_gradien",
+    "scenery": "alpine",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/puncak_gradien.tres",
+    "biome_badge": "Alpine Sunset",
+    "badge_color": "#F5B78A",
+    "unlock_flag": "story.bab3.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.72, 0.23],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-puncak-teras-awan",
+        "label": "Back to Puncak Gradien",
+        "target_zone": "puncak_gradien",
+        "target_spawn": "from_puncak_teras_awan",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "terraces",
+      "landmark": "windmill",
+      "gate_pos": [8.0, 0.0, -5.3],
+      "lore_id": "lore-puncak-teras-awan",
+      "lore_label": "Wind Vane Plate"
+    }
+  },
+  {
+    "id": "benteng_tambang_bara",
+    "legacy_id": "benteng-tambang-bara",
+    "name": "Tambang Bara",
+    "subtitle": "Ember Mine",
+    "chapter": "Chapter 5",
+    "ml_topic": "Neural Networks, Backpropagation, Vanishing Gradients & Bias",
+    "parent_zone": "benteng_besi",
+    "scenery": "forge",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/benteng_besi.tres",
+    "biome_badge": "Iron Forge",
+    "badge_color": "#FF5428",
+    "unlock_flag": "story.bab4.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.79, 0.55],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-benteng-tambang-bara",
+        "label": "Back to Benteng Besi",
+        "target_zone": "benteng_besi",
+        "target_spawn": "from_benteng_tambang_bara",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "causeway",
+      "landmark": "gears",
+      "gate_pos": [-5.0, 0.0, -5.3],
+      "lore_id": "lore-benteng-tambang-bara",
+      "lore_label": "Signal Relay"
+    }
+  },
+  {
+    "id": "benteng_halaman_roda",
+    "legacy_id": "benteng-halaman-roda",
+    "name": "Halaman Roda Gigi",
+    "subtitle": "Gear Yard",
+    "chapter": "Chapter 5",
+    "ml_topic": "Neural Networks, Backpropagation, Vanishing Gradients & Bias",
+    "parent_zone": "benteng_besi",
+    "scenery": "forge",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/benteng_besi.tres",
+    "biome_badge": "Iron Forge",
+    "badge_color": "#FF5428",
+    "unlock_flag": "story.bab4.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.88, 0.55],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-benteng-halaman-roda",
+        "label": "Back to Benteng Besi",
+        "target_zone": "benteng_besi",
+        "target_spawn": "from_benteng_halaman_roda",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "courtyard",
+      "landmark": "gears",
+      "gate_pos": [7.0, 0.0, -5.3],
+      "lore_id": "lore-benteng-halaman-roda",
+      "lore_label": "Foreman Schematic"
+    }
+  },
+  {
+    "id": "pusat_pecahan_memori",
+    "legacy_id": "pusat-pecahan-memori",
+    "name": "Pecahan Memori",
+    "subtitle": "Shards of Memory",
+    "chapter": "Finale",
+    "ml_topic": "Grand Synthesis — Generalization vs Memorization",
+    "parent_zone": "pusat_frontal",
+    "scenery": "void",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/pusat_frontal.tres",
+    "biome_badge": "Cosmic Vortex",
+    "badge_color": "#EA4CFF",
+    "unlock_flag": "story.bab5.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.81, 0.17],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-pusat-pecahan-memori",
+        "label": "Back to Pusat Frontal",
+        "target_zone": "pusat_frontal",
+        "target_spawn": "from_pusat_pecahan_memori",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "islands",
+      "landmark": "shards",
+      "gate_pos": [-3.8, 0.0, -5.3],
+      "lore_id": "lore-pusat-pecahan-memori",
+      "lore_label": "Floating Shard"
+    }
+  },
+  {
+    "id": "pusat_tangga_bintang",
+    "legacy_id": "pusat-tangga-bintang",
+    "name": "Tangga Bintang",
+    "subtitle": "Stair of Stars",
+    "chapter": "Finale",
+    "ml_topic": "Grand Synthesis — Generalization vs Memorization",
+    "parent_zone": "pusat_frontal",
+    "scenery": "void",
+    "scene_path": "res://world/zones/sub_area.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/pusat_frontal.tres",
+    "biome_badge": "Cosmic Vortex",
+    "badge_color": "#EA4CFF",
+    "unlock_flag": "story.bab5.complete",
+    "completed_flag": "",
+    "implemented": true,
+    "fast_travel_enabled": false,
+    "map_pos": [0.9, 0.17],
+    "default_spawn": "default",
+    "spawns": ["default"],
+    "npcs": [],
+    "enemies": [],
+    "portals": [
+      {
+        "id": "back-pusat-tangga-bintang",
+        "label": "Back to Pusat Frontal",
+        "target_zone": "pusat_frontal",
+        "target_spawn": "from_pusat_tangga_bintang",
+        "unlock_flag": ""
+      }
+    ],
+    "sub": {
+      "layout": "terraces",
+      "landmark": "shards",
+      "gate_pos": [8.2, 0.0, -5.3],
+      "lore_id": "lore-pusat-tangga-bintang",
+      "lore_label": "Star Step"
+    }
   }
 ]

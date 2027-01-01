@@ -22,6 +22,8 @@ var _sel_status_lbl: Label = null
 var _sel_topic_lbl: Label = null
 var _sel_routes_lbl: Label = null
 var _travel_btn: Button = null
+var _sub_grid: GridContainer = null
+var _sub_grid_key: String = ""
 var _close_btn: Button = null
 
 var _dev_row: HBoxContainer = null
@@ -183,6 +185,11 @@ func _ready() -> void:
 	_sel_routes_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sv.add_child(_sel_routes_lbl)
 
+	_sub_grid = GridContainer.new()
+	_sub_grid.name = "SubMapGrid"
+	_sub_grid.columns = 2
+	sv.add_child(_sub_grid)
+
 	_travel_btn = Button.new()
 	_travel_btn.text = "Fast Travel"
 	_travel_btn.custom_minimum_size = Vector2(0, 48)
@@ -239,6 +246,8 @@ func _build_region_pins() -> void:
 			continue
 		var z: Dictionary = z_var as Dictionary
 		var zid: String = str(z.get("id", ""))
+		if not str(z.get("parent_zone", "")).is_empty():
+			continue # sub-maps are listed in the inspector of their parent region
 
 		var btn: Button = Button.new()
 		btn.add_theme_font_size_override("font_size", 12)
@@ -296,7 +305,7 @@ func _refresh_pin_styles() -> void:
 		var btn: Button = _pin_buttons.get(zid, null) as Button
 		if btn == null:
 			continue
-		var is_cur: bool = (zid == GameState.zone_id)
+		var is_cur: bool = (zid == _region_of(GameState.zone_id))
 		var unlocked: bool = GameState.is_zone_unlocked(z)
 		var completed: bool = GameState.is_zone_completed(z)
 		var badge_col: Color = Color.from_string(str(z.get("badge_color", "#C9A227")), SteampunkTheme.COL_BRASS)
@@ -413,12 +422,15 @@ func _refresh_inspector() -> void:
 		var p: Dictionary = p_var as Dictionary
 		var tz_id: String = str(p.get("target_zone", ""))
 		var tz: Dictionary = GameState.db.get_zone(tz_id)
+		if str(tz.get("parent_zone", "")) == zid:
+			continue
 		var tz_name: String = str(tz.get("name", tz_id))
 		var pflag: String = str(p.get("unlock_flag", ""))
 		var p_open: bool = GameState.dev_mode_unlocked or pflag.is_empty() or bool(GameState.get_flag(pflag, false))
 		var p_lock: String = "" if p_open else " [Locked]"
 		route_lines.append("-> %s%s" % [tz_name, p_lock])
 	_sel_routes_lbl.text = "\n".join(route_lines)
+	_refresh_sub_maps(_region_of(zid))
 
 	if is_cur:
 		_travel_btn.disabled = true
@@ -438,6 +450,41 @@ func _refresh_inspector() -> void:
 	else:
 		_travel_btn.disabled = false
 		_travel_btn.text = "[DEV] Jump to %s" % str(z.get("name", zid))
+
+
+func _region_of(zone_id: String) -> String:
+	return str(GameState.db.get_zone(zone_id).get("parent_zone", zone_id))
+
+
+## One small button per sub-map of the inspected region. Rebuilt only when the region changes.
+func _refresh_sub_maps(region_id: String) -> void:
+	if _sub_grid == null:
+		return
+	var key: String = "%s|%s|%s" % [region_id, _selected_zone_id, GameState.zone_id]
+	if key == _sub_grid_key:
+		return
+	_sub_grid_key = key
+	for old: Node in _sub_grid.get_children():
+		_sub_grid.remove_child(old)
+		old.queue_free()
+	for z_var: Variant in GameState.db.zones:
+		var z: Dictionary = z_var as Dictionary
+		if str(z.get("parent_zone", "")) != region_id:
+			continue
+		var zid: String = str(z.get("id", ""))
+		var btn: Button = Button.new()
+		btn.add_theme_font_size_override("font_size", 11)
+		btn.text = ("[HERE] " if zid == GameState.zone_id else "") + str(z.get("name", zid))
+		btn.toggle_mode = true
+		btn.button_pressed = zid == _selected_zone_id
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.custom_minimum_size = Vector2(0.0, 32.0)
+		btn.clip_text = true
+		btn.pressed.connect(func() -> void:
+			_selected_zone_id = zid
+			refresh.call_deferred()
+		)
+		_sub_grid.add_child(btn)
 
 
 func _refresh_dev_controls() -> void:

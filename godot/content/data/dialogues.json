@@ -3517,5 +3517,549 @@
         "type": "end"
       }
     }
+  },
+  {
+    "id": "lore-bengkel-taman-atap",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Dad grew mint up here. I still water it, out of habit more than skill.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Nine pots. Eight healthy. Shall I learn what a healthy leaf looks like from only this garden?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Try it, then meet a plant you've never seen. That's the real test.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-bengkel-kanal-belakang",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "This wheel turns the same way every morning. I can predict it.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Until the canal floods. A pattern only holds while the world stays like your data.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "surprised",
+        "text": "Then I should also record what I have never observed.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-distrik-pasar-lentera",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Forty stalls. Each one quotes a different price for the same gear.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "So don't trust one quote. Collect many, then look for what stays true.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "More samples, less guessing. Logged.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-distrik-menara-jam",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "People here work by that clock until they forget why they started.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "You also skipped dinner twice this week.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Fine. Rest is part of the schedule. Noted.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-mental-taman-gema",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Every step repeats here. Same sound, same shape.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "If I only study echoes, I will believe the world has one voice.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "That's overfitting. Let's go find a new sound.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-mental-jembatan-pikiran",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "This bridge is too simple. It ignores the middle.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Too simple underfits, too twisty overfits. We want the span that holds new weight.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "A model that can be walked on by strangers.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-pelabuhan-mercusuar",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Half these entries are blank. Storm nights.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Shall I fill them with the average?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Maybe, but mark which ones you filled. A silent guess looks like a fact.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-pelabuhan-rawa-bakau",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "surprised",
+        "text": "One reading says the tide rose four hundred meters.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "That's a crab sitting on the sensor, not a wave.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Check outliers before learning from them. Logged.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-hutan-danau-teratai",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "I split the lilies by color. Then by size. Then by which frog sat on them.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "The frog moves. A split that only fits today is one to prune.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Fewer branches. Stronger tree.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-hutan-rongga-akar",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "These roots fork again and again. Like a tree drawn upside down.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "One root can be wrong. Many roots voting are harder to fool.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "That's a forest. You're getting it.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-puncak-air-terjun",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Water always takes the steepest way down from where it is.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "So does gradient descent. It only sees the ground under its feet.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Then a small pool could look like the sea.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-puncak-teras-awan",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Big steps overshoot the ledge. Tiny ones take all winter.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Recommended: start bold, then slow down near the goal.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "A learning rate schedule, from a robot in a scarf of frost.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-benteng-tambang-bara",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "The message from the deepest shaft arrives as a whisper.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Same with gradients through too many layers. They fade before the first one hears.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Then we keep the signal path open.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-benteng-halaman-roda",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Turn the last gear wrong and you trace it back, tooth by tooth.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Backward pass. Each gear takes its share of the blame.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Share, not all of it. Same goes for people.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-pusat-pecahan-memori",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "sad",
+        "text": "I remember every example you gave me. Is that the same as understanding?",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "No. Understanding is what you can do with the one I never gave you.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Then give me something new.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lore-pusat-tangga-bintang",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "From the shop bench to here. Long way for two tinkerers.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Validation set: everything ahead of us.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Good. Let's keep it unseen a little longer.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
   }
 ]

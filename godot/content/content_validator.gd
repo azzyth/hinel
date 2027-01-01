@@ -202,7 +202,10 @@ static func validate_all() -> Array[String]:
 			curriculum_zones[czid] = true
 	for zid_var: Variant in db.zones_by_id.keys():
 		var zid_str: String = str(zid_var)
-		if not curriculum_zones.has(zid_str):
+		var parent: String = str((db.zones_by_id[zid_var] as Dictionary).get("parent_zone", ""))
+		if not parent.is_empty() and not db.zones_by_id.has(parent):
+			errors.append("zone '%s': unknown parent_zone '%s'" % [zid_str, parent])
+		if not curriculum_zones.has(zid_str) and parent.is_empty():
 			errors.append("curriculum.json: missing coverage for zone '%s'" % zid_str)
 
 	# Validate banter.json entries (IDs, triggers, zones, lines, speakers, expressions)

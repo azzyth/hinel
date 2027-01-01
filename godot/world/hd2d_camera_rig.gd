@@ -8,7 +8,8 @@ extends Node3D
 var camera: Camera3D = null
 var follow_target: Node3D = null
 var bounds_xz: Rect2 = Rect2(-8.0, -6.0, 16.0, 12.0)
-var base_offset: Vector3 = Vector3(0.0, 6.2, 7.9)
+const ROOM_OFFSET: Vector3 = Vector3(0.0, 6.2, 7.9)
+var base_offset: Vector3 = ROOM_OFFSET
 var combat_offset: Vector3 = Vector3(0.0, 8.2, 10.2)
 var in_combat_framing: bool = false
 
