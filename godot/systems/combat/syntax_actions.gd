@@ -65,6 +65,126 @@ static func apply_active_syntax(
 			cortex["status"] = eval_res["status"]
 			msg = "keys_of_regression() cast: learning rate calmed and Logistic Regression active."
 
+		"syntax-impute-guard":
+			# Imputes missing values, clears outlier accuracy disruption, and raises regularization by +0.10.
+			cortex["impute_shield"] = true
+			cortex["outlier_disruption"] = false
+			cfg["regularization"] = clampf(float(cfg.get("regularization", 0.1)) + 0.10, 0.0, 0.85)
+			cortex["config"] = cfg
+			var mods: Dictionary = CortexTrainer.collect_syntax_modifiers(equipped, syntax_by_id)
+			var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, seed_val, mods)
+			cortex["metrics"] = eval_res["metrics"]
+			cortex["status"] = eval_res["status"]
+			msg = "impute_guard() cast: brine noise imputed, outlier disruption cleared, regularization +0.10."
+
+		"syntax-fit-train-only":
+			# Guards split hygiene, clears mirage accuracy penalty, and raises regularization by +0.10.
+			cortex["leakage_guarded"] = true
+			cortex["mirage_penalty"] = false
+			cfg["regularization"] = clampf(float(cfg.get("regularization", 0.1)) + 0.10, 0.0, 0.85)
+			cortex["config"] = cfg
+			var mods: Dictionary = CortexTrainer.collect_syntax_modifiers(equipped, syntax_by_id)
+			var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, seed_val, mods)
+			cortex["metrics"] = eval_res["metrics"]
+			cortex["status"] = eval_res["status"]
+			msg = "fit_train_only() cast: split hygiene sealed, mirage penalty cleared, regularization +0.10."
+
+		"syntax-prune-depth":
+			# Caps overgrown tree depth, clears branch overflow penalty, and raises regularization by +0.12.
+			cortex["depth_pruned"] = true
+			cortex["branch_overflow"] = false
+			cfg["regularization"] = clampf(float(cfg.get("regularization", 0.1)) + 0.12, 0.0, 0.85)
+			cortex["config"] = cfg
+			var mods: Dictionary = CortexTrainer.collect_syntax_modifiers(equipped, syntax_by_id)
+			var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, seed_val, mods)
+			cortex["metrics"] = eval_res["metrics"]
+			cortex["status"] = eval_res["status"]
+			msg = "prune_depth() cast: overgrown IF/ELSE branches pruned, regularization +0.12."
+
+		"syntax-ensemble-vote":
+			# Aligns 3 voting crystals, cancels high-variance conflict, raises regularization & stabilizes LR.
+			cortex["ensemble_active"] = true
+			cortex["variance_conflict"] = false
+			cfg["regularization"] = clampf(float(cfg.get("regularization", 0.1)) + 0.14, 0.0, 0.85)
+			cfg["learning_rate"] = clampf(float(cfg.get("learning_rate", 1.4)) - 0.12, 0.3, 2.5)
+			cortex["config"] = cfg
+			var mods: Dictionary = CortexTrainer.collect_syntax_modifiers(equipped, syntax_by_id)
+			var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, seed_val, mods)
+			cortex["metrics"] = eval_res["metrics"]
+			cortex["status"] = eval_res["status"]
+			msg = "ensemble_vote(3) cast: three crystal perspectives aligned, variance conflict cleared."
+
+		"syntax-momentum-step":
+			# Engages rolling inertia, calms runaway LR, clears overshoot penalty.
+			cortex["momentum_active"] = true
+			cortex["overshoot_active"] = false
+			cfg["learning_rate"] = clampf(float(cfg.get("learning_rate", 1.4)) - 0.22, 0.3, 2.5)
+			cortex["config"] = cfg
+			var mods: Dictionary = CortexTrainer.collect_syntax_modifiers(equipped, syntax_by_id)
+			var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, seed_val, mods)
+			cortex["metrics"] = eval_res["metrics"]
+			cortex["status"] = eval_res["status"]
+			msg = "momentum_step() cast: rolling inertia steadied canyon overshoot."
+
+		"syntax-l2-anchor":
+			# Smooths cliff weights with L2 penalty, dispels Local Minimum stall.
+			cortex["l2_anchored"] = true
+			cortex["gradient_stalled"] = false
+			cfg["regularization"] = clampf(float(cfg.get("regularization", 0.1)) + 0.18, 0.0, 0.85)
+			cortex["config"] = cfg
+			var mods: Dictionary = CortexTrainer.collect_syntax_modifiers(equipped, syntax_by_id)
+			var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, seed_val, mods)
+			cortex["metrics"] = eval_res["metrics"]
+			cortex["status"] = eval_res["status"]
+			msg = "l2_anchor() cast: L2 weight decay smoothed steep cliffs, stall cleared."
+
+		"syntax-subgroup-audit":
+			# Audits Precision/Recall per subgroup, clears skewed spotlight bias penalty.
+			cortex["bias_audited"] = true
+			cortex["bias_penalty_active"] = false
+			cfg["regularization"] = clampf(float(cfg.get("regularization", 0.1)) + 0.12, 0.0, 0.85)
+			cortex["config"] = cfg
+			var mods: Dictionary = CortexTrainer.collect_syntax_modifiers(equipped, syntax_by_id)
+			var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, seed_val, mods)
+			cortex["metrics"] = eval_res["metrics"]
+			cortex["status"] = eval_res["status"]
+			msg = "subgroup_audit() cast: hidden subgroup errors exposed and bias cleared."
+
+		"syntax-backprop-chain":
+			# Propagates error gradients cleanly backward to Layer 1, shattering vanishing shield.
+			cortex["backprop_active"] = true
+			cortex["vanishing_shield"] = false
+			cfg["regularization"] = clampf(float(cfg.get("regularization", 0.1)) + 0.16, 0.0, 0.85)
+			cfg["learning_rate"] = clampf(float(cfg.get("learning_rate", 1.4)) - 0.10, 0.3, 2.5)
+			cortex["config"] = cfg
+			var mods: Dictionary = CortexTrainer.collect_syntax_modifiers(equipped, syntax_by_id)
+			var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, seed_val, mods)
+			cortex["metrics"] = eval_res["metrics"]
+			cortex["status"] = eval_res["status"]
+			msg = "backprop_chain() cast: reverse chain rule reached Layer 1 cleanly."
+
+		"syntax-generalize-grace":
+			# Finale acceptance fragment: clears every active penalty, raises reg safely, settles LR.
+			cortex["early_stopped"] = true
+			cortex["outlier_disruption"] = false
+			cortex["mirage_penalty"] = false
+			cortex["branch_overflow"] = false
+			cortex["variance_conflict"] = false
+			cortex["overshoot_active"] = false
+			cortex["gradient_stalled"] = false
+			cortex["bias_penalty_active"] = false
+			cortex["vanishing_shield"] = false
+			cfg["regularization"] = clampf(float(cfg.get("regularization", 0.1)) + 0.20, 0.0, 0.85)
+			cfg["learning_rate"] = clampf(float(cfg.get("learning_rate", 1.4)) - 0.15, 0.3, 2.5)
+			cortex["config"] = cfg
+			var mods: Dictionary = CortexTrainer.collect_syntax_modifiers(equipped, syntax_by_id)
+			var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, seed_val, mods)
+			cortex["metrics"] = eval_res["metrics"]
+			cortex["status"] = eval_res["status"]
+			var fdict: Dictionary = next_robot.get("frame", {})
+			next_robot["hp"] = mini(int(fdict.get("max_hp", 70)), int(next_robot.get("hp", 70)) + 16)
+			msg = "generalize_grace() cast: noise released, HP +16, mind steadied."
+
 		_:
 			return {"ok": false, "robot": robot, "message": "Unknown syntax fragment."}
 

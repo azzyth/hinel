@@ -11,14 +11,17 @@ signal notice_emitted(text: String)
 signal zone_requested(zone_id: String, spawn_tag: String)
 signal battle_requested(enemy_id: String)
 signal battle_ended(victory: bool, enemy_id: String)
+signal syntax_cast(syntax_id: String)
 signal shop_requested
 signal workbench_requested(dataset_key: String)
 signal codex_requested
+signal skill_tree_requested
 signal gallery_requested
 signal title_requested
 signal menu_requested
 
 var db: ContentDB = ContentDB.new()
+var cortex_link: CortexLink = CortexLink.new()
 var player: Dictionary = {}
 var robot: Dictionary = {}
 var defeated_enemy_ids: Array = []
@@ -69,6 +72,8 @@ func reset_runtime_state(new_seed: int) -> void:
 	in_battle = false
 	active_enemy_id = ""
 	current_dataset_key = "training-sim"
+	if cortex_link != null:
+		cortex_link.clear()
 	state_changed.emit()
 
 
@@ -183,6 +188,8 @@ func apply_save_dict(data: Dictionary, persist_locally: bool = false) -> bool:
 	save_uuid = str(meta.get("save_uuid", SaveManager.generate_uuid()))
 	in_battle = false
 	active_enemy_id = ""
+	if cortex_link != null:
+		cortex_link.clear()
 	state_changed.emit()
 	emit_notice("Save loaded.")
 	zone_requested.emit(zone_id, "saved")
@@ -226,6 +233,19 @@ func set_flag(key: String, value: Variant) -> void:
 	flags[key] = value
 	player["flags"] = flags
 	state_changed.emit()
+	if cortex_link != null:
+		cortex_link.on_flag_set(key, value)
+
+
+func notify_zone_entered(raw_zone_id: String) -> void:
+	var canonical_id: String = db.resolve_zone_id(raw_zone_id)
+	if cortex_link != null:
+		cortex_link.on_zone_entered(canonical_id)
+
+
+func on_dialogue_ended(_graph_id: String = "") -> void:
+	if cortex_link != null:
+		cortex_link.flush_queue()
 
 
 func get_flag(key: String, default_val: Variant = false) -> Variant:
@@ -234,7 +254,12 @@ func get_flag(key: String, default_val: Variant = false) -> Variant:
 
 
 func eval_condition(condition: Dictionary) -> bool:
-	return ConditionEval.evaluate(condition, player.get("flags", {}), player.get("inventory", {}))
+	return ConditionEval.evaluate(
+		condition,
+		player.get("flags", {}),
+		player.get("inventory", {}),
+		robot.get("unlocked_syntax", [])
+	)
 
 
 func add_item(item_id: String, count: int = 1) -> void:
@@ -254,6 +279,13 @@ func heal_robot_percent(ratio: float = 0.5) -> void:
 	var max_hp: int = int(frame.get("max_hp", 70))
 	var heal_amt: int = int(floor(float(max_hp) * ratio))
 	robot["hp"] = mini(max_hp, int(robot.get("hp", max_hp)) + heal_amt)
+	state_changed.emit()
+
+
+func heal_robot_amount(amount: int) -> void:
+	var frame: Dictionary = robot.get("frame", {})
+	var max_hp: int = int(frame.get("max_hp", 70))
+	robot["hp"] = mini(max_hp, int(robot.get("hp", max_hp)) + maxi(0, amount))
 	state_changed.emit()
 
 
@@ -301,6 +333,38 @@ func purchase_research(node_id: String) -> bool:
 	emit_notice(str(res.get("message", "")))
 	state_changed.emit()
 	return bool(res.get("ok", false))
+
+
+func unlock_skill_node(node_id: String) -> bool:
+	var res: Dictionary = SkillTreeSystem.unlock_node(
+		node_id, player, robot, db.skill_nodes, db.skill_nodes_by_id, dev_mode_unlocked
+	)
+	if not bool(res.get("ok", false)):
+		emit_notice(str(res.get("message", "Locked.")))
+		return false
+	player = res["player"]
+	robot = res["robot"]
+	for cid_var: Variant in res.get("codex_unlocks", []):
+		unlock_codex(str(cid_var))
+	emit_notice(str(res.get("message", "")))
+	state_changed.emit()
+	return true
+
+
+func get_unlocked_models() -> Array[String]:
+	return SkillTreeSystem.get_unlocked_models(player, robot, db.skill_nodes, dev_mode_unlocked)
+
+
+func get_unlocked_optimizers() -> Array[String]:
+	return SkillTreeSystem.get_unlocked_optimizers(player, robot, db.skill_nodes, dev_mode_unlocked)
+
+
+func get_skill_bonuses() -> Dictionary:
+	return SkillTreeSystem.collect_skill_bonuses(player, robot, db.skill_nodes, dev_mode_unlocked)
+
+
+func get_progress_summary() -> Dictionary:
+	return SkillTreeSystem.get_progress_summary(player, robot, defeated_enemy_ids, unlocked_codex, db, dev_mode_unlocked)
 
 
 func set_cortex_param(param_key: String, value: Variant) -> void:
@@ -353,6 +417,8 @@ func train_robot_cortex(dataset_key: String, spend_compute: bool = false) -> Dic
 		]
 	)
 	state_changed.emit()
+	if str(trained.get("status", "")) == "overfit" and cortex_link != null:
+		cortex_link.on_overfit_warning(zone_id)
 	return {"ok": true, "cortex": trained}
 
 
@@ -368,6 +434,8 @@ func cast_active_syntax(syntax_id: String, dataset_key: String) -> Dictionary:
 	robot = res["robot"]
 	emit_notice(str(res.get("message", "")))
 	state_changed.emit()
+	if bool(res.get("ok", false)):
+		syntax_cast.emit(syntax_id)
 	return res
 
 
@@ -387,6 +455,9 @@ func begin_battle(enemy_id: String) -> void:
 	in_battle = true
 	active_enemy_id = enemy_id
 	current_dataset_key = enemy_id
+	var cortex_var: Variant = robot.get("cortex", null)
+	if cortex_var is Dictionary:
+		CortexTrainer.clear_combat_modifiers(cortex_var as Dictionary)
 	var frame: Dictionary = robot.get("frame", {})
 	robot["compute"] = int(frame.get("max_compute", 6))
 	state_changed.emit()
@@ -395,10 +466,25 @@ func begin_battle(enemy_id: String) -> void:
 
 func complete_battle_victory(enemy_id: String, already_granted: bool = false) -> Array[String]:
 	var enemy: Dictionary = db.enemies_by_id.get(enemy_id, {})
+	var newly_set_flag_key: String = ""
+	var newly_set_flag_val: Variant = true
+	if not already_granted:
+		var rewards: Dictionary = enemy.get("rewards", {})
+		var rflag: Variant = rewards.get("rewardFlag", rewards.get("reward_flag", null))
+		if rflag is Dictionary:
+			var rf_dict: Dictionary = rflag as Dictionary
+			var fkey: String = str(rf_dict.get("key", ""))
+			if not fkey.is_empty():
+				newly_set_flag_key = fkey
+				newly_set_flag_val = rf_dict.get("value", true)
+
 	var res: Dictionary = RewardResolver.apply_victory_rewards(to_state_dict(), enemy, already_granted)
 	var updated: Dictionary = res["state"]
 	player = updated["player"]
 	robot = updated["robot"]
+	var cortex_var: Variant = robot.get("cortex", null)
+	if cortex_var is Dictionary:
+		CortexTrainer.clear_combat_modifiers(cortex_var as Dictionary)
 	defeated_enemy_ids = updated["defeated_enemy_ids"]
 	unlocked_codex = updated["unlocked_codex"]
 	var frame: Dictionary = robot.get("frame", {})
@@ -413,11 +499,18 @@ func complete_battle_victory(enemy_id: String, already_granted: bool = false) ->
 	var def_dlg: String = str(enemy.get("defeatDialogueId", ""))
 	if not def_dlg.is_empty():
 		DialogueRunner.start_dialogue(def_dlg)
+	if cortex_link != null:
+		if not newly_set_flag_key.is_empty():
+			cortex_link.on_flag_set(newly_set_flag_key, newly_set_flag_val)
+		cortex_link.flush_queue()
 	var logs: Array[String] = res["logs"]
 	return logs
 
 
 func complete_battle_defeat(enemy_id: String) -> void:
+	var cortex_var: Variant = robot.get("cortex", null)
+	if cortex_var is Dictionary:
+		CortexTrainer.clear_combat_modifiers(cortex_var as Dictionary)
 	var frame: Dictionary = robot.get("frame", {})
 	var max_hp: int = int(frame.get("max_hp", 70))
 	robot["hp"] = maxi(1, int(floor(float(max_hp) * 0.5)))
@@ -427,6 +520,8 @@ func complete_battle_defeat(enemy_id: String) -> void:
 	emit_notice("HINEL-0 rebooted at 50%% HP.")
 	state_changed.emit()
 	battle_ended.emit(false, enemy_id)
+	if cortex_link != null:
+		cortex_link.flush_queue()
 
 
 func get_curriculum_slot() -> Dictionary:

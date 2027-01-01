@@ -8,6 +8,9 @@ extends ZoneBase
 
 var _gear_big: MeshInstance3D = null
 var _gear_small: MeshInstance3D = null
+var _crate_beacon_mat: StandardMaterial3D = null
+var _crate_beacon_light: OmniLight3D = null
+var _authority_crate_prop: InteractableProp = null
 
 
 func _ready() -> void:
@@ -100,6 +103,21 @@ func _ready() -> void:
 	add_child(marta)
 	add_interactable(Vector3(1.6, 0.0, -3.85), "npc-marta", "Marta's Brass Stall", "dialogue", "shopkeeper-marta", {}, "default", 1.95, stall_root, Vector3(1.6, 2.65, -5.4))
 
+	# 3b. Authority Archive Crate (riveted Iron & Brass crate beside Marta's stall — Fast Travel [M] "Aha!" Loop)
+	var crate_root: Node3D = _build_authority_crate(Vector3(4.4, 0.0, -5.3), iron_mat, brass_mat, copper_mat)
+	_authority_crate_prop = add_interactable(
+		Vector3(4.4, 0.0, -3.9),
+		"distrik-authority-crate",
+		"Authority Archive Crate",
+		"dialogue",
+		"distrik-authority-crate",
+		{},
+		"default",
+		1.9,
+		crate_root,
+		Vector3(4.4, 1.85, -5.3)
+	)
+
 	# 4. Exhausted Draftsman on timber bench + pulsing violet Negative Frontal shadow
 	add_solid_box(Vector3(4.4, 0.32, 4.7), Vector3(2.2, 0.64, 0.75), wood_mat, "PlazaBench")
 	var citizen: NpcBillboard = NpcBillboard.new()
@@ -161,6 +179,10 @@ func _ready() -> void:
 	var void_motes: GPUParticles3D = SteampunkProps.build_dust_motes_particles(Vector3(1.8, 1.6, 2.2), Color(0.76, 0.32, 0.96, 0.52), 28)
 	void_motes.position = Vector3(11.6, 1.5, 0.6)
 	add_child(void_motes)
+
+	if GameState:
+		GameState.state_changed.connect(_refresh_zone_state)
+	_refresh_zone_state()
 
 
 func _build_townhouse(pos: Vector3, sz: Vector3, brick: Material, brass: Material, iron: Material, copper: Material, win_mat: Material) -> void:
@@ -324,6 +346,78 @@ func _build_cellar_archway(pos: Vector3, iron: Material, brass: Material, void_g
 	vlight.omni_range = 9.5
 	root.add_child(vlight)
 	return root
+
+
+func _build_authority_crate(pos: Vector3, iron: Material, brass: Material, copper: Material) -> Node3D:
+	var root: Node3D = Node3D.new()
+	root.name = "AuthorityArchiveCrate"
+	root.position = pos
+	add_child(root)
+	add_invisible_boundary(pos + Vector3(0.0, 0.58, 0.0), Vector3(1.36, 1.18, 1.16), "AuthorityCrateCollider")
+
+	# Riveted Iron body & reinforced brass frame
+	add_decor_box(Vector3(0.0, 0.44, 0.0), Vector3(1.18, 0.88, 0.96), iron, root)
+	add_decor_box(Vector3(0.0, 0.92, 0.0), Vector3(1.26, 0.12, 1.04), brass, root)
+	add_decor_box(Vector3(0.0, 0.05, 0.0), Vector3(1.26, 0.10, 1.04), brass, root)
+	for cx: float in [-0.56, 0.56]:
+		for cz: float in [-0.45, 0.45]:
+			add_decor_box(Vector3(cx, 0.46, cz), Vector3(0.10, 0.92, 0.10), copper, root)
+
+	# Front Authority cipher clasp plate
+	add_decor_box(Vector3(0.0, 0.52, 0.50), Vector3(0.36, 0.36, 0.06), brass, root)
+	add_decor_box(Vector3(0.0, 0.52, 0.53), Vector3(0.20, 0.20, 0.04), iron, root)
+
+	# Faceted cipher beacon prism & OmniLight3D on crate lid
+	_crate_beacon_mat = ProceduralMaterials.glowing_glass(Color(0.86, 0.22, 0.48), 2.8, 0.95)
+	var beacon: MeshInstance3D = MeshInstance3D.new()
+	var bcyl: CylinderMesh = CylinderMesh.new()
+	bcyl.top_radius = 0.08
+	bcyl.bottom_radius = 0.14
+	bcyl.height = 0.26
+	bcyl.radial_segments = 6
+	beacon.mesh = bcyl
+	beacon.position = Vector3(0.0, 1.11, 0.0)
+	beacon.material_override = _crate_beacon_mat
+	root.add_child(beacon)
+
+	var collar: MeshInstance3D = MeshInstance3D.new()
+	var tc: TorusMesh = TorusMesh.new()
+	tc.inner_radius = 0.13
+	tc.outer_radius = 0.18
+	collar.mesh = tc
+	collar.position = Vector3(0.0, 0.99, 0.0)
+	collar.material_override = brass
+	root.add_child(collar)
+
+	_crate_beacon_light = OmniLight3D.new()
+	_crate_beacon_light.position = Vector3(0.0, 1.32, 0.18)
+	_crate_beacon_light.light_color = Color(0.86, 0.22, 0.48)
+	_crate_beacon_light.light_energy = 1.9
+	_crate_beacon_light.omni_range = 4.6
+	root.add_child(_crate_beacon_light)
+	return root
+
+
+func _refresh_zone_state() -> void:
+	if not GameState:
+		return
+	var unlocked_syn: Array = GameState.robot.get("unlocked_syntax", []) as Array
+	var has_fit_train: bool = unlocked_syn.has("syntax-fit-train-only")
+	var opened: bool = bool(GameState.get_flag("story.distrik.authority-crate-opened", false))
+	var beacon_col: Color = Color(0.247, 0.92, 0.78) if (has_fit_train or opened) else Color(0.86, 0.22, 0.48)
+	if _crate_beacon_mat != null:
+		_crate_beacon_mat.albedo_color = beacon_col
+		_crate_beacon_mat.emission = beacon_col
+	if _crate_beacon_light != null:
+		_crate_beacon_light.light_color = beacon_col
+		_crate_beacon_light.light_energy = 2.4 if has_fit_train and not opened else (1.2 if opened else 1.9)
+	if _authority_crate_prop != null:
+		if opened:
+			_authority_crate_prop.label = "Authority Archive Crate (Unsealed)"
+		elif has_fit_train:
+			_authority_crate_prop.label = "Unseal Authority Archive Crate"
+		else:
+			_authority_crate_prop.label = "Authority Archive Crate"
 
 
 func _process(delta: float) -> void:

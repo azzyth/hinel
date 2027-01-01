@@ -16,5 +16,35 @@
     "name": "K-Fold Sanity Check",
     "description": "Researched with Insight. Checks predictions across multiple folds for +5% validation accuracy.",
     "effect": { "kind": "validation-bonus", "amount": 0.05 }
+  },
+  {
+    "id": "tech-clean-manifest",
+    "name": "Clean Manifest Filter",
+    "description": "Won from The Leakage Illusionist. Equips HINEL-0's Teal Filter Ring, boosting Data Shard effectiveness by +8% (+2 HP heal and +8% attack resonance) and granting false-score mirage immunity.",
+    "effect": { "kind": "shard-effectiveness", "amount": 0.08, "falseScoreImmunity": true }
+  },
+  {
+    "id": "tech-f1-balance",
+    "name": "F1 Canopy Balance",
+    "description": "Won from Splintered-Self. Balances Precision and Recall across HINEL-0's three voting crystals for +7% validation accuracy.",
+    "effect": { "kind": "validation-bonus", "amount": 0.07 }
+  },
+  {
+    "id": "tech-steady-descent",
+    "name": "Brass Momentum Gyro",
+    "description": "Won from Vanishing-Gradient Wraith. Mounts HINEL-0's spinning Momentum Gyro-Ring for +6% validation accuracy against canyon wind shear.",
+    "effect": { "kind": "validation-bonus", "amount": 0.06 }
+  },
+  {
+    "id": "tech-fairness-lens",
+    "name": "Subgroup Audit Lens",
+    "description": "Won from Furnace Warden. Ignites HINEL-0's Golden Backprop Spine Halo for +8% validation accuracy and bias clarity.",
+    "effect": { "kind": "validation-bonus", "amount": 0.08 }
+  },
+  {
+    "id": "tech-open-question",
+    "name": "Open Question Resonance",
+    "description": "Won from The Great Frontal. Lets HINEL-0 keep listening past its training score for +10% validation accuracy.",
+    "effect": { "kind": "validation-bonus", "amount": 0.10 }
   }
 ]

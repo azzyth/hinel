@@ -11,6 +11,7 @@ static func create_initial_cortex() -> Dictionary:
 			"regularization": 0.1,
 			"epochs_per_train": 8,
 			"model_type": "prototype",
+			"optimizer_mode": "sgd",
 		},
 		"epochs_trained": 0,
 		"early_stopped": false,
@@ -18,9 +19,12 @@ static func create_initial_cortex() -> Dictionary:
 		"metrics": {
 			"train_accuracy": 0.0,
 			"validation_accuracy": 0.0,
+			"test_accuracy": 0.0,
 			"precision": 0.0,
 			"recall": 0.0,
 			"f1": 0.0,
+			"log_loss": 0.69,
+			"roc_auc": 0.5,
 			"generalization_gap": 0.0,
 		},
 		"status": "untrained",
@@ -43,6 +47,7 @@ static func create_initial_robot() -> Dictionary:
 		"unlocked_syntax": [],
 		"equipped_syntax": [],
 		"unlocked_techniques": [],
+		"unlocked_skills": ["core-prototype"],
 	}
 
 

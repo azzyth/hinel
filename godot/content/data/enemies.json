@@ -102,5 +102,471 @@
       "codexUnlocks": ["clustering"]
     },
     "defeatDialogueId": "shifter-defeat"
+  },
+  {
+    "id": "nf-sludge-mire",
+    "name": "Sludge-Mire",
+    "kind": "negafront",
+    "archetype": "data-cleaning",
+    "datasetKind": "binary",
+    "description": "A brine-soaked hull clogged with missing NaN cells and extreme cargo outliers. Clouds Data Shards in mist and disrupts accuracy on wild spikes.",
+    "maxHp": 145,
+    "attack": 10,
+    "defense": 3,
+    "variantCount": 6,
+    "attackInterval": 2.2,
+    "phases": [
+      {
+        "name": "Phase I: Salt & Gaps",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "\"Blanks, brine, and wild spikes. Your precious model swallows it all.\""
+      },
+      {
+        "name": "Phase II: Outlier Slam",
+        "atHpPercent": 0.5,
+        "attackMultiplier": 1.25,
+        "line": "\"One ten-thousand-ton lie drags your entire mean off the pier.\""
+      }
+    ],
+    "rewards": {
+      "xp": 160,
+      "scrap": 45,
+      "insight": 2,
+      "syntaxId": "syntax-impute-guard",
+      "itemId": "item-compute-cell",
+      "rewardFlag": { "key": "story.bab2.sludge-defeated", "value": true },
+      "codexUnlocks": ["data-cleaning"]
+    },
+    "defeatDialogueId": "pelabuhan-sludge-defeat"
+  },
+  {
+    "id": "nf-leakage-illusionist",
+    "name": "The Leakage Illusionist",
+    "kind": "negafront",
+    "archetype": "data-leakage",
+    "datasetKind": "binary",
+    "description": "A mirage sentinel that feeds validation telemetry back into training intake, projecting 99% accuracy while draining shards back into the pipe.",
+    "maxHp": 195,
+    "attack": 11,
+    "defense": 4,
+    "variantCount": 8,
+    "attackInterval": 2.0,
+    "phases": [
+      {
+        "name": "Phase I: Mirage Ledger",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "\"Ninety-nine percent on every sheet. Why verify what already flatters you?\""
+      },
+      {
+        "name": "Phase II: Backflow Surge",
+        "atHpPercent": 0.5,
+        "attackMultiplier": 1.32,
+        "line": "\"Drink the future straight out of the pipe and call it foresight.\""
+      }
+    ],
+    "rewards": {
+      "xp": 280,
+      "scrap": 80,
+      "insight": 4,
+      "techniqueId": "tech-clean-manifest",
+      "syntaxId": "syntax-fit-train-only",
+      "itemId": "item-repair-kit",
+      "rewardFlag": { "key": "story.bab2.leakage-defeated", "value": true },
+      "codexUnlocks": ["data-leakage", "precision-recall-f1"]
+    },
+    "defeatDialogueId": "pelabuhan-leakage-defeat"
+  },
+  {
+    "id": "nf-salt-briar",
+    "name": "Salt-Briar Scout",
+    "kind": "regular",
+    "archetype": "transition-mob",
+    "datasetKind": "binary",
+    "description": "A rattling driftwood-and-thorn wisp stalking the salt-to-canopy road between Pelabuhan Data and Hutan Keputusan.",
+    "maxHp": 110,
+    "attack": 9,
+    "defense": 3,
+    "variantCount": 6,
+    "attackInterval": 2.4,
+    "phases": [
+      {
+        "name": "Single Phase",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "Salt-Briar Scout rattles wet thorns across the mossy planks."
+      }
+    ],
+    "rewards": {
+      "xp": 75,
+      "scrap": 24,
+      "insight": 1,
+      "itemId": "item-repair-kit",
+      "rewardFlag": { "key": "story.route.salt_briar_cleared", "value": true },
+      "codexUnlocks": ["data-cleaning"]
+    }
+  },
+  {
+    "id": "nf-briar-judge",
+    "name": "Briar-Judge",
+    "kind": "negafront",
+    "archetype": "decision-tree",
+    "datasetKind": "binary",
+    "description": "A bronze-antlered stag bound in unpruned IF/ELSE thorn branches. Every small exception sprouts two sharper clauses until the path chokes shut.",
+    "maxHp": 185,
+    "attack": 11,
+    "defense": 4,
+    "variantCount": 7,
+    "attackInterval": 2.15,
+    "phases": [
+      {
+        "name": "Phase I: Gini Maze",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "\"IF the wind turns west AND the step falls odd—CONDEMN!\""
+      },
+      {
+        "name": "Phase II: Infinite Branch",
+        "atHpPercent": 0.5,
+        "attackMultiplier": 1.28,
+        "line": "\"Memorize every fallen leaf! Never let a single exception slip!\""
+      }
+    ],
+    "rewards": {
+      "xp": 210,
+      "scrap": 60,
+      "insight": 3,
+      "syntaxId": "syntax-prune-depth",
+      "itemId": "item-compute-cell",
+      "rewardFlag": { "key": "story.bab3.briar-defeated", "value": true },
+      "codexUnlocks": ["decision-trees"]
+    },
+    "defeatDialogueId": "hutan-briar-defeat"
+  },
+  {
+    "id": "nf-splintered-self",
+    "name": "Splintered-Self",
+    "kind": "negafront",
+    "archetype": "ensemble",
+    "datasetKind": "clusters",
+    "description": "A mossy temple guardian fractured into three conflicting wooden-bronze masks—panic, perfectionism, and denial—battling across high-variance splits.",
+    "maxHp": 240,
+    "attack": 12,
+    "defense": 4,
+    "variantCount": 8,
+    "attackInterval": 1.95,
+    "phases": [
+      {
+        "name": "Phase I: Three Conflicting Voices",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "\"Left! No, right! Freeze! One wrong split breaks the whole canopy!\""
+      },
+      {
+        "name": "Phase II: Canopy Vote",
+        "atHpPercent": 0.5,
+        "attackMultiplier": 1.32,
+        "line": "\"You cannot satisfy every fear with a single brittle voice!\""
+      }
+    ],
+    "rewards": {
+      "xp": 340,
+      "scrap": 95,
+      "insight": 4,
+      "techniqueId": "tech-f1-balance",
+      "syntaxId": "syntax-ensemble-vote",
+      "itemId": "item-repair-kit",
+      "rewardFlag": { "key": "story.bab3.splintered-defeated", "value": true },
+      "codexUnlocks": ["random-forest", "precision-recall-f1"]
+    },
+    "defeatDialogueId": "hutan-splintered-defeat"
+  },
+  {
+    "id": "nf-gust-ram",
+    "name": "Gust-Ram",
+    "kind": "regular",
+    "archetype": "transition-mob",
+    "datasetKind": "binary",
+    "description": "A horned bronze-and-slate ram patrolling the windy ascent between Hutan Keputusan and Puncak Gradien.",
+    "maxHp": 135,
+    "attack": 11,
+    "defense": 3,
+    "variantCount": 6,
+    "attackInterval": 2.3,
+    "phases": [
+      {
+        "name": "Single Phase",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "Gust-Ram lowers its frost-coated horns and charges straight into the wind!"
+      }
+    ],
+    "rewards": {
+      "xp": 95,
+      "scrap": 30,
+      "insight": 1,
+      "itemId": "item-compute-cell",
+      "rewardFlag": { "key": "story.route.gust_ram_cleared", "value": true },
+      "codexUnlocks": ["gradient-descent"]
+    }
+  },
+  {
+    "id": "nf-cinder-sentinel",
+    "name": "Cinder Sentinel",
+    "kind": "regular",
+    "archetype": "transition-mob",
+    "datasetKind": "binary",
+    "description": "A soot-plated lantern construct marching along the ash-and-pipe descent toward Benteng Besi.",
+    "maxHp": 155,
+    "attack": 12,
+    "defense": 4,
+    "variantCount": 6,
+    "attackInterval": 2.2,
+    "phases": [
+      {
+        "name": "Single Phase",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "Cinder Sentinel sweeps a cold watchbeam over the soot-covered grates."
+      }
+    ],
+    "rewards": {
+      "xp": 115,
+      "scrap": 38,
+      "insight": 1,
+      "itemId": "item-repair-kit",
+      "rewardFlag": { "key": "story.route.cinder_cleared", "value": true },
+      "codexUnlocks": ["momentum-minima"]
+    }
+  },
+  {
+    "id": "nf-overshoot-stag",
+    "name": "Overshoot-Stag",
+    "kind": "negafront",
+    "archetype": "learning-rate",
+    "datasetKind": "binary",
+    "description": "A towering brass-antlered charger whose runaway learning rate flings it past the basin floor over and over.",
+    "maxHp": 215,
+    "attack": 13,
+    "defense": 4,
+    "variantCount": 7,
+    "attackInterval": 2.0,
+    "phases": [
+      {
+        "name": "Phase I: Wild Step",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "\"Faster! Bigger steps! Who cares if we miss the floor!\""
+      },
+      {
+        "name": "Phase II: Ridge Overshoot",
+        "atHpPercent": 0.5,
+        "attackMultiplier": 1.30,
+        "line": "\"Swing wide! Bounce from cliff to cliff!\""
+      }
+    ],
+    "rewards": {
+      "xp": 260,
+      "scrap": 75,
+      "insight": 3,
+      "syntaxId": "syntax-momentum-step",
+      "itemId": "item-compute-cell",
+      "rewardFlag": { "key": "story.bab4.stag-defeated", "value": true },
+      "codexUnlocks": ["momentum-minima"]
+    },
+    "defeatDialogueId": "puncak-overshoot-defeat"
+  },
+  {
+    "id": "nf-vanishing-wraith",
+    "name": "Vanishing-Gradient Wraith",
+    "kind": "negafront",
+    "archetype": "local-minimum",
+    "datasetKind": "binary",
+    "description": "A hollow cobalt wind spirit stalling inside a shallow pocket on Puncak Gradien, draining slope signals until momentum breaks it free.",
+    "maxHp": 260,
+    "attack": 13,
+    "defense": 5,
+    "variantCount": 8,
+    "attackInterval": 1.95,
+    "phases": [
+      {
+        "name": "Phase I: Shallow Bowl",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "\"Stay right here in this shallow comfort. Climbing takes too much wind.\""
+      },
+      {
+        "name": "Phase II: Zero Slope",
+        "atHpPercent": 0.5,
+        "attackMultiplier": 1.34,
+        "line": "\"Let your gradient shrink to nothing. Stop moving.\""
+      }
+    ],
+    "rewards": {
+      "xp": 380,
+      "scrap": 105,
+      "insight": 4,
+      "techniqueId": "tech-steady-descent",
+      "syntaxId": "syntax-l2-anchor",
+      "itemId": "item-repair-kit",
+      "rewardFlag": { "key": "story.bab4.wraith-defeated", "value": true },
+      "codexUnlocks": ["regularization-l2"]
+    },
+    "defeatDialogueId": "puncak-wraith-defeat"
+  },
+  {
+    "id": "nf-false-positive-phantom",
+    "name": "False-Positive Phantom",
+    "kind": "negafront",
+    "archetype": "systemic-bias",
+    "datasetKind": "binary",
+    "description": "A searchlight-crowned phantom forged from skewed Benteng Besi arrest logs, condemning innocent workers while blind to real rot.",
+    "maxHp": 285,
+    "attack": 14,
+    "defense": 5,
+    "variantCount": 8,
+    "attackInterval": 1.9,
+    "phases": [
+      {
+        "name": "Phase I: Skewed Spotlight",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "\"Ninety-eight percent efficient—so long as you ignore who pays for the errors.\""
+      },
+      {
+        "name": "Phase II: Blind Verdict",
+        "atHpPercent": 0.5,
+        "attackMultiplier": 1.34,
+        "line": "\"Guilty by proximity! No subgroup appeal allowed!\""
+      }
+    ],
+    "rewards": {
+      "xp": 410,
+      "scrap": 115,
+      "insight": 4,
+      "syntaxId": "syntax-subgroup-audit",
+      "itemId": "item-compute-cell",
+      "rewardFlag": { "key": "story.bab5.phantom-defeated", "value": true },
+      "codexUnlocks": ["systemic-bias"]
+    },
+    "defeatDialogueId": "benteng-phantom-defeat"
+  },
+  {
+    "id": "nf-furnace-warden",
+    "name": "Furnace Warden",
+    "kind": "negafront",
+    "archetype": "backpropagation",
+    "datasetKind": "clusters",
+    "description": "The towering black-box automaton powering Benteng Besi's arrest furnaces. Its deep iron layers hide blame until backpropagation sends truth straight to Layer 1.",
+    "maxHp": 340,
+    "attack": 15,
+    "defense": 5,
+    "variantCount": 8,
+    "attackInterval": 1.85,
+    "phases": [
+      {
+        "name": "Phase I: Opaque Stack",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "\"Blame vanishes inside the furnace! Nobody remembers who pulled the first lever!\""
+      },
+      {
+        "name": "Phase II: Molten Saturation",
+        "atHpPercent": 0.5,
+        "attackMultiplier": 1.38,
+        "line": "\"Drown the signal! Freeze Layer 1 forever!\""
+      }
+    ],
+    "rewards": {
+      "xp": 520,
+      "scrap": 150,
+      "insight": 5,
+      "techniqueId": "tech-fairness-lens",
+      "syntaxId": "syntax-backprop-chain",
+      "itemId": "item-repair-kit",
+      "rewardFlag": { "key": "story.bab5.warden-defeated", "value": true },
+      "codexUnlocks": ["backpropagation", "pioneers-ledger"]
+    },
+    "defeatDialogueId": "benteng-warden-defeat"
+  },
+  {
+    "id": "nf-memory-echo",
+    "name": "Memory Echo",
+    "kind": "regular",
+    "archetype": "transition-mob",
+    "datasetKind": "binary",
+    "description": "A flickering brass-and-violet lantern remnant repeating late-night doubts along the quiet ridge before Pusat Frontal.",
+    "maxHp": 175,
+    "attack": 13,
+    "defense": 4,
+    "variantCount": 6,
+    "attackInterval": 2.15,
+    "phases": [
+      {
+        "name": "Single Phase",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "Memory Echo replays an old unfinished checklist across the slate."
+      }
+    ],
+    "rewards": {
+      "xp": 140,
+      "scrap": 45,
+      "insight": 1,
+      "itemId": "item-compute-cell",
+      "rewardFlag": { "key": "story.route.celah_echo_cleared", "value": true },
+      "codexUnlocks": ["grand-synthesis"]
+    }
+  },
+  {
+    "id": "mc-negafront",
+    "name": "The Great Frontal",
+    "kind": "negafront",
+    "archetype": "grand-synthesis",
+    "datasetKind": "clusters",
+    "description": "A colossal mirrored reflection of Hinel Danka himself, born from forcing perfection until the mind cracks. In Phase IV (25% HP), hold Shield in Slow-Mo or cast early_stop() / generalize_grace() to resolve burnout with acceptance.",
+    "maxHp": 440,
+    "attack": 15,
+    "defense": 5,
+    "variantCount": 10,
+    "attackInterval": 1.9,
+    "phases": [
+      {
+        "name": "Phase I: Memorized Weight",
+        "atHpPercent": 1.0,
+        "attackMultiplier": 1.0,
+        "line": "\"You kept every old mistake bolted to your shoulders. Why drop them now?\""
+      },
+      {
+        "name": "Phase II: Chasing Perfection",
+        "atHpPercent": 0.75,
+        "attackMultiplier": 1.18,
+        "line": "\"One hundred percent on yesterday's ledger. Do not slow down.\""
+      },
+      {
+        "name": "Phase III: Silent Collapse",
+        "atHpPercent": 0.50,
+        "attackMultiplier": 1.32,
+        "line": "\"If you pause for one hour, who catches the city when it falls?\""
+      },
+      {
+        "name": "Phase IV: The Question",
+        "atHpPercent": 0.25,
+        "attackMultiplier": 0.72,
+        "line": "\"Stop striking me, Hinel. Hold your shield, listen, and tell me why we started.\""
+      }
+    ],
+    "rewards": {
+      "xp": 800,
+      "scrap": 240,
+      "insight": 6,
+      "techniqueId": "tech-open-question",
+      "syntaxId": "syntax-generalize-grace",
+      "itemId": "item-repair-kit",
+      "rewardFlag": { "key": "story.finale.boss-defeated", "value": true },
+      "codexUnlocks": ["grand-synthesis", "acceptance-over-burnout", "the-seven-voices"]
+    },
+    "defeatDialogueId": "pusat-negafront-defeat"
   }
 ]

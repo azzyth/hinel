@@ -22,7 +22,9 @@ var _lr_val_lbl: Label = null
 var _reg_slider: HSlider = null
 var _reg_val_lbl: Label = null
 var _model_btn: Button = null
+var _opt_btn: Button = null
 var _mode_btn: Button = null
+var _fit_badge_lbl: Label = null
 var _train_btn: Button = null
 var _reset_btn: Button = null
 var _analyze_btn: Button = null
@@ -106,10 +108,20 @@ func _ready() -> void:
 	_model_btn.pressed.connect(_on_toggle_model)
 	switch_row.add_child(_model_btn)
 
+	_opt_btn = Button.new()
+	_opt_btn.pressed.connect(_on_toggle_optimizer)
+	switch_row.add_child(_opt_btn)
+
 	_mode_btn = Button.new()
 	_mode_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_mode_btn.pressed.connect(_on_toggle_view_mode)
 	switch_row.add_child(_mode_btn)
+
+	_fit_badge_lbl = Label.new()
+	_fit_badge_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_fit_badge_lbl.add_theme_font_size_override("font_size", 12)
+	_fit_badge_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS)
+	left_v.add_child(_fit_badge_lbl)
 
 	# Right panel
 	var right_v: VBoxContainer = VBoxContainer.new()
@@ -233,13 +245,28 @@ func refresh() -> void:
 	var eval_res: Dictionary = CortexTrainer.evaluate_cortex(cortex, dataset_key, GameState.seed_val, mods)
 
 	var model_type: String = str(cfg.get("model_type", "prototype"))
+	var opt_mode: String = str(cfg.get("optimizer_mode", "sgd"))
+	var unlocked_models: Array[String] = GameState.get_unlocked_models()
+	var unlocked_opts: Array[String] = GameState.get_unlocked_optimizers()
+	var rec: Dictionary = CortexTrainer.get_recommended_model(dataset_key)
+	var rec_models: Array = rec.get("recommended", []) as Array
+
 	_title_lbl.text = "Tactical Slow-Mo Cortex (0.1x)" if combat_mode else "Workshop ML Workbench (Sandbox)"
 	var status_str: String = str(cortex.get("status", "untrained")).to_upper()
 	_status_lbl.text = "STATUS: %s · COMPUTE %d/%d" % [status_str, int(robot.get("compute", 0)), int((robot.get("frame", {}) as Dictionary).get("max_compute", 6))]
 	_status_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_RUST if status_str == "OVERFIT" else SteampunkTheme.COL_TEAL)
 
-	_model_btn.text = "Model: %s" % ("Logistic Regression" if model_type == "logistic" else "Prototype (Centroid+1NN)")
+	_model_btn.text = "Model (%d): %s" % [unlocked_models.size(), CortexTrainer.get_model_label(model_type)]
+	_opt_btn.text = "Opt: %s" % CortexTrainer.get_optimizer_label(opt_mode)
+	_opt_btn.visible = (model_type == "logistic" or model_type == "mini_mlp") and unlocked_opts.size() > 1
 	_mode_btn.text = "View: %s" % ("K-Means Clustering" if view_mode == "clusters" else "Supervised Boundary")
+	var fit_ok: bool = rec_models.has(model_type)
+	_fit_badge_lbl.text = "Dataset: %s · %s (%s)" % [
+		str(rec.get("pattern_label", "Linear")),
+		"GOOD MODEL FIT" if fit_ok else "TRY HIGHER MODEL",
+		str(rec.get("hint", "")),
+	]
+	_fit_badge_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_TEAL if fit_ok else SteampunkTheme.COL_BRASS)
 	_train_btn.text = "Train +8 Epochs (%d Compute)" % CombatMath.TRAIN_COMPUTE_COST if combat_mode else "Train +8 Epochs (Free)"
 	_analyze_btn.visible = combat_mode
 
@@ -260,16 +287,19 @@ func refresh() -> void:
 		_legend_lbl.text = "Unsupervised K-Means (k=3) · Crosshairs = cluster centroids · Inertia = %.2f" % float(km_res["inertia"])
 	else:
 		_plot.update_supervised(eval_res["dataset"], eval_res["classifier"], float(eval_res["memorization"]))
-		_legend_lbl.text = "Circles = Train (red ring = 14% noisy labels) · Diamonds = Clean Validation · Shaded = Decision Boundary"
+		_legend_lbl.text = "Circles = Train (red ring = noisy) · Diamonds = Validation · Triangles = Sealed Test"
 
 	_metrics_lbl.text = (
-		"Epochs: %d %s\nTrain Accuracy: %d%%   |   Validation Accuracy: %d%%\nGeneralization Gap: %d%%   |   Precision: %d%%  Recall: %d%%  F1: %d%%"
+		"Epochs: %d %s\nTrain: %d%%  |  Val: %d%%  |  Test: %d%%  |  Gap: %d%%\nLog-Loss: %.2f  |  ROC-AUC: %.2f  |  P:%d%% R:%d%% F1:%d%%"
 		% [
 			ep,
 			"(EARLY STOPPED)" if bool(cortex.get("early_stopped", false)) else "",
 			int(roundf(float(m.get("train_accuracy", 0.0)) * 100.0)),
 			int(roundf(float(m.get("validation_accuracy", 0.0)) * 100.0)),
+			int(roundf(float(m.get("test_accuracy", float(m.get("validation_accuracy", 0.0)))) * 100.0)),
 			int(roundf(float(m.get("generalization_gap", 0.0)) * 100.0)),
+			float(m.get("log_loss", 0.69)),
+			float(m.get("roc_auc", 0.50)),
 			int(roundf(float(m.get("precision", 0.0)) * 100.0)),
 			int(roundf(float(m.get("recall", 0.0)) * 100.0)),
 			int(roundf(float(m.get("f1", 0.0)) * 100.0)),
@@ -326,7 +356,7 @@ func refresh() -> void:
 func _apply_touch_sizing() -> void:
 	var mobile: bool = PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode()
 	var min_h: float = 48.0 if mobile else 0.0
-	for ctrl: Control in [_lr_slider, _reg_slider, _train_btn, _reset_btn, _analyze_btn, _model_btn, _mode_btn, _close_btn]:
+	for ctrl: Control in [_lr_slider, _reg_slider, _train_btn, _reset_btn, _analyze_btn, _model_btn, _opt_btn, _mode_btn, _close_btn]:
 		if ctrl != null:
 			ctrl.custom_minimum_size.y = min_h
 
@@ -348,7 +378,20 @@ func _on_reg_changed(val: float) -> void:
 func _on_toggle_model() -> void:
 	var cfg: Dictionary = GameState.robot.get("cortex", {}).get("config", {})
 	var cur: String = str(cfg.get("model_type", "prototype"))
-	GameState.set_cortex_param("model_type", "logistic" if cur == "prototype" else "prototype")
+	var unlocked: Array[String] = GameState.get_unlocked_models()
+	var idx: int = unlocked.find(cur)
+	var next_m: String = unlocked[(idx + 1) % maxi(1, unlocked.size())] if not unlocked.is_empty() else "prototype"
+	GameState.set_cortex_param("model_type", next_m)
+	refresh()
+
+
+func _on_toggle_optimizer() -> void:
+	var cfg: Dictionary = GameState.robot.get("cortex", {}).get("config", {})
+	var cur: String = str(cfg.get("optimizer_mode", "sgd"))
+	var unlocked: Array[String] = GameState.get_unlocked_optimizers()
+	var idx: int = unlocked.find(cur)
+	var next_o: String = unlocked[(idx + 1) % maxi(1, unlocked.size())] if not unlocked.is_empty() else "sgd"
+	GameState.set_cortex_param("optimizer_mode", next_o)
 	refresh()
 
 

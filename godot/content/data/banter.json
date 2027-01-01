@@ -1,0 +1,489 @@
+[
+  {
+    "id": "banter-hub-doubt",
+    "zone_id": "bengkel_hinel",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "story.bab1.intro-seen"
+    },
+    "lines": [
+      {
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Sometimes I stare at these chalk curves and wonder if I am teaching HINEL-0 to learn, or only building a neater cage for my own burnout."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "Cortex Link check, Danka. Leave the moping to people who never step outside their door. Keep your eyes on the street."
+      },
+      {
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Workshop telemetry nominal. When doubts spike, test our generalization against unseen ground."
+      }
+    ]
+  },
+  {
+    "id": "banter-distrik-watch",
+    "zone_id": "distrik_kuningan",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "story.bab1.bob-met"
+    },
+    "lines": [
+      {
+        "speaker": "shopkeeper-marta",
+        "expression": "worried",
+        "text": "Heads up on the Cortex channel, Hinel. Watch patrols dumped another locked Authority crate right beside my stall and threatened fines if anyone touches the cipher."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "Typical city watch. Anything locked that tight is hiding bad numbers. Leave it until we find the syntax to crack their seal."
+      }
+    ]
+  },
+  {
+    "id": "banter-overfit-check",
+    "zone_id": "",
+    "trigger": "overfit_warning",
+    "trigger_flag": "",
+    "once": false,
+    "cooldown_sec": 45.0,
+    "condition": {},
+    "lines": [
+      {
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Cortex Link alert: training accuracy is climbing far ahead of validation. I am memorizing noisy labels."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "neutral",
+        "text": "Ease off the throttle, Danka. Raise regularization or pull back your learning rate before that gap bites us."
+      }
+    ]
+  },
+  {
+    "id": "banter-pelabuhan-mist",
+    "zone_id": "pelabuhan_data",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "story.bab2.arrival-seen"
+    },
+    "lines": [
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "worried",
+        "text": "Cortex Link reception is fuzzy through this sea spray. Half those harbor containers look cracked open and soaked."
+      },
+      {
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Scanning pier manifests: high missing-value density and extreme weight spikes detected near the cargo crane."
+      },
+      {
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Clean the input data first, then trust the curve. Stay sharp on the timber."
+      }
+    ]
+  },
+  {
+    "id": "banter-pelabuhan-sludge-after",
+    "zone_id": "",
+    "trigger": "flag_set",
+    "trigger_flag": "story.bab2.sludge-defeated",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "story.bab2.sludge-defeated"
+    },
+    "lines": [
+      {
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "impute_guard() is compiled and holding steady. The salt fog over the cargo crane already looks thinner."
+      },
+      {
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Missing rows imputed and outlier clipping active. Validation readings on the east pier remain distorted, however."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "smile",
+        "text": "Good work scrubbing the muck, kid. Now go see what is poisoning the pier dais."
+      }
+    ]
+  },
+  {
+    "id": "banter-nora-crew-welcome",
+    "zone_id": "",
+    "trigger": "flag_set",
+    "trigger_flag": "story.bab2.nora-joined",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "story.bab2.nora-joined"
+    },
+    "lines": [
+      {
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "Cortex Link audio is loud and clear. Nora of the Salt Ledger reporting in."
+      },
+      {
+        "speaker": "shopkeeper-marta",
+        "expression": "smile",
+        "text": "Welcome to the channel, Nora! About time we had someone aboard who knows how to read an honest manifest."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "neutral",
+        "text": "Just keep him from diving headfirst into every violet mist without checking his gear first."
+      },
+      {
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Teal Filter Ring calibrated. Whenever you are ready, open the World Map and revisit Distrik Kuningan to test fit_train_only() on Marta's neighboring crate."
+      }
+    ]
+  },
+  {
+    "id": "banter-nora-crate-hint",
+    "zone_id": "distrik_kuningan",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "flag",
+          "key": "story.bab2.nora-joined"
+        },
+        {
+          "kind": "not",
+          "condition": {
+            "kind": "flag",
+            "key": "story.distrik.authority-crate-opened"
+          }
+        }
+      ]
+    },
+    "lines": [
+      {
+        "speaker": "npc-nora-tides",
+        "expression": "determined",
+        "text": "There it is, right beside Marta's brass stall. That Authority cipher latch uses the same train-validation bleed we just broke at the harbor."
+      },
+      {
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "Good eye, Nora. Let's walk over and run fit_train_only() on it."
+      }
+    ]
+  },
+  {
+    "id": "banter-jalur-transition",
+    "zone_id": "jalur_kabut_akar",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {},
+    "lines": [
+      {
+        "speaker": "npc-nora-tides",
+        "expression": "worried",
+        "text": "Look where the salt planks end and the mossy roots take over. Three years ago I signed off on a storm manifest without checking the western pier. Seven sailors never sailed back."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "sad",
+        "text": "...I hear you, ledger-keeper. Benteng Besi loves clean ink while real people drown under it. Watch the brush ahead—something thorny is moving."
+      },
+      {
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "I never knew either of you carried that much out here. Let's cross this road together."
+      }
+    ]
+  },
+  {
+    "id": "banter-hutan-marta-truth",
+    "zone_id": "",
+    "trigger": "flag_set",
+    "trigger_flag": "story.bab3.briar-defeated",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "story.bab3.briar-defeated"
+    },
+    "lines": [
+      {
+        "speaker": "shopkeeper-marta",
+        "expression": "sad",
+        "text": "Cutting in from the Brass District... since you are trimming away dead rules out there, Hinel, I should come clean. I never kept those Authority crates for coin."
+      },
+      {
+        "speaker": "shopkeeper-marta",
+        "expression": "worried",
+        "text": "Watch patrols promised they would leave the alley kids alone if I stored their sealed evidence behind my cart. I was terrified one wrong word would put everyone under the watch's boot."
+      },
+      {
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "Fear makes people carry ugly cargo, Marta. Nobody on this channel holds it against you."
+      }
+    ]
+  },
+  {
+    "id": "banter-tala-crew-welcome",
+    "zone_id": "",
+    "trigger": "flag_set",
+    "trigger_flag": "story.bab3.tala-joined",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "story.bab3.tala-joined"
+    },
+    "lines": [
+      {
+        "speaker": "npc-tala-bough",
+        "expression": "smile",
+        "text": "The spore lantern resonates clearly with your Cortex, Hinel. I feel less alone carrying my mother's canopy already."
+      },
+      {
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "Welcome to the loudest crew in HINEL, Tala. Don't let the big guy scare you."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "surprised",
+        "text": "Hey! I don't scare anybody! ...Just keep the moss out of my ear-piece, okay?"
+      },
+      {
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Note: with prune_depth() and ensemble_vote(3), the Root Conduit south-west leads back to Ruang Mental. A locked memory altar awaits Bob there."
+      }
+    ]
+  },
+  {
+    "id": "banter-lereng-climb",
+    "zone_id": "jalur_lereng_angin",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {},
+    "lines": [
+      {
+        "speaker": "npc-tala-bough",
+        "expression": "surprised",
+        "text": "Watch how the moss thins into slate and frost as we climb—three breaths from canopy to ridge."
+      },
+      {
+        "speaker": "npc-nora-tides",
+        "expression": "worried",
+        "text": "And fresh iron bootprints heading up ahead. Authority sent someone after those unsigned notes."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "...I know those heavy boots. Stay close, Danka."
+      }
+    ]
+  },
+  {
+    "id": "banter-abu-descent",
+    "zone_id": "jalur_abu_besi",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {},
+    "lines": [
+      {
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Snow turning to black soot, straight into molten grates. It feels like walking downhill into a furnace."
+      },
+      {
+        "speaker": "npc-kaelen-warden",
+        "expression": "sad",
+        "text": "I walked this ash road ten winters thinking I kept the city safe. Strange how ugly it looks beside people who actually ask questions."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "neutral",
+        "text": "Keep talking straight, Warden, and maybe I stop wishing we left you in the snow."
+      }
+    ]
+  },
+  {
+    "id": "banter-kaelen-crew-welcome",
+    "zone_id": "",
+    "trigger": "flag_set",
+    "trigger_flag": "story.bab5.kaelen-joined",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "story.bab5.kaelen-joined"
+    },
+    "lines": [
+      {
+        "speaker": "npc-kaelen-warden",
+        "expression": "determined",
+        "text": "Core Crew seven online. Whatever waits inside Pusat Frontal, I owe the people of this city an honest audit."
+      },
+      {
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "Never thought I'd share a radio channel with an Iron Warden. Welcome aboard, Kaelen."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "smile",
+        "text": "...Alright. You earned the ear-piece. Don't make me regret it."
+      },
+      {
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Golden Backprop Spine Halo active. All five Pioneer Notes verified. The singularity rift to Pusat Frontal is open."
+      }
+    ]
+  },
+  {
+    "id": "banter-celah-arrival",
+    "zone_id": "jalur_celah_frontal",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {},
+    "lines": [
+      {
+        "speaker": "npc-tala-bough",
+        "expression": "neutral",
+        "text": "The air smells like snow meeting warm brass. Somebody lit a camp lantern ahead on the slate."
+      },
+      {
+        "speaker": "shopkeeper-marta",
+        "expression": "smile",
+        "text": "About time you kids slowed your boots down. Stop by that light before stepping into the rift."
+      },
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "neutral",
+        "text": "Yeah. Five minutes off our feet won't break the sky."
+      }
+    ]
+  },
+  {
+    "id": "banter-pusat-arrival",
+    "zone_id": "pusat_frontal",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {},
+    "lines": [
+      {
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "The vortex takes up half the sky. Yet somehow the teal line under my boots isn't shaking."
+      },
+      {
+        "speaker": "npc-nora-tides",
+        "expression": "determined",
+        "text": "Three resonators around the rim, Hinel. Wake each one and listen before stepping onto the center ring."
+      },
+      {
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "All seven Cortex Link channels clear at maximum range. I am right beside you."
+      }
+    ]
+  },
+  {
+    "id": "banter-pusat-synthesis",
+    "zone_id": "",
+    "trigger": "flag_set",
+    "trigger_flag": "puzzle.pusat.synthesis_ready",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "puzzle.pusat.synthesis_ready"
+    },
+    "lines": [
+      {
+        "speaker": "npc-kaelen-warden",
+        "expression": "determined",
+        "text": "All three pillars locked in resonance. The center ring is quiet now."
+      },
+      {
+        "speaker": "shopkeeper-marta",
+        "expression": "worried",
+        "text": "Promise me you come back for tea, Hinel. Don't forget to breathe."
+      },
+      {
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Promise, Marta. One conversation left."
+      }
+    ]
+  },
+  {
+    "id": "banter-finale-workshop-home",
+    "zone_id": "bengkel_hinel",
+    "trigger": "zone_enter",
+    "trigger_flag": "",
+    "once": true,
+    "cooldown_sec": 25.0,
+    "condition": {
+      "kind": "flag",
+      "key": "story.finale.complete"
+    },
+    "lines": [
+      {
+        "speaker": "bob-the-slayer",
+        "expression": "smile",
+        "text": "Welcome home, Hinel. Front step is swept and Marta already hogged the good stool."
+      },
+      {
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "Saved you the dry biscuits. Put the wrench down for once."
+      },
+      {
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Tea kettle warm. Workshop status: balanced."
+      }
+    ]
+  }
+]

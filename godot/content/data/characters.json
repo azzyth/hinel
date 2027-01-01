@@ -61,5 +61,122 @@
     "sprite": "",
     "sheet": "",
     "bio": "A tall skeletal frame wired with brass neural struts. It drops every individual example and remembers only rough group shapes."
+  },
+  {
+    "id": "npc-nora-tides",
+    "name": "Nora of the Salt Ledger",
+    "role": "npc",
+    "portrait": "res://assets/portraits_3d/npc-nora-tides_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "Former harbor dockmaster of Pelabuhan Data who tracks every manifest discrepancy the Authority tries to bury under salt mist. Practical, sharp-eyed, and skeptical of anyone claiming clean numbers without showing their split."
+  },
+  {
+    "id": "negafront-sludge-mire",
+    "name": "Sludge-Mire",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-sludge-mire_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A Negative Frontal coalesced from brine-soaked ledgers, blank NaN cells, and ten-thousand-ton cargo outliers dumped onto the pier. It clouds every clean reading until the data itself is repaired."
+  },
+  {
+    "id": "negafront-leakage-illusionist",
+    "name": "The Leakage Illusionist",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-leakage-illusionist_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A tall brass-and-teal mirage figure crowned with a rotating split-mirror ledger mask. It feeds validation answers straight back into training intake to project ninety-nine percent perfection while real cranes collapse."
+  },
+  {
+    "id": "npc-tala-bough",
+    "name": "Tala of the Moss Gear",
+    "role": "npc",
+    "portrait": "res://assets/portraits_3d/npc-tala-bough_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "Young root-shrine keeper of Hutan Keputusan who inherited her vanished mother's archive of condition lanterns. Terrified that pruning even one outdated rule erases the last piece of her mother's voice, she carries the weight of every lost traveler alone."
+  },
+  {
+    "id": "negafront-briar-judge",
+    "name": "Briar-Judge",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-briar-judge_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A bronze-antlered stag tangled in unpruned thorn branches hung with flickering IF/ELSE lanterns. Born from the village's paralysis over rigid inherited rules, it adds a new clause for every gust of wind until no safe path remains."
+  },
+  {
+    "id": "negafront-splintered-self",
+    "name": "Splintered-Self",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-splintered-self_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A mossy stone guardian shattered into three floating wooden-bronze masks shouting contradictory verdicts. It embodies a single high-variance model—and the fracture between panic, perfectionism, and denial."
+  },
+  {
+    "id": "negafront-salt-briar",
+    "name": "Salt-Briar Scout",
+    "role": "npc",
+    "portrait": "res://assets/portraits_3d/negafront-briar-judge_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A thorny driftwood wisp prowling the misty border road between Pelabuhan Data and Hutan Keputusan. Half brine-soaked rope, half knotted sapling."
+  },
+  {
+    "id": "npc-kaelen-warden",
+    "name": "Warden Kaelen",
+    "role": "npc",
+    "portrait": "res://assets/portraits_3d/npc-kaelen-warden_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "Former senior auditor and iron warden of Benteng Besi who signed off on the rigid black-box report that ruined Bob's rookie. Sent to hunt down the five unsigned Pioneer Notes, he begins cracking when the Authority's model abandons real villagers on the ridge."
+  },
+  {
+    "id": "negafront-overshoot-stag",
+    "name": "Overshoot-Stag",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-overshoot-stag_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A frost-antlered brass charger leaping wildly across canyon ridges with an unchecked learning rate. Every step overshoots the basin floor instead of settling."
+  },
+  {
+    "id": "negafront-vanishing-wraith",
+    "name": "Vanishing-Gradient Wraith",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-vanishing-wraith_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A pale cobalt wind phantom suspended over the Local Minimum Basin. It traps careless descent inside shallow comfort pockets and starves every signal back up the slope."
+  },
+  {
+    "id": "negafront-false-positive-phantom",
+    "name": "False-Positive Phantom",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-false-positive-phantom_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A searchlight-crowned apparition born from skewed arrest ledgers inside Benteng Besi. It paints innocent workers crimson while letting real institutional rot slip past unnoticed."
+  },
+  {
+    "id": "negafront-furnace-warden",
+    "name": "Furnace Warden",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/negafront-furnace-warden_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "The Authority's towering black-box automaton fueling Benteng Besi. Its deep furnace layers swallow accountability until backpropagation pushes the truth backward layer by layer."
+  },
+  {
+    "id": "mc-negafront",
+    "name": "The Great Frontal",
+    "role": "boss",
+    "portrait": "res://assets/portraits_3d/mc-negafront_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "bio": "A colossal mirrored reflection of Hinel himself, shaped by every late night spent chasing impossible scores alone. It carries no hatred for Hinel, only the exhaustion of refusing to stop."
   }
 ]

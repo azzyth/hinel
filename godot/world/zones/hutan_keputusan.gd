@@ -33,6 +33,10 @@ var _mother_orbit: Node3D = null
 var _mother_ring: MeshInstance3D = null
 var _shrines: Dictionary = {}
 var _east_bridge_glow: MeshInstance3D = null
+var _tala_npc: NpcBillboard = null
+var _briar_effigy: Node3D = null
+var _splinter_effigy: Node3D = null
+var _note2_plinth: Node3D = null
 var _t: float = 0.0
 
 
@@ -98,20 +102,133 @@ func _ready() -> void:
 	add_child(meadow)
 	tag_clutter_lod(meadow)
 
-	# === LANDMARK 1: GERBANG AKAR (ROOT NODE GATE — WEST) ===
+	# === LANDMARK 1: GERBANG AKAR (ROOT NODE GATE — WEST -> JALUR KABUT AKAR) ===
 	var root_gate: Node3D = ForestProps.build_root_gate_arch(Vector3(-15.2, 0.0, 0.4), 0.0)
 	add_child(root_gate)
 	add_interactable(
 		Vector3(-13.5, 0.0, 0.4),
 		"back-pelabuhan",
-		"Pelabuhan Data",
+		"Salt-to-Canopy Road · Jalur Kabut Akar",
 		"zone",
-		"pelabuhan_data",
+		"jalur_kabut_akar",
 		{},
 		"from_hutan",
 		2.0,
 		root_gate,
 		Vector3(-14.6, 2.7, 0.4)
+	)
+
+	# === CHAPTER 3 NPC: TALA OF THE MOSS GEAR ===
+	_tala_npc = NpcBillboard.new()
+	_tala_npc.name = "NpcTalaBough"
+	_tala_npc.position = Vector3(-9.2, 0.0, 2.2)
+	_tala_npc.sprite_sheet_path = "npc-tala-bough"
+	_tala_npc.set("npc_style", "tala")
+	_tala_npc.coat_color = Color(0.16, 0.36, 0.24)
+	_tala_npc.accent_color = Color(0.72, 0.42, 0.22)
+	add_child(_tala_npc)
+	add_interactable(
+		Vector3(-9.2, 0.0, 3.2),
+		"hutan-tala-intro",
+		"Speak with Tala",
+		"dialogue",
+		"hutan-tala-intro",
+		{"kind": "not", "condition": {"kind": "flag", "key": "story.bab3.tala-met"}},
+		"default",
+		1.85,
+		_tala_npc,
+		Vector3(-9.2, 2.25, 2.2)
+	)
+	add_interactable(
+		Vector3(-9.2, 0.0, 3.2),
+		"hutan-hubris-mistake",
+		"Override Windbreak Lanterns (Tala)",
+		"dialogue",
+		"hutan-hubris-mistake",
+		{
+			"kind": "all",
+			"conditions": [
+				{"kind": "flag", "key": "story.bab3.tala-met"},
+				{"kind": "not", "condition": {"kind": "flag", "key": "story.bab3.hubris-seen"}},
+			],
+		},
+		"default",
+		1.85,
+		_tala_npc,
+		Vector3(-9.2, 2.25, 2.2)
+	)
+
+	# === CHAPTER 3 MID-BOSS: BRIAR-JUDGE (Unpruned Decision Tree) ===
+	_briar_effigy = Node3D.new()
+	_briar_effigy.name = "BriarJudgeEffigy"
+	_briar_effigy.position = Vector3(-3.2, 0.0, -3.2)
+	add_child(_briar_effigy)
+	var b_orb: Node3D = Node3D.new()
+	b_orb.position = Vector3(0.0, 2.0, 0.0)
+	_briar_effigy.add_child(b_orb)
+	EnemyActor3D.build_briar_judge_visual(_briar_effigy, b_orb, 0.017)
+	add_interactable(
+		Vector3(-3.2, 0.0, -1.6),
+		"boss-briar-judge",
+		"Confront Briar-Judge",
+		"dialogue",
+		"hutan-briar-intro",
+		{
+			"kind": "all",
+			"conditions": [
+				{"kind": "flag", "key": "story.bab3.hubris-seen"},
+				{"kind": "not", "condition": {"kind": "flag", "key": "story.bab3.briar-defeated"}},
+			],
+		},
+		"default",
+		2.05,
+		_briar_effigy,
+		Vector3(-3.2, 2.7, -3.2)
+	)
+
+	# === PIONEER NOTE #2: CONVOLUTION FORGE (Yann LeCun withheld until Ch.5) ===
+	_note2_plinth = BiomeVfx.build_kaanul_crystal_pillar(Vector3(2.4, 0.0, -4.4), Color(0.95, 0.78, 0.36), 1.9)
+	add_child(_note2_plinth)
+	add_interactable(
+		Vector3(2.4, 0.0, -3.0),
+		"pioneer-note-2",
+		"Inspect Bark Scroll",
+		"dialogue",
+		"hutan-pioneer-note-2",
+		{},
+		"default",
+		1.85,
+		_note2_plinth,
+		Vector3(2.4, 2.1, -4.4)
+	)
+
+	# === CHAPTER 3 BOSS: SPLINTERED-SELF (Ensemble / High Variance) ===
+	_splinter_effigy = Node3D.new()
+	_splinter_effigy.name = "SplinteredSelfEffigy"
+	_splinter_effigy.position = Vector3(8.8, 0.0, -1.2)
+	add_child(_splinter_effigy)
+	var sp_orb: Node3D = Node3D.new()
+	sp_orb.position = Vector3(0.0, 0.0, 0.0)
+	_splinter_effigy.add_child(sp_orb)
+	EnemyActor3D.build_splintered_self_visual(_splinter_effigy, sp_orb, 0.020)
+	add_interactable(
+		Vector3(8.8, 0.0, 0.4),
+		"boss-splintered-self",
+		"Confront Splintered-Self",
+		"dialogue",
+		"hutan-splintered-intro",
+		{
+			"kind": "all",
+			"conditions": [
+				{"kind": "flag", "key": "story.bab3.briar-defeated"},
+				{"kind": "flag", "key": "puzzle.hutan.tree_pruned"},
+				{"kind": "not", "condition": {"kind": "flag", "key": "story.bab3.splintered-defeated"}},
+			],
+		},
+		"default",
+		2.15,
+		_splinter_effigy,
+		Vector3(8.8, 2.8, -1.2)
 	)
 
 	# Root Tablet explaining Decision Trees & Gini Impurity
@@ -215,9 +332,9 @@ func _ready() -> void:
 	add_interactable(
 		Vector3(13.6, 0.0, -0.4),
 		"to-puncak",
-		"East Bridge: Puncak Gradien",
+		"3-Tier Ascent: Jalur Lereng Angin",
 		"zone",
-		"puncak_gradien",
+		"jalur_lereng_angin",
 		{"kind": "flag", "key": "story.bab3.complete"},
 		"from_hutan",
 		2.0,
@@ -365,6 +482,12 @@ func _sync_forest_state() -> void:
 
 	var pruned: bool = bool(GameState.get_flag("puzzle.hutan.tree_pruned", false)) if GameState else false
 	var bab3_done: bool = bool(GameState.get_flag("story.bab3.complete", false)) if GameState else false
+	var briar_down: bool = bool(GameState.get_flag("story.bab3.briar-defeated", false)) if GameState else false
+	var splinter_down: bool = bool(GameState.get_flag("story.bab3.splintered-defeated", false)) if GameState else false
+	if _briar_effigy != null:
+		_briar_effigy.visible = not briar_down
+	if _splinter_effigy != null:
+		_splinter_effigy.visible = briar_down and pruned and not splinter_down
 	if _mother_ring != null:
 		_mother_ring.visible = pruned
 	if _east_bridge_glow != null:
@@ -379,6 +502,10 @@ func _process(delta: float) -> void:
 	if _mother_orbit != null:
 		_mother_orbit.rotate_y(delta * 0.85)
 		_mother_orbit.position.y = 2.3 + sin(_t * 1.8) * 0.14
+	if _briar_effigy != null and _briar_effigy.visible:
+		_briar_effigy.position.y = sin(_t * 1.9) * 0.08
+	if _splinter_effigy != null and _splinter_effigy.visible:
+		_splinter_effigy.position.y = sin(_t * 2.1) * 0.12
 	for skey_var: Variant in _shrines.keys():
 		var spack: Dictionary = _shrines[skey_var] as Dictionary
 		var halo: Node3D = spack.get("halo", null) as Node3D

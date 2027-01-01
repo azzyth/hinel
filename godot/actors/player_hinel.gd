@@ -40,6 +40,9 @@ var _arena_bounds: Rect2 = Rect2() # optional XZ clamp in combat
 func _ready() -> void:
 	collision_layer = 1 << 1 # layer 2 = player
 	collision_mask = 1 << 0  # layer 1 = world
+	floor_max_angle = deg_to_rad(50.0)
+	floor_snap_length = 0.35
+	floor_constant_speed = true
 
 	var col: CollisionShape3D = CollisionShape3D.new()
 	var cap: CapsuleShape3D = CapsuleShape3D.new()

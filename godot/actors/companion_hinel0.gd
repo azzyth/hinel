@@ -100,6 +100,16 @@ func _sync_cortex_status() -> void:
 	if status != _last_cortex_status:
 		_last_cortex_status = status
 		_rig.set_cortex_status(status)
+	var unlocked_techs: Array = GameState.robot.get("unlocked_techniques", []) as Array
+	var filter_unlocked: bool = bool(GameState.get_flag("story.bab2.leakage-defeated", false)) or unlocked_techs.has("tech-clean-manifest")
+	_rig.set_filter_ring_unlocked(filter_unlocked)
+	var unlocked_syn: Array = GameState.robot.get("unlocked_syntax", []) as Array
+	var crystals_unlocked: bool = bool(GameState.get_flag("story.bab3.splintered-defeated", false)) or unlocked_syn.has("syntax-ensemble-vote")
+	_rig.set_voting_crystals_unlocked(crystals_unlocked)
+	var gyro_unlocked: bool = bool(GameState.get_flag("story.bab4.wraith-defeated", false)) or unlocked_syn.has("syntax-l2-anchor")
+	_rig.set_momentum_gyro_unlocked(gyro_unlocked)
+	var halo_unlocked: bool = bool(GameState.get_flag("story.bab5.warden-defeated", false)) or unlocked_syn.has("syntax-backprop-chain")
+	_rig.set_backprop_halo_unlocked(halo_unlocked)
 
 
 func _process(delta: float) -> void:

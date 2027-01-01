@@ -9,6 +9,7 @@ extends Control
 
 signal notebook_clicked
 signal world_map_clicked
+signal skill_tree_clicked
 signal backlog_clicked
 signal gallery_clicked
 signal sync_clicked
@@ -18,6 +19,7 @@ var _zone_lbl: Label = null
 var _chapter_lbl: Label = null
 var _stats_lbl: Label = null
 var _map_btn: Button = null
+var _tree_btn: Button = null
 var _nb_btn: Button = null
 var _bl_btn: Button = null
 var _menu_btn: Button = null
@@ -28,6 +30,7 @@ var _comp_bar: ProgressBar = null
 var _comp_lbl: Label = null
 var _cortex_led: CortexStatusLed = null
 var _cortex_lbl: Label = null
+var _evo_prog_lbl: Label = null
 var _bl_panel: SteampunkPanel = null
 
 var _floating_prompt: SteampunkPanel = null
@@ -86,7 +89,9 @@ func _ready() -> void:
 	_top_margin.add_child(top_row)
 
 	var left_chip: SteampunkPanel = SteampunkPanel.new()
-	left_chip.content_pad = 12
+	left_chip.content_pad = 10
+	left_chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_chip.custom_minimum_size = Vector2(260, 0)
 	top_row.add_child(left_chip)
 	var lv: VBoxContainer = VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 2)
@@ -97,30 +102,37 @@ func _ready() -> void:
 	_zone_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS)
 	lv.add_child(_zone_lbl)
 	_chapter_lbl = Label.new()
-	_chapter_lbl.add_theme_font_size_override("font_size", 12)
+	_chapter_lbl.add_theme_font_size_override("font_size", 11)
 	_chapter_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_PARCHMENT_DIM)
+	_chapter_lbl.clip_text = true
+	_chapter_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	lv.add_child(_chapter_lbl)
 
 	var spacer: Control = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spacer.custom_minimum_size = Vector2(10, 0)
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top_row.add_child(spacer)
 
 	var right_chip: SteampunkPanel = SteampunkPanel.new()
-	right_chip.content_pad = 12
+	right_chip.content_pad = 10
 	top_row.add_child(right_chip)
 	var rh: HBoxContainer = HBoxContainer.new()
-	rh.add_theme_constant_override("separation", 10)
+	rh.add_theme_constant_override("separation", 6)
 	right_chip.add_child(rh)
 
 	_stats_lbl = Label.new()
-	_stats_lbl.add_theme_font_size_override("font_size", 14)
+	_stats_lbl.add_theme_font_size_override("font_size", 13)
 	rh.add_child(_stats_lbl)
 
 	_map_btn = Button.new()
 	_map_btn.text = "Map [M]"
 	_map_btn.pressed.connect(func() -> void: world_map_clicked.emit())
 	rh.add_child(_map_btn)
+
+	_tree_btn = Button.new()
+	_tree_btn.text = "Tree [T]"
+	_tree_btn.pressed.connect(func() -> void: skill_tree_clicked.emit())
+	rh.add_child(_tree_btn)
 
 	_nb_btn = Button.new()
 	_nb_btn.text = "Notebook [N]"
@@ -170,8 +182,8 @@ func _ready() -> void:
 	_bl_panel.content_pad = 14
 	_bl_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_bl_panel.offset_left = 24.0
-	_bl_panel.offset_right = 344.0
-	_bl_panel.offset_top = -152.0
+	_bl_panel.offset_right = 356.0
+	_bl_panel.offset_top = -172.0
 	_bl_panel.offset_bottom = -22.0
 	add_child(_bl_panel)
 	var hv: VBoxContainer = VBoxContainer.new()
@@ -216,6 +228,11 @@ func _ready() -> void:
 	_cortex_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_TEAL)
 	_cortex_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	cortex_row.add_child(_cortex_lbl)
+
+	_evo_prog_lbl = Label.new()
+	_evo_prog_lbl.add_theme_font_size_override("font_size", 11)
+	_evo_prog_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS)
+	hv.add_child(_evo_prog_lbl)
 
 	# Screen-Space Clamped Diegetic Floating Prompt Pill ([E] ML Workbench / etc.)
 	_floating_prompt = SteampunkPanel.new()
@@ -470,6 +487,9 @@ func _apply_safe_area_and_mobile_layout() -> void:
 		if _map_btn != null:
 			_map_btn.text = "Map" if mobile_ui else "Map [M]"
 			_map_btn.custom_minimum_size = Vector2(56.0 if mobile_ui else 0.0, btn_min_h)
+		if _tree_btn != null:
+			_tree_btn.text = "Tree" if mobile_ui else "Tree [T]"
+			_tree_btn.custom_minimum_size = Vector2(58.0 if mobile_ui else 0.0, btn_min_h)
 		if _nb_btn != null:
 			_nb_btn.text = "Notes" if mobile_ui else "Notebook [N]"
 			_nb_btn.custom_minimum_size = Vector2(64.0 if mobile_ui else 0.0, btn_min_h)
@@ -483,14 +503,14 @@ func _apply_safe_area_and_mobile_layout() -> void:
 			# Shift HINEL-0 status plate cleanly under top-left banner so bottom-left thumbstick has full room
 			_bl_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 			_bl_panel.offset_left = 24.0 + float(s_left)
-			_bl_panel.offset_right = 344.0 + float(s_left)
+			_bl_panel.offset_right = 356.0 + float(s_left)
 			_bl_panel.offset_top = 102.0 + float(s_top)
-			_bl_panel.offset_bottom = 232.0 + float(s_top)
+			_bl_panel.offset_bottom = 252.0 + float(s_top)
 		else:
 			_bl_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 			_bl_panel.offset_left = 24.0 + float(s_left)
-			_bl_panel.offset_right = 344.0 + float(s_left)
-			_bl_panel.offset_top = -152.0 - float(s_bottom)
+			_bl_panel.offset_right = 356.0 + float(s_left)
+			_bl_panel.offset_top = -172.0 - float(s_bottom)
 			_bl_panel.offset_bottom = -22.0 - float(s_bottom)
 
 
@@ -633,7 +653,18 @@ func refresh() -> void:
 	var m: Dictionary = c.get("metrics", {})
 	var slot: Dictionary = GameState.get_curriculum_slot()
 
-	_chapter_lbl.text = "%s · %s  (v%s)" % [str(slot.get("slot", "")), str(slot.get("topic", "")), SaveManager.GAME_VERSION]
+	var z_slot: Dictionary = {}
+	for cur_var: Variant in GameState.db.curriculum:
+		if cur_var is Dictionary and str((cur_var as Dictionary).get("zoneId", "")) == GameState.zone_id:
+			z_slot = cur_var as Dictionary
+			break
+	if z_slot.is_empty():
+		z_slot = slot
+	var slot_txt: String = str(z_slot.get("slot", ""))
+	var topic_txt: String = str(z_slot.get("topic", ""))
+	if topic_txt.length() > 48:
+		topic_txt = topic_txt.substr(0, 45) + "..."
+	_chapter_lbl.text = "%s · %s (v%s)" % [slot_txt, topic_txt, SaveManager.GAME_VERSION]
 	_stats_lbl.text = "LV %d  ·  XP %d/%d  ·  Scrap %d  ·  Insight %d" % [
 		int(p.get("level", 1)),
 		int(p.get("xp", 0)),
@@ -673,6 +704,26 @@ func refresh() -> void:
 		int(roundf(float(m.get("train_accuracy", 0.0)) * 100.0)),
 		int(roundf(float(m.get("validation_accuracy", 0.0)) * 100.0)),
 	]
+
+	var prog: Dictionary = GameState.get_progress_summary()
+	var evo: Dictionary = prog["evolution"] as Dictionary
+	var avail: int = int(prog["available_insight_nodes"])
+	if _evo_prog_lbl != null:
+		_evo_prog_lbl.add_theme_color_override("font_color", evo["color"] as Color)
+		var ready_tag: String = "  ·  +%d Ready!" % avail if avail > 0 else ""
+		_evo_prog_lbl.text = "%s %s  ·  Stars %d/%d  ·  Ch %d/%d%s" % [
+			str(evo["code"]),
+			str(evo["title"]),
+			int(prog["nodes_unlocked"]),
+			int(prog["nodes_total"]),
+			int(prog["chapters_done"]),
+			int(prog["chapters_total"]),
+			ready_tag,
+		]
+	if _tree_btn != null:
+		var mobile_ui: bool = PlatformGraphics != null and PlatformGraphics.is_mobile_ui_mode()
+		var base_t: String = "Tree" if mobile_ui else "Tree [T]"
+		_tree_btn.text = ("%s *" % base_t) if avail > 0 else base_t
 
 	_combat_hint_panel.visible = GameState.in_battle
 	_sync_floating_prompt_visibility()

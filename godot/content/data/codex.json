@@ -49,19 +49,27 @@
   },
   {
     "id": "data-cleaning",
-    "title": "Data Cleaning, Missing Values & Outliers",
+    "title": "Data Cleaning: Missing Values, Outliers & Feature Scaling",
     "chapter": "Chapter 2",
-    "summary": "Broken records and wild spikes skew a model long before training even starts.",
-    "body": "Real shipments at Pelabuhan Data arrive soaked in salt, missing ledger entries, or stamped with impossible weights. Feeding raw garbage straight into a classifier drags its weights off course.\n\nInspect missing values before filling them, isolate extreme outliers so they do not pull averages out of shape, and engineer clean features that reflect the actual signal.",
-    "formula": "Clean Split = Drop/Impute NaN -> Clip Outliers -> Feature Scaling"
+    "summary": "Broken NaN cells, wild numeric spikes, and unscaled columns warp a model long before training even begins.",
+    "body": "Real cargo manifests at Pelabuhan Data arrive soaked in salt: missing values (NaN), extreme outliers like ten-thousand-ton typos, and features measured on wildly incompatible scales.\n\nImpute missing entries carefully rather than blindly zeroing them, isolate or clip extreme outliers so single spikes cannot drag averages off course, and scale features onto comparable ranges. In combat against Sludge-Mire, casting impute_guard() clears outlier disruption and unveils hidden shards.",
+    "formula": "Clean Pipeline = Impute(NaN) -> Clip/Isolate Outliers -> Scale & Engineer Features"
   },
   {
     "id": "data-leakage",
     "title": "Data Leakage & Split Hygiene",
     "chapter": "Chapter 2",
     "summary": "When answers or validation statistics sneak into training, your test score lies to you.",
-    "body": "A model looks brilliant on paper when a target column, future timestamp, or full-dataset scaler leaks across the train/validation wall. Once deployed on fresh harbor traffic, that inflated score collapses.\n\nAlways split first, fit scalers and imputers on training rows alone, and keep future records strictly out of past training windows.",
+    "body": "A model looks brilliant on paper when a target column, future timestamp, or full-dataset scaler leaks across the train/validation wall. Once deployed on fresh harbor traffic, that inflated score collapses.\n\nAlways split first, fit scalers and imputers on training rows alone with fit_train_only(), and keep future records strictly out of past training windows.",
     "formula": "Fit(X_train) -> Transform(X_train), Transform(X_val)"
+  },
+  {
+    "id": "precision-recall-f1",
+    "title": "Confusion Matrix: Precision, Recall & F1",
+    "chapter": "Chapter 2",
+    "summary": "Raw accuracy hides lopsided errors; Precision and Recall measure what you caught and how often you cried wolf.",
+    "body": "When ninety-five percent of harbor crates are harmless, a lazy classifier that rubber-stamps everything clean scores ninety-five percent accuracy while letting every leak slip through.\n\nA confusion matrix breaks predictions into True Positives (TP), False Positives (FP), and False Negatives (FN). Precision asks how many flagged crates were truly contaminated; Recall asks how many contaminated crates you actually caught; F1 balances both with their harmonic mean.",
+    "formula": "Precision = TP / (TP + FP)  |  Recall = TP / (TP + FN)  |  F1 = 2 * P * R / (P + R)"
   },
   {
     "id": "decision-trees",
@@ -118,5 +126,149 @@
     "summary": "Real intelligence, machine or human, holds its balance when the world stops looking like yesterday's test.",
     "body": "Burnout at Pusat Frontal is what happens when a mind tries to memorize every noisy expectation without rest, regularization, or honest feedback. Training score hits 100 percent while resilience on unseen days collapses.\n\nFrom Bengkel HINEL through Pelabuhan Data, Hutan Keputusan, Puncak Gradien, and Benteng Besi, every principle points to the same craft: keep data clean, split honestly, regularize complexity, step with steady momentum, audit bias, and stay open to what you have not seen yet.",
     "formula": "Generalization = Clean Data + Honest Split + Balanced Complexity + Continuous Audit"
+  },
+  {
+    "id": "decision-ensemble-memory",
+    "title": "Crew Memory: Why Bob Hates Ledgers",
+    "chapter": "Chapter 3",
+    "summary": "Before the Brass District alleys, Bob guarded a furnace wing at Benteng Besi until one rigid, unpruned Authority rule erased someone he swore to protect.",
+    "body": "Unlocked at the Mind Realm Memory Altar with prune_depth() and ensemble_vote(3).\n\nA single brittle rule judged every worker on one noisy timestamp, calling loyalty treason. Bob tore up his badge and walked out of Benteng Besi, swearing he would never trust paper or gears again. Remembering together—comparing multiple perspectives instead of bowing to one rigid judge—is what keeps both ensembles and people intact.",
+    "formula": "Trust(Crew) = Diverse Voices + Forgiving Depth + Shared Accountability"
+  },
+  {
+    "id": "pioneers-ledger",
+    "title": "The Five Wanted ML Pioneers",
+    "chapter": "Chapter 5",
+    "summary": "Five researchers branded outlaws by Benteng Besi—each carrying a distinct discipline that secretly guided Hinel from Chapter 2 through Chapter 5.",
+    "body": "Revealed at the Benteng Besi WANTED Wall alongside Warden Kaelen's confession:\n\n1. Fei-Fei Li — Archivist of Sight [VISION ARCHIVE] (Note #1, Pelabuhan Data): Clean, honest data beats every locked archive.\n2. Yann LeCun — Forgemaster of Layers [CONVOLUTION FORGE] (Note #2, Hutan Keputusan): Hierarchical features over rigid memorization.\n3. Andrew Ng — Surveyor of Slopes [DESCENT LEDGER] (Note #3, Puncak Gradien): Measured learning steps and curve diagnostics.\n4. Geoffrey Hinton — Whisperer of Backflow [BACKPROP CHRONICLE] (Note #4, Benteng Besi Outer): Reverse credit assignment through every hidden layer.\n5. Yoshua Bengio — Seer of Context & Justice [ATTENTIVE CONSCIENCE] (Note #5, Benteng Besi Core): Attention, context, and auditing who gets erased by authority.",
+    "formula": "Open Science > Locked Black-Box Authority"
+  },
+  {
+    "id": "kaelen-redemption",
+    "title": "Warden Kaelen: Audit Over Obedience",
+    "chapter": "Chapter 5",
+    "summary": "Signing off on a black-box verdict once made Kaelen complicit; facing Bob and auditing the furnace layers let him break the cycle.",
+    "body": "Redemption is not erasing past error—it is refusing to hide it inside the next forward pass. Like backpropagation, accountability travels backward to the earliest decision that went wrong so future weights finally learn.",
+    "formula": "Accountability(t) = TraceError(output -> decision_origin)"
+  },
+  {
+    "id": "acceptance-over-burnout",
+    "title": "Acceptance Over Burnout",
+    "chapter": "Finale",
+    "summary": "Early stopping is a sign of judgment, not surrender. Minds and models both break when forced past rest.",
+    "body": "At Pusat Frontal, The Great Frontal did not crumble under harder strikes. It quieted the moment Hinel held his shield, stepped into calm Slow-Mo, and chose to stop running past exhaustion.\n\nIn machine learning, early stopping protects validation performance before training noise takes over. In daily life, knowing when to put the wrench down protects the person doing the work.",
+    "formula": "Resilience = Effort + Regularization + Knowing When to Pause"
+  },
+  {
+    "id": "the-seven-voices",
+    "title": "The Seven Voices of HINEL",
+    "chapter": "Finale",
+    "summary": "No single classifier, and no single mechanic, sees every blind spot alone.",
+    "body": "Hinel learned to ask for help before cracking. HINEL-0 learned to ask why before chasing a score. Marta chose open shelves over silence. Nora read the seven sailors' names out loud instead of hiding behind totals. Tala let dead rules fall so the forest could breathe. Bob dropped his rage long enough to trust a partner again. Warden Kaelen laid down his signet and brought the real ledger into the daylight.\n\nTogether, seven imperfect perspectives held steady where one rigid voice always broke.",
+    "formula": "Ensemble(Crew) > Single Rigid Authority"
+  },
+  {
+    "id": "train-val-test-split",
+    "title": "Train / Validation / Test 3-Way Split",
+    "chapter": "Chapter 1",
+    "summary": "Keep a third untouched test set sealed away so tuning hyperparameters never leaks answers.",
+    "body": "Checking a validation set over and over lets you tune learning rate and regularization, yet each tweak indirectly learns from that validation slice.\n\nA strict 3-way split keeps a clean test holdout sealed until the end. Train fits weights, Validation picks settings, and Test tells you how HINEL-0 holds up on truly unfamiliar ground.",
+    "formula": "Data = Train (fit) + Validation (tune) + Test (final holdout)"
+  },
+  {
+    "id": "loss-functions",
+    "title": "Loss Functions: MSE vs. Log-Loss",
+    "chapter": "Chapter 1",
+    "summary": "Accuracy only counts right or wrong; loss measures how confident and how badly wrong a model was.",
+    "body": "When predicting continuous values like weight or temperature, Mean Squared Error (MSE) squares every gap so large mistakes hurt sharply.\n\nFor binary classification, Log-Loss (cross-entropy) punishes confident wrong predictions steeply. Watching Log-Loss drop alongside accuracy reveals whether HINEL-0 is genuinely calibrated or barely guessing near 0.5.",
+    "formula": "LogLoss = -(1/N) * sum(y * log(p) + (1 - y) * log(1 - p))"
+  },
+  {
+    "id": "categorical-encoding",
+    "title": "Categorical Encoding & One-Hot Features",
+    "chapter": "Chapter 2",
+    "summary": "Labels like pier names or cargo types need clean numeric columns that do not invent fake order.",
+    "body": "Numbering harbor piers 1, 2, and 3 tricks linear models into thinking Pier 3 is three times bigger than Pier 1.\n\nOne-hot encoding creates one binary switch per category so each pier gets its own weight without false arithmetic order.",
+    "formula": "OneHot(Pier_B) = [0, 1, 0]"
+  },
+  {
+    "id": "class-imbalance",
+    "title": "Class Imbalance & Base Rates",
+    "chapter": "Chapter 2",
+    "summary": "When rare events make up five percent of the manifest, blind accuracy flatters a model that catches nothing.",
+    "body": "If ninety-five crates are safe and five are cracked, a lazy classifier that calls every crate safe scores ninety-five percent accuracy with zero recall on danger.\n\nHandle imbalanced harbor data with class weights, stratified splits, and metrics like Recall, F1, and ROC-AUC instead of raw accuracy alone.",
+    "formula": "Weighted Loss: penalize missed minority class errors proportionally"
+  },
+  {
+    "id": "roc-auc-threshold",
+    "title": "ROC-AUC & Decision Threshold Tuning",
+    "chapter": "Chapter 2",
+    "summary": "A classifier outputs probability, and moving the cutoff trades Precision against Recall.",
+    "body": "Default classifiers flip at probability 0.50, yet a harbor safety inspector may lower the threshold to 0.30 so leaky hulls rarely slip through.\n\nThe ROC curve traces True Positive Rate against False Positive Rate across every threshold. ROC-AUC near 1.0 means positives rank cleanly above negatives; 0.50 means pure coin-flip.",
+    "formula": "ROC-AUC = P(score(positive) > score(negative))"
+  },
+  {
+    "id": "kfold-cv",
+    "title": "K-Fold Cross-Validation",
+    "chapter": "Chapter 2",
+    "summary": "Rotate the validation slice across K folds so one lucky split cannot fool you.",
+    "body": "On a small dataset, one single train/validation split can land on an unusually easy or unusually noisy slice.\n\nK-Fold splits training data into K equal folds, trains K times holding out a different fold each round, and averages the validation score to estimate reliability honestly.",
+    "formula": "CV_Score = (1/K) * sum_{k=1..K} ValScore(fold_k)"
+  },
+  {
+    "id": "gradient-boosting",
+    "title": "Bagging vs. Gradient Boosting",
+    "chapter": "Chapter 3",
+    "summary": "Random Forests average independent trees to cut variance; Boosting chains shallow trees to fix residual errors.",
+    "body": "Bagging (Random Forest) builds many trees in parallel on bootstrapped samples so wild errors cancel out.\n\nGradient Boosting builds shallow trees sequentially: each new tree specifically predicts the mistakes left behind by earlier trees. It cuts bias sharply, though too many rounds without regularization can overfit noisy labels.",
+    "formula": "F_m(x) = F_{m-1}(x) + eta * h_m(x)"
+  },
+  {
+    "id": "hyperparameter-tuning",
+    "title": "Hyperparameter Tuning: Grid & Random Search",
+    "chapter": "Chapter 3",
+    "summary": "Weights are learned from data; depth, learning rate, and regularization are chosen on validation.",
+    "body": "Parameters like logistic weights or neural weights update automatically during training. Hyperparameters like max_depth, learning rate, and L2 penalty must be picked before training starts.\n\nGrid search tests fixed combinations while random search samples wide ranges more efficiently, always judging candidates on validation folds rather than the test set.",
+    "formula": "theta* = argmin_{h in H} ValLoss(fit(Train, h))"
+  },
+  {
+    "id": "pca-dim-reduction",
+    "title": "PCA & Dimensionality Reduction",
+    "chapter": "Chapter 3",
+    "summary": "Project cluttered correlated columns onto the few directions carrying real signal.",
+    "body": "When ledgers record dozens of overlapping measurements, noisy dimensions bloat models and slow convergence.\n\nPrincipal Component Analysis (PCA) rotates the coordinate axes along directions of highest variance so a model can work in fewer, cleaner dimensions before entering deeper networks.",
+    "formula": "Z = X_centered * W_k   (top-k eigenvectors of covariance)"
+  },
+  {
+    "id": "adam-optimizer",
+    "title": "LR Schedules, Momentum & Adam Optimizer",
+    "chapter": "Chapter 4",
+    "summary": "Adam blends rolling momentum with per-weight adaptive step scaling to cross steep ridges cleanly.",
+    "body": "Plain SGD pushes every weight with the same fixed step size, stalling on flat plains and bouncing on steep cliffs.\n\nMomentum tracks a moving average of past gradients (first moment). Adam adds a moving average of squared gradients (second moment), shrinking steps along noisy steep axes while keeping steady speed down shallow slopes.",
+    "formula": "w <- w - LR * m_hat / (sqrt(v_hat) + eps)"
+  },
+  {
+    "id": "activations-relu",
+    "title": "Activation Functions: Sigmoid, Tanh & ReLU",
+    "chapter": "Chapter 5",
+    "summary": "Without nonlinear activations, stacking ten neural layers collapses back into one straight line.",
+    "body": "A linear combination of linear layers is still linear, so it cannot solve XOR or ring boundaries.\n\nSigmoid and Tanh bend outputs smoothly, yet their slopes flatten near zero at extremes and cause vanishing gradients. ReLU (max(0, z)) keeps a clean unit slope for positive signals so deep networks learn much faster.",
+    "formula": "ReLU(z) = max(0, z)   |   Sigmoid(z) = 1 / (1 + e^-z)"
+  },
+  {
+    "id": "dropout-normalization",
+    "title": "Dropout & Layer Normalization",
+    "chapter": "Chapter 5",
+    "summary": "Silencing random hidden units during training stops fragile co-adaptation; normalization keeps activations steady.",
+    "body": "Deep layers can memorize training quirks by leaning on one fragile neuron chain. Dropout randomly switches off a fraction of hidden neurons each training step, forcing the network to act like a resilient ensemble.\n\nNormalization rescales layer activations to steady mean and variance so gradients neither explode nor die out across hidden depth.",
+    "formula": "h_drop = (mask * h) / (1 - p)"
+  },
+  {
+    "id": "attention-intro",
+    "title": "Self-Attention & Context Weighting",
+    "chapter": "Chapter 5",
+    "summary": "Instead of treating every input with fixed weights, attention decides which parts of context matter right now.",
+    "body": "Inspired by Yoshua Bengio's Attentive Conscience notes at Benteng Besi: rigid fixed pipelines miss context when circumstances shift.\n\nAttention compares Queries against Keys to assign dynamic weights over Values, focusing capacity on the evidence that actually explains the current case rather than blindly averaging everything.",
+    "formula": "Attention(Q, K, V) = softmax((Q * K^T) / sqrt(d_k)) * V"
   }
 ]

@@ -1,0 +1,671 @@
+[
+  {
+    "id": "core-prototype",
+    "name": "Mk.I Prototype Core",
+    "branch": "core",
+    "chapter": "Prologue",
+    "pos": [
+      0.5,
+      0.5
+    ],
+    "parents": [],
+    "unlock_mode": "starter",
+    "story_flag": "",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 1,
+    "unlocks_model": "prototype",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "generalization"
+    ],
+    "effect": {
+      "validation_bonus": 0.0,
+      "power_bonus": 0
+    },
+    "summary": "HINEL-0's starting brass cortex: centroid distance plus 1-NN memory."
+  },
+  {
+    "id": "data-split-3way",
+    "name": "3-Way Holdout Split",
+    "branch": "data",
+    "chapter": "Chapter 1",
+    "pos": [
+      0.39,
+      0.4
+    ],
+    "parents": [
+      "core-prototype"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 1,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "train-val-test-split"
+    ],
+    "effect": {
+      "validation_bonus": 0.02,
+      "power_bonus": 0
+    },
+    "summary": "Seals a clean Test holdout separate from Validation tuning (+2% Validation)."
+  },
+  {
+    "id": "data-loss-fn",
+    "name": "Loss Calibration (MSE / Log-Loss)",
+    "branch": "data",
+    "chapter": "Chapter 1",
+    "pos": [
+      0.3,
+      0.46
+    ],
+    "parents": [
+      "data-split-3way"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 1,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "loss-functions"
+    ],
+    "effect": {
+      "validation_bonus": 0.02,
+      "power_bonus": 0
+    },
+    "summary": "Tracks cross-entropy calibration error alongside accuracy (+2% Validation)."
+  },
+  {
+    "id": "data-cleaning-core",
+    "name": "Data Hygiene & Encoding",
+    "branch": "data",
+    "chapter": "Chapter 2",
+    "pos": [
+      0.27,
+      0.3
+    ],
+    "parents": [
+      "data-split-3way"
+    ],
+    "unlock_mode": "story",
+    "story_flag": "story.bab2.sludge-defeated",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "data-cleaning",
+      "categorical-encoding"
+    ],
+    "effect": {
+      "validation_bonus": 0.03,
+      "power_bonus": 0
+    },
+    "summary": "Defeat Sludge-Mire: imputes NaNs, clips wild outliers, and encodes categories cleanly (+3% Validation)."
+  },
+  {
+    "id": "data-clean-filter",
+    "name": "Mk.III Clean Filter Core",
+    "branch": "data",
+    "chapter": "Chapter 2",
+    "pos": [
+      0.18,
+      0.2
+    ],
+    "parents": [
+      "data-cleaning-core"
+    ],
+    "unlock_mode": "story",
+    "story_flag": "story.bab2.leakage-defeated",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 3,
+    "unlocks_model": "",
+    "sync_technique": "tech-clean-manifest",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "data-leakage",
+      "class-imbalance"
+    ],
+    "effect": {
+      "validation_bonus": 0.03,
+      "power_bonus": 1
+    },
+    "summary": "Defeat The Leakage Illusionist: fits pipelines strictly on Train and equips HINEL-0's Teal Filter Ring."
+  },
+  {
+    "id": "data-kfold",
+    "name": "K-Fold Sanity Check",
+    "branch": "data",
+    "chapter": "Chapter 2",
+    "pos": [
+      0.13,
+      0.34
+    ],
+    "parents": [
+      "data-cleaning-core"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 2,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "tech-cross-val",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "kfold-cv"
+    ],
+    "effect": {
+      "validation_bonus": 0.05,
+      "power_bonus": 0
+    },
+    "summary": "Rotates validation folds so one lucky split never fools HINEL-0 (+5% Validation)."
+  },
+  {
+    "id": "data-roc-auc",
+    "name": "ROC-AUC Thresholding",
+    "branch": "data",
+    "chapter": "Chapter 2",
+    "pos": [
+      0.33,
+      0.16
+    ],
+    "parents": [
+      "data-clean-filter"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 2,
+    "cost_scrap": 25,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "roc-auc-threshold"
+    ],
+    "effect": {
+      "validation_bonus": 0.03,
+      "power_bonus": 0
+    },
+    "summary": "Ranks probabilities across thresholds to balance Precision and Recall on skewed data (+3% Validation)."
+  },
+  {
+    "id": "cls-logistic",
+    "name": "Mk.II Linear Regression Core",
+    "branch": "trees",
+    "chapter": "Chapter 1",
+    "pos": [
+      0.39,
+      0.61
+    ],
+    "parents": [
+      "core-prototype"
+    ],
+    "unlock_mode": "story",
+    "story_flag": "story.bab1.syntax-defeated",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 2,
+    "unlocks_model": "logistic",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "overfitting",
+      "regularization"
+    ],
+    "effect": {
+      "validation_bonus": 0.02,
+      "power_bonus": 1
+    },
+    "summary": "Defeat Syntax: upgrades HINEL-0 with smooth Logistic Regression weights and L2 shrinkage."
+  },
+  {
+    "id": "cls-calibration",
+    "name": "Calibration Drive",
+    "branch": "trees",
+    "chapter": "Chapter 1",
+    "pos": [
+      0.27,
+      0.57
+    ],
+    "parents": [
+      "cls-logistic"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 1,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "tech-kalibrasi",
+    "sync_syntax": "",
+    "codex_unlocks": [],
+    "effect": {
+      "validation_bonus": 0.0,
+      "power_bonus": 2
+    },
+    "summary": "Tightens HINEL-0's brass pistons for +2 base Power on every strike."
+  },
+  {
+    "id": "cls-early-stop",
+    "name": "Early Stopping Checkpoint",
+    "branch": "trees",
+    "chapter": "Chapter 1",
+    "pos": [
+      0.43,
+      0.74
+    ],
+    "parents": [
+      "cls-logistic"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 2,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "syntax-early-stop",
+    "codex_unlocks": [
+      "regularization"
+    ],
+    "effect": {
+      "validation_bonus": 0.0,
+      "power_bonus": 0
+    },
+    "summary": "Unlocks early_stop() active syntax to freeze weights at peak validation accuracy."
+  },
+  {
+    "id": "cls-decision-tree",
+    "name": "Decision Tree (Gini & Pruning)",
+    "branch": "trees",
+    "chapter": "Chapter 3",
+    "pos": [
+      0.26,
+      0.72
+    ],
+    "parents": [
+      "cls-logistic"
+    ],
+    "unlock_mode": "story",
+    "story_flag": "story.bab3.briar-defeated",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "decision_tree",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "decision-trees"
+    ],
+    "effect": {
+      "validation_bonus": 0.03,
+      "power_bonus": 1
+    },
+    "summary": "Defeat Briar-Judge: unlocks real CART Decision Tree model capable of solving non-linear XOR splits!"
+  },
+  {
+    "id": "cls-random-forest",
+    "name": "Mk.IV Canopy Ensemble (Random Forest)",
+    "branch": "trees",
+    "chapter": "Chapter 3",
+    "pos": [
+      0.16,
+      0.82
+    ],
+    "parents": [
+      "cls-decision-tree"
+    ],
+    "unlock_mode": "story",
+    "story_flag": "story.bab3.splintered-defeated",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 4,
+    "unlocks_model": "random_forest",
+    "sync_technique": "tech-f1-balance",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "random-forest"
+    ],
+    "effect": {
+      "validation_bonus": 0.04,
+      "power_bonus": 1
+    },
+    "summary": "Defeat Splintered-Self: unlocks 5-tree Random Forest Ensemble and mounts 3 orbiting Voting Crystals."
+  },
+  {
+    "id": "cls-boosting",
+    "name": "Gradient Boosting Craft",
+    "branch": "trees",
+    "chapter": "Chapter 3",
+    "pos": [
+      0.33,
+      0.86
+    ],
+    "parents": [
+      "cls-random-forest"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 2,
+    "cost_scrap": 35,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "gradient-boosting"
+    ],
+    "effect": {
+      "validation_bonus": 0.03,
+      "power_bonus": 1
+    },
+    "summary": "Chains residual corrections across shallow learners (+3% Validation, +1 Power)."
+  },
+  {
+    "id": "cls-pca-tuning",
+    "name": "PCA & Hyperparameter Search",
+    "branch": "trees",
+    "chapter": "Chapter 3",
+    "pos": [
+      0.12,
+      0.67
+    ],
+    "parents": [
+      "cls-decision-tree"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 2,
+    "cost_scrap": 30,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "pca-dim-reduction",
+      "hyperparameter-tuning"
+    ],
+    "effect": {
+      "validation_bonus": 0.02,
+      "power_bonus": 2
+    },
+    "summary": "Compresses noisy dimensions and tunes depth & penalty systematically (+2% Val, +2 Power)."
+  },
+  {
+    "id": "opt-lr-schedule",
+    "name": "LR Schedules & Step Control",
+    "branch": "optimization",
+    "chapter": "Chapter 4",
+    "pos": [
+      0.62,
+      0.39
+    ],
+    "parents": [
+      "core-prototype"
+    ],
+    "unlock_mode": "story",
+    "story_flag": "story.bab4.stag-defeated",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "gradient-descent"
+    ],
+    "effect": {
+      "validation_bonus": 0.02,
+      "power_bonus": 1
+    },
+    "summary": "Defeat Overshoot-Stag: dampens wild learning-rate swings across canyon ridges (+2% Val, +1 Power)."
+  },
+  {
+    "id": "opt-momentum-gyro",
+    "name": "Mk.V Momentum Gyro Core",
+    "branch": "optimization",
+    "chapter": "Chapter 4",
+    "pos": [
+      0.75,
+      0.28
+    ],
+    "parents": [
+      "opt-lr-schedule"
+    ],
+    "unlock_mode": "story",
+    "story_flag": "story.bab4.wraith-defeated",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 5,
+    "unlocks_model": "",
+    "sync_technique": "tech-steady-descent",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "momentum-minima",
+      "regularization-l2"
+    ],
+    "effect": {
+      "validation_bonus": 0.03,
+      "power_bonus": 1
+    },
+    "summary": "Defeat Vanishing-Gradient Wraith: unlocks Momentum optimizer mode & mounts Brass Momentum Gyro-Ring."
+  },
+  {
+    "id": "opt-adam",
+    "name": "Adam Adaptive Optimizer",
+    "branch": "optimization",
+    "chapter": "Chapter 4",
+    "pos": [
+      0.86,
+      0.18
+    ],
+    "parents": [
+      "opt-momentum-gyro"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 3,
+    "cost_scrap": 45,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "adam-optimizer"
+    ],
+    "effect": {
+      "validation_bonus": 0.04,
+      "power_bonus": 1
+    },
+    "summary": "Unlocks Adam adaptive optimizer in Logistic & Mini MLP models (+4% Validation, +1 Power)."
+  },
+  {
+    "id": "opt-l2-smooth",
+    "name": "L2 Weight Decay Mastery",
+    "branch": "optimization",
+    "chapter": "Chapter 4",
+    "pos": [
+      0.73,
+      0.14
+    ],
+    "parents": [
+      "opt-momentum-gyro"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 2,
+    "cost_scrap": 25,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "regularization-l2"
+    ],
+    "effect": {
+      "validation_bonus": 0.03,
+      "power_bonus": 0
+    },
+    "summary": "Flattens jagged loss cliffs to guard unseen test stability (+3% Validation)."
+  },
+  {
+    "id": "deep-activations",
+    "name": "Nonlinear Activations (ReLU)",
+    "branch": "deep",
+    "chapter": "Chapter 5",
+    "pos": [
+      0.62,
+      0.61
+    ],
+    "parents": [
+      "core-prototype"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 2,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "activations-relu"
+    ],
+    "effect": {
+      "validation_bonus": 0.02,
+      "power_bonus": 2
+    },
+    "summary": "Unlocks nonlinear hidden bending so stacked layers break past straight lines (+2% Val, +2 Power)."
+  },
+  {
+    "id": "deep-mlp-core",
+    "name": "Mini MLP (2-Layer Neural Net)",
+    "branch": "deep",
+    "chapter": "Chapter 5",
+    "pos": [
+      0.73,
+      0.72
+    ],
+    "parents": [
+      "deep-activations"
+    ],
+    "unlock_mode": "story",
+    "story_flag": "story.bab5.phantom-defeated",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 0,
+    "unlocks_model": "mini_mlp",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "systemic-bias"
+    ],
+    "effect": {
+      "validation_bonus": 0.04,
+      "power_bonus": 2
+    },
+    "summary": "Defeat False-Positive Phantom: unlocks real 2-layer MLP (2->8->1 ReLU+Sigmoid) with live backpropagation!"
+  },
+  {
+    "id": "deep-backprop-halo",
+    "name": "Mk.VI Audited Deep Core",
+    "branch": "deep",
+    "chapter": "Chapter 5",
+    "pos": [
+      0.85,
+      0.82
+    ],
+    "parents": [
+      "deep-mlp-core"
+    ],
+    "unlock_mode": "story",
+    "story_flag": "story.bab5.warden-defeated",
+    "cost_insight": 0,
+    "cost_scrap": 0,
+    "evolution_tier": 6,
+    "unlocks_model": "",
+    "sync_technique": "tech-fairness-lens",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "backpropagation",
+      "pioneers-ledger"
+    ],
+    "effect": {
+      "validation_bonus": 0.05,
+      "power_bonus": 2
+    },
+    "summary": "Defeat Furnace Warden: ignites Golden Backprop Spine Halo & full audited deep generalization."
+  },
+  {
+    "id": "deep-dropout-norm",
+    "name": "Dropout & Normalization",
+    "branch": "deep",
+    "chapter": "Chapter 5",
+    "pos": [
+      0.88,
+      0.65
+    ],
+    "parents": [
+      "deep-mlp-core"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 3,
+    "cost_scrap": 50,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "dropout-normalization"
+    ],
+    "effect": {
+      "validation_bonus": 0.04,
+      "power_bonus": 1
+    },
+    "summary": "Prevents brittle co-adaptation across hidden layers (+4% Validation, +1 Power)."
+  },
+  {
+    "id": "deep-attention",
+    "name": "Attentive Conscience (Self-Attention)",
+    "branch": "deep",
+    "chapter": "Chapter 5",
+    "pos": [
+      0.69,
+      0.88
+    ],
+    "parents": [
+      "deep-backprop-halo"
+    ],
+    "unlock_mode": "insight",
+    "story_flag": "",
+    "cost_insight": 3,
+    "cost_scrap": 60,
+    "evolution_tier": 0,
+    "unlocks_model": "",
+    "sync_technique": "",
+    "sync_syntax": "",
+    "codex_unlocks": [
+      "attention-intro"
+    ],
+    "effect": {
+      "validation_bonus": 0.04,
+      "power_bonus": 3
+    },
+    "summary": "Yoshua Bengio's capstone principle: weight context dynamically and audit who gets erased (+4% Val, +3 Power)."
+  }
+]

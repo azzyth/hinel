@@ -6,6 +6,7 @@ extends CortexClassifier
 
 var weights: Vector2 = Vector2(0.1, 0.1)
 var bias: float = 0.0
+var optimizer_mode: String = "sgd" # "sgd" | "momentum" | "adam"
 var _samples: Array[Dictionary] = []
 
 
@@ -21,11 +22,19 @@ func fit(samples: Array[Dictionary], epochs: int = 8, learning_rate: float = 1.0
 		return
 
 	var n: float = float(samples.size())
-	var step_lr: float = clampf(learning_rate * 0.25, 0.02, 1.5)
+	var step_lr: float = clampf(learning_rate * (0.12 if optimizer_mode == "adam" else 0.25), 0.02, 1.5)
 	var l2: float = clampf(regularization, 0.0, 0.95)
 	var total_steps: int = clampi(epochs, 1, 120)
 
-	for _step in total_steps:
+	var m_w: Vector2 = Vector2.ZERO
+	var v_w: Vector2 = Vector2.ZERO
+	var m_b: float = 0.0
+	var v_b: float = 0.0
+	var beta1: float = 0.85 if optimizer_mode == "momentum" else 0.9
+	var beta2: float = 0.999
+	var eps: float = 1e-6
+
+	for step in total_steps:
 		var gw: Vector2 = Vector2.ZERO
 		var gb: float = 0.0
 		for sample: Dictionary in samples:
@@ -36,8 +45,28 @@ func fit(samples: Array[Dictionary], epochs: int = 8, learning_rate: float = 1.0
 			var err: float = p - y
 			gw += pt * err
 			gb += err
-		weights -= step_lr * ((gw / n) + l2 * weights)
-		bias -= step_lr * (gb / n)
+		var grad_w: Vector2 = (gw / n) + l2 * weights
+		var grad_b: float = gb / n
+		if optimizer_mode == "adam":
+			var t_s: float = float(step + 1)
+			var b1c: float = maxf(eps, 1.0 - pow(beta1, t_s))
+			var b2c: float = maxf(eps, 1.0 - pow(beta2, t_s))
+			m_w = m_w * beta1 + grad_w * (1.0 - beta1)
+			v_w = v_w * beta2 + Vector2(grad_w.x * grad_w.x, grad_w.y * grad_w.y) * (1.0 - beta2)
+			var mwh: Vector2 = m_w / b1c
+			var vwh: Vector2 = v_w / b2c
+			weights -= Vector2(step_lr * mwh.x / (sqrt(vwh.x) + eps), step_lr * mwh.y / (sqrt(vwh.y) + eps))
+			m_b = m_b * beta1 + grad_b * (1.0 - beta1)
+			v_b = v_b * beta2 + (grad_b * grad_b) * (1.0 - beta2)
+			bias -= step_lr * (m_b / b1c) / (sqrt(v_b / b2c) + eps)
+		elif optimizer_mode == "momentum":
+			m_w = m_w * beta1 + grad_w
+			m_b = m_b * beta1 + grad_b
+			weights -= step_lr * m_w
+			bias -= step_lr * m_b
+		else:
+			weights -= step_lr * grad_w
+			bias -= step_lr * grad_b
 
 
 func predict_prob(features: Vector2, memorization: float) -> float:

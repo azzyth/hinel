@@ -19,5 +19,5 @@ if (-not $GodotBin -or -not (Test-Path $GodotBin)) {
   throw "Godot 4 binary not found. Install via: winget install GodotEngine.GodotEngine"
 }
 
-Write-Output "Launching HINEL v1.31 with $GodotBin ..."
+Write-Output "Launching HINEL v1.40 with $GodotBin ..."
 & $GodotBin --path godot

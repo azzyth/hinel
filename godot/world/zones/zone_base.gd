@@ -42,6 +42,51 @@ func add_solid_box(pos: Vector3, size: Vector3, mat: Material, node_name: String
 	return body
 
 
+func add_walkable_ramp(
+	x_start: float,
+	y_start: float,
+	x_end: float,
+	y_end: float,
+	z_center: float,
+	width_z: float,
+	mat: Material,
+	node_name: String = "Ramp"
+) -> StaticBody3D:
+	## Sloped collision-backed ramp whose top face runs flush from (x_start, y_start) to (x_end, y_end).
+	var dx: float = x_end - x_start
+	var dy: float = y_end - y_start
+	var run_len: float = sqrt(dx * dx + dy * dy)
+	var angle_z: float = atan2(dy, dx)
+	var thickness: float = 0.60
+
+	var mid: Vector3 = Vector3((x_start + x_end) * 0.5, (y_start + y_end) * 0.5, z_center)
+	var inward_normal: Vector3 = Vector3(sin(angle_z), -cos(angle_z), 0.0)
+	var ramp_size: Vector3 = Vector3(run_len + 0.16, thickness, width_z)
+
+	var body: StaticBody3D = StaticBody3D.new()
+	body.name = node_name
+	body.position = mid + inward_normal * (thickness * 0.5)
+	body.rotation = Vector3(0.0, 0.0, angle_z)
+	body.collision_layer = 1 << 0
+	body.collision_mask = 0
+
+	var mesh_inst: MeshInstance3D = MeshInstance3D.new()
+	var box: BoxMesh = BoxMesh.new()
+	box.size = ramp_size
+	mesh_inst.mesh = box
+	mesh_inst.material_override = mat
+	body.add_child(mesh_inst)
+
+	var col: CollisionShape3D = CollisionShape3D.new()
+	var shape: BoxShape3D = BoxShape3D.new()
+	shape.size = ramp_size
+	col.shape = shape
+	body.add_child(col)
+
+	add_child(body)
+	return body
+
+
 func add_invisible_boundary(pos: Vector3, size: Vector3, node_name: String = "Boundary") -> StaticBody3D:
 	## Invisible physics collider (keeps foreground clean with zero ugly brown wall bars!).
 	var body: StaticBody3D = StaticBody3D.new()

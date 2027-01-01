@@ -10,9 +10,13 @@ const REGION_POSITIONS: Dictionary = {
 	"distrik_kuningan": Vector3(-3.6, 0.45, -1.9),
 	"ruang_mental": Vector3(0.0, 0.15, 0.2),
 	"pelabuhan_data": Vector3(-5.0, 0.30, 3.1),
+	"jalur_kabut_akar": Vector3(-1.7, 0.32, 3.6),
 	"hutan_keputusan": Vector3(1.6, 0.40, 3.8),
+	"jalur_lereng_angin": Vector3(2.7, 0.66, 0.65),
 	"puncak_gradien": Vector3(3.6, 0.90, -2.5),
+	"jalur_abu_besi": Vector3(5.2, 0.68, -0.15),
 	"benteng_besi": Vector3(6.6, 0.45, 2.2),
+	"jalur_celah_frontal": Vector3(6.0, 0.85, -1.6),
 	"pusat_frontal": Vector3(7.2, 1.05, -3.3),
 }
 
@@ -21,13 +25,17 @@ const ROUTE_LINKS: Array = [
 	["distrik_kuningan", "ruang_mental", "rift"],
 	["distrik_kuningan", "pelabuhan_data", "rail"],
 	["distrik_kuningan", "puncak_gradien", "rail"],
-	["pelabuhan_data", "hutan_keputusan", "pipe"],
+	["pelabuhan_data", "jalur_kabut_akar", "pipe"],
+	["jalur_kabut_akar", "hutan_keputusan", "pipe"],
 	["ruang_mental", "hutan_keputusan", "pipe"],
-	["hutan_keputusan", "puncak_gradien", "pipe"],
+	["hutan_keputusan", "jalur_lereng_angin", "pipe"],
+	["jalur_lereng_angin", "puncak_gradien", "pipe"],
 	["hutan_keputusan", "benteng_besi", "rail"],
-	["puncak_gradien", "benteng_besi", "rail"],
-	["puncak_gradien", "pusat_frontal", "rift"],
-	["benteng_besi", "pusat_frontal", "rift"],
+	["puncak_gradien", "jalur_abu_besi", "rail"],
+	["jalur_abu_besi", "benteng_besi", "rail"],
+	["puncak_gradien", "jalur_celah_frontal", "rift"],
+	["benteng_besi", "jalur_celah_frontal", "rift"],
+	["jalur_celah_frontal", "pusat_frontal", "rift"],
 ]
 
 var map_camera: Camera3D = null

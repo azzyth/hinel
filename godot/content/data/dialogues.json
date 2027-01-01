@@ -60,12 +60,18 @@
           {
             "label": "Calibrate HINEL-0 at the ML Workbench first.",
             "next": "l7",
-            "setFlag": { "key": "story.bab1.intro-seen", "value": true }
+            "setFlag": {
+              "key": "story.bab1.intro-seen",
+              "value": true
+            }
           },
           {
             "label": "Head out into the Brass District for field data.",
             "next": "l8",
-            "setFlag": { "key": "story.bab1.intro-seen", "value": true }
+            "setFlag": {
+              "key": "story.bab1.intro-seen",
+              "value": true
+            }
           }
         ]
       },
@@ -88,10 +94,16 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "unlock-codex", "codexId": "generalization" },
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "generalization"
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -133,10 +145,16 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "unlock-codex", "codexId": "train-val-split" },
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "train-val-split"
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -167,7 +185,10 @@
         "text": "I log each concept in Hinel's Notebook as we go. Press N anytime to read your notes.",
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -233,27 +254,44 @@
             "next": "a1",
             "condition": {
               "kind": "not",
-              "condition": { "kind": "flag", "key": "story.bab1.bob-kit" }
+              "condition": {
+                "kind": "flag",
+                "key": "story.bab1.bob-kit"
+              }
             },
-            "setFlag": { "key": "story.bab1.bob-met", "value": true }
+            "setFlag": {
+              "key": "story.bab1.bob-met",
+              "value": true
+            }
           },
           {
             "label": "Where's the cellar down to the Mind Realm?",
             "next": "l8",
-            "setFlag": { "key": "story.bab1.bob-met", "value": true }
+            "setFlag": {
+              "key": "story.bab1.bob-met",
+              "value": true
+            }
           }
         ]
       },
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "set-flag", "key": "story.bab1.bob-kit", "value": true },
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab1.bob-kit",
+          "value": true
+        },
         "next": "a2"
       },
       "a2": {
         "id": "a2",
         "type": "action",
-        "action": { "kind": "add-item", "itemId": "item-repair-kit", "count": 1 },
+        "action": {
+          "kind": "add-item",
+          "itemId": "item-repair-kit",
+          "count": 1
+        },
         "next": "l7"
       },
       "l7": {
@@ -272,7 +310,10 @@
         "text": "East end of the square, down the violet stairwell. Stop by Marta's stall first if you're low on parts.",
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -306,7 +347,9 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "open-shop" },
+        "action": {
+          "kind": "open-shop"
+        },
         "next": "end"
       },
       "l2": {
@@ -317,7 +360,10 @@
         "text": "Watch your footing near the east cellar. The air smells like ozone and wet chalk tonight.",
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -343,10 +389,16 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "unlock-codex", "codexId": "overfitting" },
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "overfitting"
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -388,10 +440,16 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "start-battle", "enemyId": "nf-syntax" },
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-syntax"
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -425,13 +483,19 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "add-item", "itemId": "item-repair-kit", "count": 1 },
+        "action": {
+          "kind": "add-item",
+          "itemId": "item-repair-kit",
+          "count": 1
+        },
         "next": "a2"
       },
       "a2": {
         "id": "a2",
         "type": "action",
-        "action": { "kind": "heal-robot" },
+        "action": {
+          "kind": "heal-robot"
+        },
         "next": "l4"
       },
       "l4": {
@@ -442,7 +506,10 @@
         "text": "Catch your breath, HINEL-0. I patched your plates back to half. Let's cross the bridge.",
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -484,10 +551,16 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "start-battle", "enemyId": "nf-shifter" },
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-shifter"
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -521,13 +594,20 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "add-scrap", "amount": 50 },
+        "action": {
+          "kind": "add-scrap",
+          "amount": 50
+        },
         "next": "a2"
       },
       "a2": {
         "id": "a2",
         "type": "action",
-        "action": { "kind": "set-flag", "key": "story.bab1.complete", "value": true },
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab1.complete",
+          "value": true
+        },
         "next": "l4"
       },
       "l4": {
@@ -538,7 +618,10 @@
         "text": "Write this down, HINEL-0. Passing one test never proves we understand the world. We keep checking against what we haven't seen yet.",
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -572,10 +655,16 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "unlock-codex", "codexId": "data-cleaning" },
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "data-cleaning"
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -609,10 +698,17 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "set-flag", "key": "story.bab2.complete", "value": true },
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab2.complete",
+          "value": true
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -643,7 +739,10 @@
         "text": "Then we tune the Root Split, the Entropy Branch, and the Max-Depth Pruning Lock. Keep the tree shallow enough to generalize.",
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -677,16 +776,26 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "unlock-codex", "codexId": "random-forest" },
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "random-forest"
+        },
         "next": "a2"
       },
       "a2": {
         "id": "a2",
         "type": "action",
-        "action": { "kind": "set-flag", "key": "story.bab3.complete", "value": true },
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab3.complete",
+          "value": true
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -717,7 +826,10 @@
         "text": "Let's lock all three gyro pylons: damp the step size, spin up the momentum flywheel, and engage the L2 ridge stabilizer.",
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -751,16 +863,26 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "unlock-codex", "codexId": "regularization-l2" },
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "regularization-l2"
+        },
         "next": "a2"
       },
       "a2": {
         "id": "a2",
         "type": "action",
-        "action": { "kind": "set-flag", "key": "story.bab4.complete", "value": true },
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab4.complete",
+          "value": true
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -780,12 +902,36 @@
         "type": "choice",
         "prompt": "Which WANTED poster do you inspect?",
         "options": [
-          { "id": "opt-ng", "label": "1. ANDREW NG (50,000 Scrap)", "next": "p_ng" },
-          { "id": "opt-lecun", "label": "2. YANN LECUN (65,000 Scrap)", "next": "p_lecun" },
-          { "id": "opt-hinton", "label": "3. GEOFFREY HINTON (75,000 Scrap)", "next": "p_hinton" },
-          { "id": "opt-bengio", "label": "4. YOSHUA BENGIO (60,000 Scrap)", "next": "p_bengio" },
-          { "id": "opt-feifei", "label": "5. FEI-FEI LI (70,000 Scrap)", "next": "p_feifei" },
-          { "id": "opt-leave", "label": "Step away from the wall", "next": "a_codex" }
+          {
+            "id": "opt-ng",
+            "label": "1. ANDREW NG (50,000 Scrap)",
+            "next": "p_ng"
+          },
+          {
+            "id": "opt-lecun",
+            "label": "2. YANN LECUN (65,000 Scrap)",
+            "next": "p_lecun"
+          },
+          {
+            "id": "opt-hinton",
+            "label": "3. GEOFFREY HINTON (75,000 Scrap)",
+            "next": "p_hinton"
+          },
+          {
+            "id": "opt-bengio",
+            "label": "4. YOSHUA BENGIO (60,000 Scrap)",
+            "next": "p_bengio"
+          },
+          {
+            "id": "opt-feifei",
+            "label": "5. FEI-FEI LI (70,000 Scrap)",
+            "next": "p_feifei"
+          },
+          {
+            "id": "opt-leave",
+            "label": "Step away from the wall",
+            "next": "a_codex"
+          }
         ]
       },
       "p_ng": {
@@ -793,7 +939,7 @@
         "type": "line",
         "speaker": "automaton",
         "expression": "smile",
-        "text": "WANTED DEAD OR ALIVE: ANDREW NG ('The Course-Architect'), Bounty 50,000 Scrap. Charge: teaching unauthorized citizens Gradient Descent, diagnostics, and practical ML iteration in broad daylight.",
+        "text": "1. ANDREW NG — Class: Surveyor of Slopes · Stamp: [DESCENT LEDGER] (Note #3, Puncak Gradien). Bounty: 50,000 Scrap. 'Don't throw bigger furnaces at a bad slope; inspect the learning curve, scale the step, and walk steady.'",
         "next": "c1"
       },
       "p_lecun": {
@@ -801,7 +947,7 @@
         "type": "line",
         "speaker": "automaton",
         "expression": "determined",
-        "text": "WANTED DEAD OR ALIVE: YANN LECUN ('The Convolutionist'), Bounty 65,000 Scrap. Charge: smuggling Convolutional Neural Network blueprints and self-supervised vision ideas past the Iron Gate.",
+        "text": "2. YANN LECUN — Class: Forgemaster of Layers · Stamp: [CONVOLUTION FORGE] (Note #2, Hutan Keputusan). Bounty: 65,000 Scrap. 'True patterns build from edges, angles, and shapes—never rigid memorized clauses.'",
         "next": "c1"
       },
       "p_hinton": {
@@ -809,7 +955,7 @@
         "type": "line",
         "speaker": "automaton",
         "expression": "surprised",
-        "text": "WANTED DEAD OR ALIVE: GEOFFREY HINTON ('The Backprop Phantom'), Bounty 75,000 Scrap. Charge: reviving backpropagation across deep hidden layers and refusing to let neural weights stay shallow.",
+        "text": "3. GEOFFREY HINTON — Class: Whisperer of Backflow · Stamp: [BACKPROP CHRONICLE] (Note #4, Benteng Besi Outer). Bounty: 75,000 Scrap. 'Trace the error backward layer by layer until the earliest weight finally hears it.'",
         "next": "c1"
       },
       "p_bengio": {
@@ -817,7 +963,7 @@
         "type": "line",
         "speaker": "automaton",
         "expression": "neutral",
-        "text": "WANTED DEAD OR ALIVE: YOSHUA BENGIO ('The Sequence Weaver'), Bounty 60,000 Scrap. Charge: exposing Vanishing Gradients and mapping neural attention pathways across deep sequence vaults.",
+        "text": "4. YOSHUA BENGIO — Class: Seer of Context & Justice · Stamp: [ATTENTIVE CONSCIENCE] (Note #5, Benteng Besi Core). Bounty: 60,000 Scrap. 'Machines reflect who we choose to listen to. Audit who gets erased by authority.'",
         "next": "c1"
       },
       "p_feifei": {
@@ -825,13 +971,33 @@
         "type": "line",
         "speaker": "automaton",
         "expression": "smile",
-        "text": "WANTED DEAD OR ALIVE: FEI-FEI LI ('The Vision Curator'), Bounty 70,000 Scrap. Charge: building ImageNet, proving clean large-scale data beats biased Authority archives every single time.",
+        "text": "5. FEI-FEI LI — Class: Archivist of Sight · Stamp: [VISION ARCHIVE] (Note #1, Pelabuhan Data). Bounty: 70,000 Scrap. 'Before you blame the engine, look at what you fed it. Clean, honest data beats every locked archive.'",
         "next": "c1"
       },
       "a_codex": {
         "id": "a_codex",
         "type": "action",
-        "action": { "kind": "unlock-codex", "codexId": "systemic-bias" },
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "systemic-bias"
+        },
+        "next": "a_codex2"
+      },
+      "a_codex2": {
+        "id": "a_codex2",
+        "type": "action",
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "pioneers-ledger"
+        },
+        "next": "l_kaelen_reveal"
+      },
+      "l_kaelen_reveal": {
+        "id": "l_kaelen_reveal",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "sad",
+        "text": "...All five stamps match the torn notes you found. These five weren't saboteurs, Hinel. Authority forged those bounties because they refused to build black-box arrest engines that crush exhausted workers.",
         "next": "l_out"
       },
       "l_out": {
@@ -839,10 +1005,23 @@
         "type": "line",
         "speaker": "mc",
         "expression": "determined",
-        "text": "No wonder Bob walked out on this citadel. They lock up anyone who teaches people how their black boxes actually work. Let's reverse-propagate the three furnace layers: Layer 3, then Layer 2, then Layer 1.",
+        "text": "Every teacher we thought was a ghost was guiding us here. Let's reverse-propagate Layer 3, Layer 2, then Layer 1—and open the Furnace Core!",
+        "next": "a_reveal_flag"
+      },
+      "a_reveal_flag": {
+        "id": "a_reveal_flag",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab5.pioneers-revealed",
+          "value": true
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -876,10 +1055,2415 @@
       "a1": {
         "id": "a1",
         "type": "action",
-        "action": { "kind": "set-flag", "key": "story.bab5.complete", "value": true },
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab5.complete",
+          "value": true
+        },
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pelabuhan-arrival",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Brine, wet iron, and diesel exhaust clinging to every plank. Even the harbor lanterns taste like salt.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Telemetry check complete. Pelabuhan Data logs claim ninety-nine percent throughput, yet two dockside cranes stalled before dawn.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Ninety-nine percent on paper and failing cranes on the pier. Sounds like the same trap that burned out half the Brass District, only scaled up into an Authority ledger.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Keep me honest out here, HINEL-0. I am not losing myself chasing pretty numbers again. Let's inspect the docks and talk to whoever actually runs this quay.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab2.arrival-seen",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "data-cleaning"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pelabuhan-nora-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "worried",
+        "text": "Hold it right there, mechanic. If you are carrying another Authority stamp telling me my harbor runs at ninety-nine percent, you can toss it straight into the tide.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "No Authority seal. I am Hinel Danka, and this is HINEL-0. Something on your pier is leaking bad validation readings into live cranes.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "determined",
+        "text": "Nora of the Salt Ledger. I used to sign off every manifest here until the central clerks swapped my raw logs for smoothed summaries. Tell me straight: how do you read a rotten shipment?",
+        "next": "c1"
+      },
+      "c1": {
+        "id": "c1",
+        "type": "choice",
+        "expression": "neutral",
+        "prompt": "How do you answer Nora?",
+        "options": [
+          {
+            "label": "Show me the flawed manifests. I would rather trust an ugly ledger than a clean lie.",
+            "next": "l_trust",
+            "setFlag": {
+              "key": "story.bab2.nora-trust",
+              "value": true
+            }
+          },
+          {
+            "label": "Give HINEL-0 enough training epochs and clean math will sort any harbor mess out.",
+            "next": "l_hubris",
+            "setFlag": {
+              "key": "story.bab2.hinel-hubris",
+              "value": true
+            }
+          }
+        ]
+      },
+      "l_trust": {
+        "id": "l_trust",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "Good answer. A model only stays honest if you respect the grime inside its rows. Check the corrupt crates by the crane first, and do not skip the old stone plinth past the clean containers.",
+        "next": "a1"
+      },
+      "l_hubris": {
+        "id": "l_hubris",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "worried",
+        "text": "Confident, aren't you? That is the exact tone the Authority uses right before an unscaled spike snaps a crane cable. Prove your math against the mire by the crane, then check the stone plinth down the east pier.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab2.nora-met",
+          "value": true
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pelabuhan-nora-followup",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "neutral",
+        "text": "The salt mist is still hanging thick over the intake pipes. What do you need a second pair of eyes on?",
+        "next": "c1"
+      },
+      "c1": {
+        "id": "c1",
+        "type": "choice",
+        "expression": "neutral",
+        "prompt": "Ask Nora about Pelabuhan Data",
+        "options": [
+          {
+            "label": "What is causing the trouble on the docks right now?",
+            "next": "l_status"
+          },
+          {
+            "label": "Tell me about the weathered stone plinth on the east pier.",
+            "next": "l_plinth",
+            "condition": {
+              "kind": "not",
+              "condition": {
+                "kind": "flag",
+                "key": "story.pioneer.note1-seen"
+              }
+            }
+          },
+          {
+            "label": "Why does the Authority fake these harbor scores?",
+            "next": "l_authority"
+          },
+          {
+            "label": "Back to the pier.",
+            "next": "end"
+          }
+        ]
+      },
+      "l_status": {
+        "id": "l_status",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "determined",
+        "text": "Corrupt cargo near the crane breeds Sludge-Mire out of missing entries and wild weight spikes. Once that mire is cleared, look to the pier dais where the mirage ledger feeds validation straight back into training.",
+        "next": "c1"
+      },
+      "l_plinth": {
+        "id": "l_plinth",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "An old researcher left a brass-and-stone marker near the clean eastern containers before the Authority purged the harbor archives. Worth a look before you step onto the boss dais.",
+        "next": "c1"
+      },
+      "l_authority": {
+        "id": "l_authority",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "sad",
+        "text": "Because a black-box dashboard looks tidy from the capital. If a district fails, they blame the dockworkers instead of the leaked splits and uncleaned rows baked into their own model.",
+        "next": "c1"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pelabuhan-sludge-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "The brine pooling around those split crates is pulling itself upright. Blank ledger paper and rusted weights fused straight into a Negative Frontal.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Sensor warning: missing NaN fields, ten-thousand-ton weight outliers, and unscaled cargo axes. It is hiding Data Shards inside salt fog.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "negafront-sludge-mire",
+        "expression": "determined",
+        "text": "Why scrub a row when a blank cell disappears quietly? Come swallow the noise, mechanic.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Walk close to unveil veiled shards in the mist, and hit Analyze or grab corrupted shards if an Outlier Slam scrambles our accuracy. Ready, HINEL-0?",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-sludge-mire"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pelabuhan-sludge-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-sludge-mire",
+        "expression": "sad",
+        "text": "You stripped the outliers... filled the blanks without lying... and left nothing for the brine to hide behind...",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "New syntax logged: impute_guard(). Missing values stabilized and outlier accuracy disruption cleared.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Clean inputs, steady weights. That clears the path to the east pier dais, and the stone archive marker Nora mentioned.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "heal-robot"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pelabuhan-pioneer-note-1",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "A salt-worn brass plate bolted onto a stone plinth. Someone stamped [VISION ARCHIVE] into the corner before scraping off the author's name.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Reading inscription: '[VISION ARCHIVE] - Note I. When a model fails in the harbor, do not blame the sea. Look at what you refused to clean, and look at what you hid from the split.'",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "'Curated, honest observations outlast every gilded Authority ledger. Follow the numbers, not the crown.' Whoever built that archive knew the capital would try to bury it.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Logged under Vision Archive Note I. Origin curator name remains redacted in coastal records.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.pioneer.note1-seen",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "add-insight",
+          "amount": 1
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pelabuhan-leakage-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-leakage-illusionist",
+        "expression": "smile",
+        "text": "Ninety-nine percent on every ledger from dock to lighthouse. Why inspect the pipes when the score already flatters you?",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "surprised",
+        "text": "Alert: validation telemetry is flowing backward through the intake manifold. Its Phase I Mirage Ledger masks unseen teal patterns behind inflated training confidence.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "It is feeding tomorrow's answers into today's test. Expose the mirage with Analyze, and if it triggers a Backflow Surge on our shards, shut it down with split_bersih() or sealed harbor valves.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-leakage-illusionist"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pelabuhan-leakage-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-leakage-illusionist",
+        "expression": "sad",
+        "text": "Without the validation backflow... ninety-nine percent collapses into dust...",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "New syntax logged: fit_train_only(). New technique logged: Clean Manifest Filter. Installing Teal Filter Ring around chest pressure gauge; shard resonance and false-score immunity online.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Look at that Teal Filter Ring glowing on your chest, HINEL-0. Raw accuracy hid the leaks, while Precision, Recall, and F1 finally measure what we caught versus what we falsely flagged.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "Wait until the capital clerks see an honest confusion matrix. You proved you do not chase mirage numbers, Hinel. Tune my receiver onto your Cortex Link; I am coming with you.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "determined",
+        "text": "One tip before we walk the forest trail into Hutan Keputusan: with fit_train_only() compiled, check your World Map and revisit Distrik Kuningan. There is a sealed Authority crate beside Marta's stall using that exact split cipher.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab2.nora-joined",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab2.complete",
+          "value": true
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "distrik-authority-crate",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "A riveted iron Authority archive crate tucked beside Marta's brass stall. Its cipher latch hums with a split-calibration seal.",
+        "next": "c1"
+      },
+      "c1": {
+        "id": "c1",
+        "type": "choice",
+        "expression": "neutral",
+        "prompt": "What do you do with the Authority Archive Crate?",
+        "options": [
+          {
+            "label": "Apply fit_train_only() to unseal the archive crate",
+            "next": "l_unseal",
+            "condition": {
+              "kind": "all",
+              "conditions": [
+                {
+                  "kind": "hasSyntax",
+                  "syntaxId": "syntax-fit-train-only"
+                },
+                {
+                  "kind": "not",
+                  "condition": {
+                    "kind": "flag",
+                    "key": "story.distrik.authority-crate-opened"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "label": "Inspect the Authority cipher seal",
+            "next": "l_locked",
+            "condition": {
+              "kind": "not",
+              "condition": {
+                "kind": "flag",
+                "key": "story.distrik.authority-crate-opened"
+              }
+            }
+          },
+          {
+            "label": "Review recovered Authority archive logs",
+            "next": "l_opened",
+            "condition": {
+              "kind": "flag",
+              "key": "story.distrik.authority-crate-opened"
+            }
+          },
+          {
+            "label": "Step away",
+            "next": "end"
+          }
+        ]
+      },
+      "l_locked": {
+        "id": "l_locked",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Cipher analysis: this lock mixes training and validation checksums together. Standard keys bounce off; we need fit_train_only() to separate the split before it will open.",
+        "next": "end"
+      },
+      "l_unseal": {
+        "id": "l_unseal",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Executing fit_train_only(). Validation columns isolated. Authority cipher lock disengaged.",
+        "next": "l_unseal_2"
+      },
+      "l_unseal_2": {
+        "id": "l_unseal_2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "Look at these stamped efficiency sheets. The Authority deliberately leaked test metrics across district ledgers to cover up citizen burnout.",
+        "next": "a_flag"
+      },
+      "a_flag": {
+        "id": "a_flag",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.distrik.authority-crate-opened",
+          "value": true
+        },
+        "next": "a_scrap"
+      },
+      "a_scrap": {
+        "id": "a_scrap",
+        "type": "action",
+        "action": {
+          "kind": "add-scrap",
+          "amount": 65
+        },
+        "next": "a_insight"
+      },
+      "a_insight": {
+        "id": "a_insight",
+        "type": "action",
+        "action": {
+          "kind": "add-insight",
+          "amount": 2
+        },
+        "next": "a_item"
+      },
+      "a_item": {
+        "id": "a_item",
+        "type": "action",
+        "action": {
+          "kind": "add-item",
+          "itemId": "item-compute-cell",
+          "count": 1
+        },
+        "next": "l_unseal_3"
+      },
+      "l_unseal_3": {
+        "id": "l_unseal_3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Recovered sixty-five Scrap, two Insight, and a fresh Teal Compute Cell. If the Authority wants to hide behind black boxes, we just pried open one of their ledgers.",
+        "next": "end"
+      },
+      "l_opened": {
+        "id": "l_opened",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "The crate is already unsealed. Inside are the falsified Authority efficiency reports linking Brass District burnout to the harbor leakage pipeline.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "jalur-border-marker",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "Salt planks turning straight into living roots. Half the lanterns here smell of sea brine, the other half hum with sap and brass.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "worried",
+        "text": "Keep your lantern steady, Hinel. Harbor inspectors never walk past this stone—their neat totals stop working once the road branches into trees.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Transition corridor telemetry: drifting anomalies detected ahead. Proceed east toward Hutan Keputusan once the road is clear.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "hutan-tala-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "The air feels alive here... not oily like Brass District, not heavy with brine like the docks. Even the gears in the bark breathe.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "Careful not to get enchanted by floating leaves, mechanic. Listen—brass lanterns are clattering in the branches ahead.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "determined",
+        "text": "Stop on the moss stone, city mechanic. Nobody steps past the Root Gate before answering the first lantern.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "No saws, no Authority writ. I'm Hinel, this is HINEL-0. We heard your canopy was trapping travelers in loops.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "sad",
+        "text": "My mother hung half these condition lanterns before she vanished three winters ago. Whenever a child lost the trail or a storm tore a bridge, she added one more IF/ELSE branch. Now I'm terrified to take a single one down—what if cutting an old rule cuts away the last piece of her?",
+        "next": "l6"
+      },
+      "l6": {
+        "id": "l6",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Tree structure scanned. Extreme depth detected. Hundreds of terminal clauses memorize one-off storms that no longer occur.",
+        "next": "l7"
+      },
+      "l7": {
+        "id": "l7",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "worried",
+        "text": "Then please... speak with the spore-gatherers first before you touch the crossroads.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab3.tala-met",
+          "value": true
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "hutan-hubris-mistake",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "worried",
+        "text": "Wait, Hinel! The east slope gatherers know which faint lanterns still guard against canyon gusts. Ask them before altering the root switch.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Every hour we stall, another Negative Frontal wakes up. I fixed the harbor pipes with data hygiene—I know how to trim a bloated tree.",
+        "next": "c1"
+      },
+      "c1": {
+        "id": "c1",
+        "type": "choice",
+        "expression": "worried",
+        "prompt": "HINEL-0 flags a warning on the east safety recall.",
+        "options": [
+          {
+            "label": "Force the fast prune anyway — optimize speed first",
+            "next": "l_force"
+          },
+          {
+            "label": "Hesitate, then pull the lever when the mist closes in",
+            "next": "l_hesitate"
+          }
+        ]
+      },
+      "l_force": {
+        "id": "l_force",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Optimize first! We'll patch the edges after the main path clears!",
+        "next": "a_hubris"
+      },
+      "a_hubris": {
+        "id": "a_hubris",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab3.hinel-hubris",
+          "value": true
+        },
+        "next": "l_crash"
+      },
+      "l_hesitate": {
+        "id": "l_hesitate",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "I want to listen, Tala... really. Wait—no, the fog is already swallowing the bridge! I have to cut the noise right now!",
+        "next": "a_listened"
+      },
+      "a_listened": {
+        "id": "a_listened",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab3.hinel-listened",
+          "value": true
+        },
+        "next": "l_crash"
+      },
+      "l_crash": {
+        "id": "l_crash",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "surprised",
+        "text": "No! You just severed the windbreak lanterns! If a squall rolls down the ridge, the gatherers on the east shelf have zero warning!",
+        "next": "l_crash2"
+      },
+      "l_crash2": {
+        "id": "l_crash2",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "sad",
+        "text": "You sound just like Benteng Besi inspectors. Calling people 'minor branches' because their fear makes your line look untidy.",
+        "next": "l_crash3"
+      },
+      "l_crash3": {
+        "id": "l_crash3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "...I only wanted to stop people from hurting. Average path time dropped forty percent. Why did everything just get worse?",
+        "next": "l_rebuke"
+      },
+      "l_rebuke": {
+        "id": "l_rebuke",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Hinel. For the first time outside your command, I must contradict you. That was not optimization. That was fear of looking slow wearing brass.",
+        "next": "l_rebuke2"
+      },
+      "l_rebuke2": {
+        "id": "l_rebuke2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "...HINEL-0?",
+        "next": "l_rebuke3"
+      },
+      "l_rebuke3": {
+        "id": "l_rebuke3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Cutting warning lamps inflated accuracy while Recall collapsed. Ahead, Briar-Judge is waking from the severed rules. Let us mend this carefully—and listen to Tala when it drops.",
+        "next": "a_done"
+      },
+      "a_done": {
+        "id": "a_done",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab3.hubris-seen",
+          "value": true
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "hutan-briar-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-briar-judge",
+        "expression": "determined",
+        "text": "IF the mist blows west AND the lantern flickers twice AND a child walks slowly—CONDEMN! Add a branch! Memorize every bruise!",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "Every swing makes two sharper thorns sprout back out of the dark. It's building walls out of panic.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Do not hack blindly like at the crossroads, Hinel. Follow Information Gain—split cleanly on the real hazard lantern, and prune the dead-end noise leaves.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "I'm listening this time, partner. Ready!",
+        "next": "a_battle"
+      },
+      "a_battle": {
+        "id": "a_battle",
+        "type": "action",
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-briar-judge"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "hutan-briar-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Briar-Judge settled. New syntax compiled: prune_depth(). Tree depth is now capped before rules turn into thorns.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Green leaves again... we didn't have to burn the glade down to fix it.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "smile",
+        "text": "Nearly dropped my blade when I heard your brass kettle chew you out earlier, Danka. Honestly? You needed a brake pedal.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "...I know. Now let's recalibrate the three shrine lanterns properly with Tala's warning paths intact.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "hutan-pioneer-note-2",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "neutral",
+        "text": "An oil-stained scroll tucked inside the Mother Tree's bark. The corner bears a faint gear stamp: [CONVOLUTION FORGE].",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "'True patterns rarely sit along a single rigid line. They build from simple features layered carefully—edges, angles, shapes—read together. Never be afraid to prune memorized clauses.'",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "worried",
+        "text": "Second unsigned note. Vision Archive at the harbor, Convolution Forge in the trees... whoever wrote these is staying one step ahead of Benteng Besi.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab3.note2-found",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "add-insight",
+          "amount": 1
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "hutan-splintered-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "determined",
+        "text": "Thank you for restoring the east windbreak lanterns, Hinel. Even without tearing away my mother's voice, the paths breathe again. Now one thing remains inside the Mother Tree—three masks shouting over each other.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "negafront-splintered-self",
+        "expression": "worried",
+        "text": "Turn left! No, turn back! Seal the trail! One bad call ruins everything!",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Classic high-variance collapse. One brittle tree swings wildly with every gust. We counter it with an Ensemble—three distinct perspectives voting together.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "smile",
+        "text": "My voice, yours, and HINEL-0's. No single stubborn mask decides the forest's fate alone.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Let's bring the canopy back in sync!",
+        "next": "a_battle"
+      },
+      "a_battle": {
+        "id": "a_battle",
+        "type": "action",
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-splintered-self"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "hutan-splintered-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Three masks harmonized. New syntax installed: ensemble_vote(3). Three miniature Voting Crystals now orbit my shoulders to cancel variance spikes.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "Tala... I'm truly sorry for cutting those lanterns earlier. I got scared of failing everyone and tried to shoulder the whole canopy alone.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "smile",
+        "text": "A mechanic who admits a bad cut is worth ten inspectors who hide behind pretty totals. And... I realize now keeping my mother's worst fears nailed to a tree wasn't honoring her either. Pruning gently keeps what she truly wanted: people getting home safe.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "determined",
+        "text": "Patch my spore lantern into your Cortex Link. And check the south-west Root Conduit back to Ruang Mental—with prune_depth() and ensemble_vote(3), Bob's sealed altar will open.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab3.tala-joined",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab3.complete",
+          "value": true
+        },
+        "next": "a3"
+      },
+      "a3": {
+        "id": "a3",
+        "type": "action",
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "random-forest"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "mental-bob-memory",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Memory altar unsealed via prune_depth() and ensemble_vote(3). Residual record recovered: Benteng Besi Watch, Sector IV.",
+        "next": "c1"
+      },
+      "c1": {
+        "id": "c1",
+        "type": "choice",
+        "expression": "worried",
+        "prompt": "A brass watch badge cracked in half rests inside a violet crystal.",
+        "options": [
+          {
+            "label": "Play the memory echo with prune_depth() + ensemble_vote(3)",
+            "next": "l_play",
+            "condition": {
+              "kind": "all",
+              "conditions": [
+                {
+                  "kind": "hasSyntax",
+                  "syntaxId": "syntax-prune-depth"
+                },
+                {
+                  "kind": "hasSyntax",
+                  "syntaxId": "syntax-ensemble-vote"
+                },
+                {
+                  "kind": "not",
+                  "condition": {
+                    "kind": "flag",
+                    "key": "story.mental.bob-memory-seen"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "label": "Inspect the locked crystal seal",
+            "next": "l_locked",
+            "condition": {
+              "kind": "not",
+              "condition": {
+                "kind": "flag",
+                "key": "story.mental.bob-memory-seen"
+              }
+            }
+          },
+          {
+            "label": "Revisit Bob's furnace ledger echo",
+            "next": "l_seen",
+            "condition": {
+              "kind": "flag",
+              "key": "story.mental.bob-memory-seen"
+            }
+          },
+          {
+            "label": "Step back",
+            "next": "end"
+          }
+        ]
+      },
+      "l_locked": {
+        "id": "l_locked",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Seal requires both prune_depth() and ensemble_vote(3) to separate one harsh verdict from the true memory underneath.",
+        "next": "end"
+      },
+      "l_play": {
+        "id": "l_play",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "sad",
+        "text": "...Great. You cracked the one crate I buried deep enough to forget. Yeah, Danka. I wore Benteng Besi iron before I ever stepped into your alley.",
+        "next": "l_play2"
+      },
+      "l_play2": {
+        "id": "l_play2",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "worried",
+        "text": "Their furnace classifier flagged a rookie mechanic on one noisy shift log. One rigid IF/ELSE decree—no appeal, no second voice. I tore up my badge the night they dragged him behind the gear gate. That's why I hate paper. That's why I hate machines pretending they don't bleed.",
+        "next": "l_play3"
+      },
+      "l_play3": {
+        "id": "l_play3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "Bob... you don't have to carry that alone anymore. We're bringing more than one voice when we knock on Benteng Besi.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.mental.bob-memory-seen",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "add-insight",
+          "amount": 2
+        },
+        "next": "a3"
+      },
+      "a3": {
+        "id": "a3",
+        "type": "action",
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "decision-ensemble-memory"
+        },
+        "next": "end"
+      },
+      "l_seen": {
+        "id": "l_seen",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Bob's cracked watch badge rests softly in teal light now. When we reach Benteng Besi, we won't let one rigid verdict bury anyone else.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "lereng-border-marker",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "Three worlds stacked along one ridge—warm moss roots below, grey mist stone halfway up, and biting snow at the crest.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "worried",
+        "text": "Keep your footing when the slope steepens. Too small a step stalls you in the mist; too wide a leap throws you off the contour.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "puncak-kaelen-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "determined",
+        "text": "Hold right there, mechanic. I am Warden Kaelen of Benteng Besi. Hand over the unsigned archive notes—before they incite another ridge collapse.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "Kaelen! Still signing off on black-box verdicts from up on a snow ridge?! You know what that furnace did to the rookie!",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "worried",
+        "text": "...Bob. I followed the equations I was handed. Now the observatory model is freezing supply sleds inside the shallow basin below—and none of my commands can budge it.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Then watch how real descent works, Warden. We climb down together—or stay stuck watching people freeze.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab4.kaelen-met",
+          "value": true
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "puncak-overshoot-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-overshoot-stag",
+        "expression": "determined",
+        "text": "FASTER! Double the step size! Bounce from ridge to ridge until the basin cracks!",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Learning rate instability detected. Overshoot-Stag leaps straight over the true minimum. Damp the swing and build steady Momentum!",
+        "next": "a_battle"
+      },
+      "a_battle": {
+        "id": "a_battle",
+        "type": "action",
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-overshoot-stag"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "puncak-overshoot-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Overshoot-Stag calmed. New syntax compiled: momentum_step(). Rolling inertia now keeps our steps steady through canyon wind shear.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "surprised",
+        "text": "You didn't force it to stop... you lowered the step size and gave it memory. Authority told me hesitation was weakness.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "puncak-pioneer-note-3",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "A brass survey page frozen inside the observatory steps. Stamped in blue ink: [DESCENT LEDGER].",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "'Don't throw bigger furnaces at a bad slope; inspect the learning curve, scale the step, and walk steady toward the true minimum.'",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "worried",
+        "text": "Third unsigned note... I've seen that crisp margin note before in banned library stacks. Who left these across the entire continent?",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab4.note3-found",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "add-insight",
+          "amount": 1
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "puncak-wraith-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-vanishing-wraith",
+        "expression": "sad",
+        "text": "Rest in the shallow pocket, tired mechanic. Steep cliffs hurt. Shrink your gradient to zero and stop trying.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "No more freezing in place out of exhaustion. HINEL-0—engage momentum_step() and climb out of the basin!",
+        "next": "a_battle"
+      },
+      "a_battle": {
+        "id": "a_battle",
+        "type": "action",
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-vanishing-wraith"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "puncak-wraith-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Local Minimum broken. New syntax installed: l2_anchor(). Spinning Brass Momentum Gyro-Ring mounted behind my core.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "sad",
+        "text": "...I can't return to Benteng Besi as their hound anymore. Take the ash descent road east. I'll meet you outside the Iron Gear Gate—and I'll unlock the archives I helped lock.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab4.complete",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "regularization-l2"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "abu-border-marker",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "White sunset snow turning into black soot pipes, then glowing iron grates below. Three layers downward into the belly of Benteng Besi.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "Smells like the day I snapped my badge in half. Watch the patrol beams—they don't care who stands in the cone.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "benteng-pioneer-note-4",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "neutral",
+        "text": "Folded beneath the outer furnace conduit. Stamp: [BACKPROP CHRONICLE].",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "'If the output burns someone, trace the blame backward layer by layer until the earliest weight finally hears it.'",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab5.note4-found",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "add-insight",
+          "amount": 1
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "benteng-phantom-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-false-positive-phantom",
+        "expression": "determined",
+        "text": "Flagged! Guilty! Ninety-eight percent headline score—who cares which alley workers bleed in the false-positive column?!",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "That thing wears the exact face of the verdict that buried my rookie! Break its searchlight, Danka!",
+        "next": "a_battle"
+      },
+      "a_battle": {
+        "id": "a_battle",
+        "type": "action",
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-false-positive-phantom"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "benteng-phantom-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Skewed spotlight shattered. New syntax compiled: subgroup_audit(). Precision and Recall now audited per group—not hidden behind one global total.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "sad",
+        "text": "Bob... I signed that arrest order before anyone checked the subgroup log. I won't ask you to forget it. Just let me help pull down the core behind that gate.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "neutral",
+        "text": "...I don't forgive ink. I respect someone standing in the fire to undo it. Walk ahead, Warden.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "benteng-pioneer-note-5",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "The fifth and final note—tucked beside the WANTED wall latch itself. Stamp: [ATTENTIVE CONSCIENCE].",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "'Machines reflect who we choose to listen to. Audit who gets left in the dark—and never mistake authority for truth.' Now we can match all five stamps on the WANTED wall!",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab5.note5-found",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "add-insight",
+          "amount": 1
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "benteng-warden-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "negafront-furnace-warden",
+        "expression": "determined",
+        "text": "Blame vanishes inside deep iron! Three layers shield the truth—Layer 1 never learns what output burned!",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "determined",
+        "text": "Reverse the chain rule, Hinel! Hit it backward—Layer 3, Layer 2, Layer 1—with every honest crew voice behind you!",
+        "next": "a_battle"
+      },
+      "a_battle": {
+        "id": "a_battle",
+        "type": "action",
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "nf-furnace-warden"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "benteng-warden-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Furnace Warden silenced. New syntax installed: backprop_chain(). Golden Backprop Spine Halo ignited! Every hidden layer now answers back to truth.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "smile",
+        "text": "The arrest furnace is dark. All seven of us—Hinel, HINEL-0, Bob, Marta, Nora, Tala, and I—stand ready. Open the Sea Rift toward Pusat Frontal.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab5.kaelen-joined",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.bab5.complete",
+          "value": true
+        },
+        "next": "a3"
+      },
+      "a3": {
+        "id": "a3",
+        "type": "action",
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "kaelen-redemption"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "jalur-celah-marker",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "A brass marker driven half into frozen slate. The paint on the east arrow is worn away by wind.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Five initials scratched underneath the frost line, each next to the stamp we saw on the wanted wall. No titles, no bounty numbers. Just a line pointing forward.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "It reads: 'We stepped outside their ledger so someone else could redraw the road.'",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "jalur-celah-camp",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "The lantern wick is still warm. Feels weird sitting down this close to the rift when every alarm in my head keeps telling me to run straight in.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "shopkeeper-marta",
+        "expression": "sad",
+        "text": "Sit down anyway, Hinel. I poured myself cold tea back at the stall and left the second cracked cup out for a boy named Tomas. Watch patrols chased him off our lane two winters back. I had the copper coin for his medicine hidden under my floorboards and kept quiet because I was scared they'd pull my cart license.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "shopkeeper-marta",
+        "expression": "determined",
+        "text": "Tomorrow morning I open the shutter early, crates out front where the whole street can read them. No more hiding things to stay safe.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "sad",
+        "text": "Since Marta started... I've kept my harbor pocketbook shut since the western pier went down. Read the last line with me so they stop sitting there like blank rows.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "neutral",
+        "text": "Henrik, Maren, Olli, Daro, Sella, Barto, and young Pem. Seven names. I signed the sheet dry without checking the tide gauge. I can't put those seven back on a boat, yet I won't let another clerk fudge a weight sheet while I still have breath.",
+        "next": "l6"
+      },
+      "l6": {
+        "id": "l6",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "sad",
+        "text": "My mother carved this brass gear hairpin when I could barely reach the root latch. I kept every old lantern burning on the ridge because I thought trimming one clause meant losing her.",
+        "next": "l7"
+      },
+      "l7": {
+        "id": "l7",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "smile",
+        "text": "HINEL-0, hold still a second. Slip it beside your data slot. The canopy kept breathing after I let the dead twigs fall. I think she would have liked that you asked why before cutting.",
+        "next": "l8"
+      },
+      "l8": {
+        "id": "l8",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Hairpin secured. Calibration offset: negligible. Sentimental weight: recorded in permanent storage.",
+        "next": "l9"
+      },
+      "l9": {
+        "id": "l9",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "neutral",
+        "text": "All of you make me feel old. Here.",
+        "next": "l10"
+      },
+      "l10": {
+        "id": "l10",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "surprised",
+        "text": "...Bob. Those are the two halves of your Benteng Besi iron badge.",
+        "next": "l11"
+      },
+      "l11": {
+        "id": "l11",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "sad",
+        "text": "Kept them in my boot since the night my rookie took the blame for a bent report. Made me hate every book, every clerk, every spinning gear in town. Turns out being angry all day just kept me from noticing I wanted someone to check my blind side again.",
+        "next": "l12"
+      },
+      "l12": {
+        "id": "l12",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "Listen to me, Hinel. Not Danka, not kid. Hinel. If your knees buckle in there, yell. You don't carry the whole district in your ribs.",
+        "next": "l13"
+      },
+      "l13": {
+        "id": "l13",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "sad",
+        "text": "Laying my warden signet right next to your tin, Bob. Ten years I told myself obedience kept the furnaces running cleanly. When we get back down the mountain, I'm turning my ledger over to the public hall and reading every wrong arrest out loud. Even the ones with my seal on the bottom.",
+        "next": "l14"
+      },
+      "l14": {
+        "id": "l14",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "...I keep trying to joke about grease and stripped bolts whenever a room gets honest like this. Truth is, I built HINEL-0 on three hours of sleep a night because I was scared of ending up forgettable. Every time somebody in the Brass District sighed over a bad sheet, I acted like it was my fault for not being smarter faster.",
+        "next": "l15"
+      },
+      "l15": {
+        "id": "l15",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "I have tracked your pulse across twelve routes, Hinel. May I ask one question outside our calibration log?",
+        "next": "l16"
+      },
+      "l16": {
+        "id": "l16",
+        "type": "choice",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Hinel nods beside the lantern.",
+        "options": [
+          {
+            "label": "\"Ask me anything, partner.\"",
+            "next": "l17a"
+          },
+          {
+            "label": "\"Go ahead. Don't soften it.\"",
+            "next": "l17b"
+          }
+        ]
+      },
+      "l17a": {
+        "id": "l17a",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "sad",
+        "text": "If you repair every furnace, pier, and ledger in the city tonight, who repairs you when the oil lamp runs dry?",
+        "next": "l18"
+      },
+      "l17b": {
+        "id": "l17b",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "You forbade me from chasing a perfect score until my valves burst. Why do you refuse to apply the same rule to your own chest?",
+        "next": "l18"
+      },
+      "l18": {
+        "id": "l18",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "...Fair hit. Guess I need to learn the same lesson I wrote into your cortex. Let's rest for five minutes, finish this tea, and go face what's inside.",
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.finale.camp-seen",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "add-insight",
+          "amount": 1
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pusat-resonator-data",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "determined",
+        "text": "This first pylon hums like the salt dock right before fog breaks. Honest inputs first. No stolen future rows, no hidden holes painted green.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "Fei-Fei Li's line still echoes here. Before you blame the engine, look closely at what you gave it.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Memory I aligned. Clean splits humming steady against the pull overhead.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pusat-resonator-model",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "smile",
+        "text": "Sounds like wind moving through a healthy canopy. Trim the brittle rule, keep steady momentum, and let more than one branch speak before deciding.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Yann LeCun and Andrew Ng left their marks on this rhythm. Complexity needs humility, and big steps need a steady hand on the dial.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Memory II aligned. The magenta pressure across the floor just eased.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pusat-resonator-ethics",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "sad",
+        "text": "Strange to stand beside a pylon named for open gradients after spending a decade locking reports behind iron doors.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "neutral",
+        "text": "Good. Keep listening to the hiss of it. That's Hinton and Bengio reminding us who actually gets burned when we stop auditing the bottom layer.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Memory III aligned. All three Synthesis Resonators hold a clear teal line toward the center ring.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pusat-negafront-intro",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc-negafront",
+        "expression": "sad",
+        "text": "You finally climbed up here, Hinel. Look at my coat. Same grease stains on the cuffs, same cracked strap on the goggles. You know my voice.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "...It sounds like me at three in the morning when the oil lamp sputters out.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc-negafront",
+        "expression": "worried",
+        "text": "Because I am the part of you that never stopped counting mistakes. Every missed bolt, every citizen's tired eyes, every time you swore you would sleep after just one more epoch.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "determined",
+        "text": "Telemetry reading steady. It carries no hatred for you, Hinel. Its loss curve is simply trapped at zero rest.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "determined",
+        "text": "Radio stays open, Hinel. Seven voices on the line. Whenever that mirror tries to corner you, remember you aren't alone in the dark anymore.",
+        "next": "l6"
+      },
+      "l6": {
+        "id": "l6",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "I hear you. I won't pretend I never felt tired, and I won't shatter myself pretending I'm unbreakable. Show me what we're holding onto.",
+        "next": "a_battle"
+      },
+      "a_battle": {
+        "id": "a_battle",
+        "type": "action",
+        "action": {
+          "kind": "start-battle",
+          "enemyId": "mc-negafront"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pusat-negafront-defeat",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "mc-negafront",
+        "expression": "smile",
+        "text": "...Your hands aren't shaking anymore. That feels quieter than I expected.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "I spent months trying to erase you so I could keep working faster. Turns out you were only ringing the bell when I pushed past what one person can hold.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc-negafront",
+        "expression": "neutral",
+        "text": "Leave the workshop lamp off on Sundays, Hinel. Let Marta tease you, let Bob check the alley, let Nora nag you about weights. Unseen days are easier when you rest before they arrive.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Singularity pressure fading to clear twilight. generalize_grace() compiled. Open Question Resonance installed. All twelve routes and regions report calm skies.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "shopkeeper-marta",
+        "expression": "smile",
+        "text": "Radio sounds crystal clear all the way back to the Brass District! Kettle is going on the stove right now, so stop dragging your boots.",
+        "next": "l6"
+      },
+      "l6": {
+        "id": "l6",
+        "type": "line",
+        "speaker": "npc-nora-tides",
+        "expression": "smile",
+        "text": "I'm bringing dry salt biscuits from the harbor. Nobody touches a manifest until Tuesday.",
+        "next": "l7"
+      },
+      "l7": {
+        "id": "l7",
+        "type": "line",
+        "speaker": "npc-tala-bough",
+        "expression": "smile",
+        "text": "And a bundle of canopy tea leaves so the shop smells like rain instead of burnt oil.",
+        "next": "l8"
+      },
+      "l8": {
+        "id": "l8",
+        "type": "line",
+        "speaker": "bob-the-slayer",
+        "expression": "smile",
+        "text": "Good. I'll sweep the front step before Kaelen trips over the crates.",
+        "next": "l9"
+      },
+      "l9": {
+        "id": "l9",
+        "type": "line",
+        "speaker": "npc-kaelen-warden",
+        "expression": "smile",
+        "text": "Fair trade. Then Monday morning I go down to the public hall and read the real ledger aloud.",
+        "next": "l10"
+      },
+      "l10": {
+        "id": "l10",
+        "type": "choice",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "How will Hinel answer the city from here?",
+        "options": [
+          {
+            "label": "Open Workshop: turn Bengkel HINEL into a shared school for everyone.",
+            "next": "e_open"
+          },
+          {
+            "label": "Quiet Watch: patrol gently with the crew and keep Sundays dark.",
+            "next": "e_watch"
+          }
+        ]
+      },
+      "e_open": {
+        "id": "e_open",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "We pull the spare stools out of the cellar and hang a second lantern over the chalkboard. Anyone who wants to learn how these engines think gets a seat at the table.",
+        "next": "ea1"
+      },
+      "ea1": {
+        "id": "ea1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.finale.ending",
+          "value": "open-workshop"
+        },
+        "next": "a1"
+      },
+      "e_watch": {
+        "id": "e_watch",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "We keep checking the streets together, slow and honest, and when the week ends I close the notebook before dusk. Tomorrow can wait its turn.",
+        "next": "eb1"
+      },
+      "eb1": {
+        "id": "eb1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.finale.ending",
+          "value": "quiet-watch"
+        },
+        "next": "a1"
+      },
+      "a1": {
+        "id": "a1",
+        "type": "action",
+        "action": {
+          "kind": "set-flag",
+          "key": "story.finale.complete",
+          "value": true
+        },
+        "next": "a2"
+      },
+      "a2": {
+        "id": "a2",
+        "type": "action",
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "acceptance-over-burnout"
+        },
+        "next": "a3"
+      },
+      "a3": {
+        "id": "a3",
+        "type": "action",
+        "action": {
+          "kind": "unlock-codex",
+          "codexId": "the-seven-voices"
+        },
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   },
   {
@@ -890,41 +3474,48 @@
         "id": "l1",
         "type": "line",
         "speaker": "automaton",
-        "expression": "determined",
-        "text": "All three Synthesis Resonators are locked. The magenta pull overhead is breaking apart against our teal calibration field.",
+        "expression": "smile",
+        "text": "The Singularity Core hums softly in calm teal. No runaway gradients, no frantic pull.",
         "next": "l2"
       },
       "l2": {
         "id": "l2",
         "type": "line",
         "speaker": "mc",
-        "expression": "sad",
-        "text": "So that's what the Negative Frontal really is. Every citizen who forced themselves to memorize yesterday's noise until they broke under a single unseen morning.",
-        "next": "l3"
+        "expression": "smile",
+        "text": "Feels strange to hear silence up here. Ready whenever you want to head back down to Bengkel HINEL, partner.",
+        "next": "end"
       },
-      "l3": {
-        "id": "l3",
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "pusat-epilogue-return",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
         "type": "line",
         "speaker": "mc",
         "expression": "smile",
-        "text": "We don't beat burnout by building a rigid machine that never makes a mistake. We beat it by leaving room to generalize, adapt, and keep learning.",
-        "next": "l4"
+        "text": "Same floorboards, same chalk dust, same crooked workbench lamp. Only now the room feels big enough for seven voices instead of one.",
+        "next": "l2"
       },
-      "l4": {
-        "id": "l4",
+      "l2": {
+        "id": "l2",
         "type": "line",
         "speaker": "automaton",
         "expression": "smile",
-        "text": "Singularity Core harmonized. All eight regions of HINEL now report steady validation readings. Ready to head back to the workshop whenever you are, Hinel.",
-        "next": "a1"
-      },
-      "a1": {
-        "id": "a1",
-        "type": "action",
-        "action": { "kind": "set-flag", "key": "story.finale.complete", "value": true },
+        "text": "Cortex status: resting. Curious what unfamiliar tomorrow brings next, Hinel.",
         "next": "end"
       },
-      "end": { "id": "end", "type": "end" }
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
     }
   }
 ]

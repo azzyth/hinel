@@ -149,6 +149,12 @@ func _backdrop_for(char_id: String) -> Color:
 			return Color(0.14, 0.06, 0.18, 1.0)
 		"negafront-shifter":
 			return Color(0.06, 0.12, 0.16, 1.0)
+		"npc-nora-tides":
+			return Color(0.08, 0.14, 0.18, 1.0)
+		"negafront-sludge-mire":
+			return Color(0.16, 0.11, 0.07, 1.0)
+		"negafront-leakage-illusionist":
+			return Color(0.06, 0.15, 0.16, 1.0)
 		_:
 			return Color(0.10, 0.09, 0.09, 1.0)
 

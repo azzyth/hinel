@@ -50,4 +50,4 @@ Write-Output "=== End-to-End Runtime Integration ==="
 & $GodotBin --headless --path godot --scene res://tests/integration_runner.tscn
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Output "ALL HINEL v1.31 GODOT GATES PASSED!"
+Write-Output "ALL HINEL v1.40 GODOT GATES PASSED!"

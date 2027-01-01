@@ -22,7 +22,23 @@ static func technique_bonus(unlocked_techniques: Array, techniques_by_id: Dictio
 	return total
 
 
-static func accuracy_for(robot: Dictionary, is_seen: bool, techniques_by_id: Dictionary) -> float:
+static func data_shard_multiplier(unlocked_techniques: Array, techniques_by_id: Dictionary) -> float:
+	return 1.0 + technique_bonus(unlocked_techniques, techniques_by_id, "shard-effectiveness")
+
+
+static func has_false_score_immunity(unlocked_techniques: Array, techniques_by_id: Dictionary) -> bool:
+	for tid_var: Variant in unlocked_techniques:
+		var tid: String = str(tid_var)
+		if not techniques_by_id.has(tid):
+			continue
+		var tdef: Dictionary = techniques_by_id[tid]
+		var eff: Dictionary = tdef.get("effect", {})
+		if bool(eff.get("falseScoreImmunity", eff.get("false_score_immunity", false))):
+			return true
+	return false
+
+
+static func accuracy_for(robot: Dictionary, is_seen: bool, techniques_by_id: Dictionary, skill_bonuses: Dictionary = {}) -> float:
 	var cortex: Dictionary = robot.get("cortex", {})
 	var status: String = str(cortex.get("status", "untrained"))
 	var metrics: Dictionary = cortex.get("metrics", {})
@@ -30,6 +46,7 @@ static func accuracy_for(robot: Dictionary, is_seen: bool, techniques_by_id: Dic
 	if status != "untrained":
 		base = float(metrics.get("train_accuracy", 0.35)) if is_seen else float(metrics.get("validation_accuracy", 0.35))
 	var val_bonus: float = technique_bonus(robot.get("unlocked_techniques", []), techniques_by_id, "validation-bonus")
+	val_bonus += float(skill_bonuses.get("validation_bonus", 0.0))
 	return clampf(base + val_bonus, 0.05, 0.99)
 
 
@@ -50,12 +67,15 @@ static func compute_player_damage(
 	enemy: Dictionary,
 	is_seen: bool,
 	techniques_by_id: Dictionary,
-	cluster_match_bonus: float = 1.0
+	cluster_match_bonus: float = 1.0,
+	accuracy_penalty: float = 0.0,
+	skill_bonuses: Dictionary = {}
 ) -> Dictionary:
-	var accuracy: float = accuracy_for(robot, is_seen, techniques_by_id)
+	var accuracy: float = clampf(accuracy_for(robot, is_seen, techniques_by_id, skill_bonuses) - maxf(0.0, accuracy_penalty), 0.05, 0.99)
 	var frame: Dictionary = robot.get("frame", {})
 	var base_power: float = float(frame.get("power", 10))
 	var dmg_bonus: float = technique_bonus(robot.get("unlocked_techniques", []), techniques_by_id, "damage-bonus")
+	dmg_bonus += float(skill_bonuses.get("power_bonus", 0))
 	var defense: float = float(enemy.get("defense", 0))
 	var raw: float = (base_power + dmg_bonus - defense * 0.4) * (0.55 + accuracy) * cluster_match_bonus
 	var damage: int = maxi(1, int(roundf(raw)))

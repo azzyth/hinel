@@ -40,6 +40,15 @@ var _outflow_particles: Array[GPUParticles3D] = []
 var _valves: Dictionary = {}
 var _arena_ring: MeshInstance3D = null
 var _forest_arch_glow: MeshInstance3D = null
+var _arrival_area: Area3D = null
+var _nora_npc: NpcBillboard = null
+var _sludge_anomaly: Node3D = null
+var _sludge_core: MeshInstance3D = null
+var _leakage_beacon: Node3D = null
+var _leakage_prism: MeshInstance3D = null
+var _pioneer_plinth: Node3D = null
+var _pioneer_crystal_mat: StandardMaterial3D = null
+var _story_props: Array[InteractableProp] = []
 var _t: float = 0.0
 
 
@@ -206,17 +215,98 @@ func _ready() -> void:
 	add_invisible_boundary(Vector3(3.3, 0.6, -3.6), Vector3(3.6, 1.4, 1.6), "CleanCargoCol")
 
 	add_interactable(
-		Vector3(-6.4, 0.0, -1.9),
+		Vector3(-6.4, 0.0, -2.3),
 		"harbor-manifest",
 		"Inspect Cargo Manifest",
 		"dialogue",
 		"pelabuhan-manifest",
 		{},
 		"default",
-		1.95,
+		1.65,
 		corrupt_a,
 		Vector3(-6.6, 2.0, -3.2)
 	)
+
+	# === BEAT 1: ARRIVAL AUTO-TRIGGER (stepping off West Railway platform) ===
+	_arrival_area = Area3D.new()
+	_arrival_area.name = "PelabuhanArrivalTrigger"
+	_arrival_area.position = Vector3(-8.2, 0.0, 1.4)
+	_arrival_area.collision_layer = 0
+	_arrival_area.collision_mask = 1 << 1 # layer 2 = player
+	_arrival_area.monitoring = true
+	_arrival_area.monitorable = false
+	var arrival_col: CollisionShape3D = CollisionShape3D.new()
+	var arrival_sphere: SphereShape3D = SphereShape3D.new()
+	arrival_sphere.radius = 1.8
+	arrival_col.shape = arrival_sphere
+	_arrival_area.add_child(arrival_col)
+	_arrival_area.body_entered.connect(_on_arrival_body_entered)
+	add_child(_arrival_area)
+
+	# === BEAT 2: NORA OF THE SALT LEDGER (Dockmaster NPC) ===
+	_nora_npc = NpcBillboard.new()
+	_nora_npc.name = "NpcNoraTides"
+	_nora_npc.position = Vector3(-4.2, 0.0, -1.6)
+	_nora_npc.sprite_sheet_path = "npc-nora-tides"
+	_nora_npc.set("npc_style", "nora")
+	_nora_npc.coat_color = Color(0.14, 0.24, 0.34)
+	_nora_npc.accent_color = Color(0.84, 0.66, 0.26)
+	add_child(_nora_npc)
+
+	_story_props.append(add_interactable(
+		Vector3(-4.2, 0.0, -0.5),
+		"pelabuhan-nora-intro",
+		"Speak with Nora",
+		"dialogue",
+		"pelabuhan-nora-intro",
+		{"kind": "not", "condition": {"kind": "flag", "key": "story.bab2.nora-met"}},
+		"default",
+		1.75,
+		_nora_npc,
+		Vector3(-4.2, 2.25, -1.6)
+	))
+	_story_props.append(add_interactable(
+		Vector3(-4.2, 0.0, -0.5),
+		"pelabuhan-nora-followup",
+		"Talk to Nora",
+		"dialogue",
+		"pelabuhan-nora-followup",
+		{"kind": "flag", "key": "story.bab2.nora-met"},
+		"default",
+		1.75,
+		_nora_npc,
+		Vector3(-4.2, 2.25, -1.6)
+	))
+
+	# === BEAT 3: MID-BOSS CORRUPT CARGO ANOMALY (Sludge-Mire) ===
+	_sludge_anomaly = _build_sludge_anomaly(Vector3(-6.4, 0.0, -0.4))
+	_story_props.append(add_interactable(
+		Vector3(-6.4, 0.0, -0.4),
+		"boss-sludge-mire",
+		"Confront Corrupt Cargo Anomaly",
+		"dialogue",
+		"pelabuhan-sludge-intro",
+		{"kind": "not", "condition": {"kind": "flag", "key": "story.bab2.sludge-defeated"}},
+		"default",
+		1.75,
+		_sludge_anomaly,
+		Vector3(-6.4, 2.2, -0.4)
+	))
+
+	# === BEAT 4: PIONEER NOTE #1 WEATHERED ARCHIVE PLINTH (clears CleanCargoCol & shrine_l) ===
+	_pioneer_plinth = _build_pioneer_plinth(Vector3(5.8, 0.0, -4.0), quay_stone, brass_mat, copper_mat)
+	_story_props.append(add_interactable(
+		Vector3(5.8, 0.0, -2.7),
+		"pioneer-note-1",
+		"Read Archive Plinth",
+		"dialogue",
+		"pelabuhan-pioneer-note-1",
+		{},
+		"default",
+		1.75,
+		_pioneer_plinth,
+		Vector3(5.8, 2.0, -4.0)
+	))
 
 	# === LANDMARK 4: IRONCLAD STEAMER ("SS GENERALIZER") MOORED SOUTH-EAST ===
 	var ship_pack: Dictionary = HarborProps.build_ironclad_steamer(Vector3(7.2, _steamer_base_y, 8.9))
@@ -297,27 +387,53 @@ func _ready() -> void:
 	add_child(shrine_l)
 	add_child(shrine_r)
 
-	add_interactable(
+	_leakage_beacon = _build_leakage_beacon(Vector3(9.4, 0.0, -1.6), brass_mat)
+	_story_props.append(add_interactable(
+		Vector3(9.4, 0.0, -1.2),
+		"boss-leakage-illusionist",
+		"Confront Leakage Illusionist",
+		"dialogue",
+		"pelabuhan-leakage-intro",
+		{
+			"kind": "all",
+			"conditions": [
+				{"kind": "flag", "key": "story.bab2.sludge-defeated"},
+				{"kind": "not", "condition": {"kind": "flag", "key": "story.bab2.leakage-defeated"}},
+			],
+		},
+		"default",
+		2.1,
+		_leakage_beacon,
+		Vector3(9.4, 2.5, -1.6)
+	))
+
+	_story_props.append(add_interactable(
 		Vector3(9.4, 0.0, -1.2),
 		"pier-audit-dais",
 		"Run Harbor Validation Audit",
 		"dialogue",
 		"pelabuhan-dock-audit",
-		{"kind": "flag", "key": "puzzle.pelabuhan.leakage_fixed"},
+		{
+			"kind": "all",
+			"conditions": [
+				{"kind": "flag", "key": "puzzle.pelabuhan.leakage_fixed"},
+				{"kind": "flag", "key": "story.bab2.leakage-defeated"},
+			],
+		},
 		"default",
 		2.1,
 		shrine_r,
 		Vector3(9.4, 2.4, -1.6)
-	)
+	))
 
-	# East Forest Trail Mossy Archway -> Hutan Keputusan
+	# East Forest Trail Mossy Archway -> Jalur Kabut Akar (transitional sub-map to Hutan Keputusan)
 	var arch_root: Node3D = _build_forest_trail_arch(Vector3(14.5, 0.0, 0.4), quay_stone, brass_mat)
 	add_interactable(
 		Vector3(13.1, 0.0, 0.4),
 		"to-hutan",
-		"Forest Trail: Hutan Keputusan",
+		"Salt-to-Canopy Road: Jalur Kabut Akar",
 		"zone",
-		"hutan_keputusan",
+		"jalur_kabut_akar",
 		{"kind": "flag", "key": "story.bab2.complete"},
 		"from_pelabuhan",
 		2.0,
@@ -459,6 +575,166 @@ func get_leakage_level() -> float:
 	return clampf(1.0 - float(get_sealed_valve_count()) / total, 0.0, 1.0)
 
 
+func _on_arrival_body_entered(body: Node3D) -> void:
+	if body is PlayerHinel:
+		try_trigger_arrival()
+
+
+func try_trigger_arrival() -> bool:
+	if not GameState or not DialogueRunner:
+		return false
+	if bool(GameState.get_flag("story.bab2.arrival-seen", false)):
+		return false
+	if DialogueRunner.is_active() or GameState.in_battle:
+		return false
+	return DialogueRunner.start_dialogue("pelabuhan-arrival")
+
+
+func _build_sludge_anomaly(pos: Vector3) -> Node3D:
+	var root: Node3D = Node3D.new()
+	root.name = "SludgeMireAnomaly"
+	root.position = pos
+	add_child(root)
+
+	var ring: MeshInstance3D = MeshInstance3D.new()
+	var rq: QuadMesh = QuadMesh.new()
+	rq.size = Vector2(2.4, 2.4)
+	ring.mesh = rq
+	ring.position = Vector3(0.0, 0.04, 0.0)
+	ring.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	ring.material_override = ProceduralMaterials.circuit_ring(Color(0.92, 0.56, 0.22), 1.15, 2.1)
+	root.add_child(ring)
+
+	var brine_mat: StandardMaterial3D = ProceduralMaterials.glowing_glass(Color(0.92, 0.56, 0.22), 2.8, 0.94)
+	var hull_mat: Material = ProceduralMaterials.forged_iron()
+
+	_sludge_core = MeshInstance3D.new()
+	var core_cyl: CylinderMesh = CylinderMesh.new()
+	core_cyl.top_radius = 0.26
+	core_cyl.bottom_radius = 0.36
+	core_cyl.height = 1.05
+	core_cyl.radial_segments = 6
+	_sludge_core.mesh = core_cyl
+	_sludge_core.position = Vector3(0.0, 0.88, 0.0)
+	_sludge_core.material_override = brine_mat
+	root.add_child(_sludge_core)
+
+	# Jagged outlier crystal shards jutting out around the corroded cargo sludge
+	for i: int in 4:
+		var ang: float = float(i) * (TAU / 4.0) + 0.4
+		var shard: MeshInstance3D = MeshInstance3D.new()
+		var sc: CylinderMesh = CylinderMesh.new()
+		sc.top_radius = 0.03
+		sc.bottom_radius = 0.14
+		sc.height = 0.72
+		sc.radial_segments = 5
+		shard.mesh = sc
+		shard.position = Vector3(cos(ang) * 0.42, 0.46, sin(ang) * 0.42)
+		shard.rotation_degrees = Vector3(sin(ang) * 28.0, 0.0, -cos(ang) * 28.0)
+		shard.material_override = hull_mat if i % 2 == 0 else brine_mat
+		root.add_child(shard)
+
+	var light: OmniLight3D = OmniLight3D.new()
+	light.position = Vector3(0.0, 1.35, 0.2)
+	light.light_color = Color(0.94, 0.56, 0.22)
+	light.light_energy = 2.4
+	light.omni_range = 6.0
+	root.add_child(light)
+	return root
+
+
+func _build_pioneer_plinth(pos: Vector3, stone: Material, brass: Material, copper: Material) -> Node3D:
+	var root: Node3D = Node3D.new()
+	root.name = "PioneerNote1Plinth"
+	root.position = pos
+	add_child(root)
+	add_invisible_boundary(pos + Vector3(0.0, 0.65, 0.0), Vector3(1.15, 1.3, 0.95), "PioneerPlinthCollider")
+
+	# Weathered stone stele + brass archive plaque
+	add_decor_box(Vector3(0.0, 0.18, 0.0), Vector3(1.04, 0.36, 0.84), stone, root)
+	add_decor_box(Vector3(0.0, 0.74, -0.04), Vector3(0.82, 0.88, 0.58), stone, root)
+	add_decor_box(Vector3(0.0, 1.22, -0.04), Vector3(0.92, 0.12, 0.68), copper, root)
+	add_decor_box(Vector3(0.0, 0.76, 0.28), Vector3(0.62, 0.52, 0.06), brass, root)
+
+	_pioneer_crystal_mat = ProceduralMaterials.glowing_glass(Color(0.247, 0.88, 0.78), 2.4, 0.94)
+	var sigil: MeshInstance3D = MeshInstance3D.new()
+	var sc: CylinderMesh = CylinderMesh.new()
+	sc.top_radius = 0.08
+	sc.bottom_radius = 0.14
+	sc.height = 0.34
+	sc.radial_segments = 6
+	sigil.mesh = sc
+	sigil.position = Vector3(0.0, 1.46, -0.04)
+	sigil.material_override = _pioneer_crystal_mat
+	root.add_child(sigil)
+
+	var light: OmniLight3D = OmniLight3D.new()
+	light.position = Vector3(0.0, 1.45, 0.35)
+	light.light_color = Color(0.247, 0.88, 0.78)
+	light.light_energy = 1.6
+	light.omni_range = 4.5
+	root.add_child(light)
+	return root
+
+
+func _build_leakage_beacon(pos: Vector3, brass: Material) -> Node3D:
+	var root: Node3D = Node3D.new()
+	root.name = "LeakageIllusionistBeacon"
+	root.position = pos
+	add_child(root)
+
+	var mirage_mat: StandardMaterial3D = ProceduralMaterials.glowing_glass(Color(0.247, 0.92, 0.84), 3.0, 0.95)
+	_leakage_prism = MeshInstance3D.new()
+	var pc: CylinderMesh = CylinderMesh.new()
+	pc.top_radius = 0.04
+	pc.bottom_radius = 0.38
+	pc.height = 1.45
+	pc.radial_segments = 6
+	_leakage_prism.mesh = pc
+	_leakage_prism.position = Vector3(0.0, 1.35, 0.0)
+	_leakage_prism.material_override = mirage_mat
+	root.add_child(_leakage_prism)
+
+	var halo: MeshInstance3D = MeshInstance3D.new()
+	var tm: TorusMesh = TorusMesh.new()
+	tm.inner_radius = 0.56
+	tm.outer_radius = 0.66
+	halo.mesh = tm
+	halo.position = Vector3(0.0, 1.32, 0.0)
+	halo.rotation_degrees = Vector3(72.0, 0.0, 0.0)
+	halo.material_override = brass
+	root.add_child(halo)
+
+	var light: OmniLight3D = OmniLight3D.new()
+	light.position = Vector3(0.0, 1.6, 0.25)
+	light.light_color = Color(0.247, 0.92, 0.84)
+	light.light_energy = 2.6
+	light.omni_range = 6.8
+	root.add_child(light)
+	return root
+
+
+func refresh_story_props() -> void:
+	if not GameState:
+		return
+	var sludge_done: bool = bool(GameState.get_flag("story.bab2.sludge-defeated", false))
+	var leakage_done: bool = bool(GameState.get_flag("story.bab2.leakage-defeated", false))
+	var note1_seen: bool = bool(GameState.get_flag("story.pioneer.note1-seen", false))
+
+	if _sludge_anomaly != null:
+		_sludge_anomaly.visible = not sludge_done
+	if _leakage_beacon != null:
+		_leakage_beacon.visible = sludge_done and not leakage_done
+	if _pioneer_crystal_mat != null:
+		var sigil_col: Color = Color(0.98, 0.80, 0.34) if note1_seen else Color(0.247, 0.88, 0.78)
+		_pioneer_crystal_mat.albedo_color = sigil_col
+		_pioneer_crystal_mat.emission = sigil_col
+
+	for prop: InteractableProp in _story_props:
+		if is_instance_valid(prop):
+			prop.refresh_availability()
+
+
 func _sync_harbor_state() -> void:
 	var leak_lvl: float = get_leakage_level()
 	if _ocean_mat != null:
@@ -500,9 +776,10 @@ func _sync_harbor_state() -> void:
 	var fixed: bool = bool(GameState.get_flag("puzzle.pelabuhan.leakage_fixed", false)) if GameState else false
 	var bab2_done: bool = bool(GameState.get_flag("story.bab2.complete", false)) if GameState else false
 	if _arena_ring != null:
-		_arena_ring.visible = fixed
+		_arena_ring.visible = fixed or (bool(GameState.get_flag("story.bab2.sludge-defeated", false)) if GameState else false)
 	if _forest_arch_glow != null:
 		_forest_arch_glow.visible = bab2_done
+	refresh_story_props()
 
 
 func _process(delta: float) -> void:
@@ -519,3 +796,9 @@ func _process(delta: float) -> void:
 		_steamer_paddle.rotate_z(delta * 1.1)
 	if _gull_orbit != null:
 		_gull_orbit.rotate_y(delta * 0.22)
+	if _sludge_anomaly != null and _sludge_anomaly.visible and _sludge_core != null:
+		_sludge_core.position.y = 0.88 + sin(_t * 2.6) * 0.10
+		_sludge_core.rotate_y(delta * 0.95)
+	if _leakage_beacon != null and _leakage_beacon.visible and _leakage_prism != null:
+		_leakage_prism.position.y = 1.35 + sin(_t * 2.2) * 0.12
+		_leakage_prism.rotate_y(-delta * 1.15)

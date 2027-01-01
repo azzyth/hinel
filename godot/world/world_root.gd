@@ -127,6 +127,7 @@ func load_zone(target_zone_id: String, spawn_id: String = "default") -> void:
 		GameState.save_game(true)
 
 	zone_loaded.emit(next_zone.zone_title, next_zone.zone_subtitle)
+	GameState.notify_zone_entered(canonical_id)
 
 
 func _on_battle_requested(enemy_id: String) -> void:

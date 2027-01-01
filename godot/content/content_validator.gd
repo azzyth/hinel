@@ -5,6 +5,7 @@ extends SceneTree
 ## Run standalone: godot --headless --path godot --script res://content/content_validator.gd
 
 const VALID_EXPRESSIONS: Array[String] = ["neutral", "smile", "sad", "worried", "determined", "surprised"]
+const VALID_BANTER_TRIGGERS: Array[String] = ["zone_enter", "flag_set", "overfit_warning", "manual"]
 
 
 func _initialize() -> void:
@@ -31,6 +32,8 @@ static func validate_all() -> Array[String]:
 	_check_duplicate_ids(db.items, "item", errors)
 	_check_duplicate_ids(db.codex, "codex", errors)
 	_check_duplicate_ids(db.zones, "zone", errors)
+	_check_duplicate_ids(db.banters, "banter", errors)
+	_check_duplicate_ids(db.skill_nodes, "skill_node", errors)
 
 	# Validate characters & art asset paths if non-empty
 	for c_var: Variant in db.characters:
@@ -70,6 +73,10 @@ static func validate_all() -> Array[String]:
 						errors.append("dialogue '%s/%s': unknown expression '%s'" % [gid, nid, expr])
 					_check_target(nodes, str(node.get("next", "")), gid, errors)
 				"choice":
+					if node.has("expression"):
+						var cexpr: String = str(node.get("expression", "neutral")).to_lower()
+						if not VALID_EXPRESSIONS.has(cexpr):
+							errors.append("dialogue '%s/%s': unknown choice expression '%s'" % [gid, nid, cexpr])
 					var opts: Array = node.get("options", [])
 					if opts.is_empty():
 						errors.append("dialogue '%s/%s': choice has no options" % [gid, nid])
@@ -177,6 +184,88 @@ static func validate_all() -> Array[String]:
 			var pflag: String = str(p.get("unlock_flag", ""))
 			if not pflag.is_empty() and not _is_valid_flag_name(pflag):
 				errors.append("zone '%s' portal '%s': invalid unlock_flag '%s'" % [zid, pid, pflag])
+
+	# Validate curriculum.json aligns with every zone in zones.json
+	var curriculum_zones: Dictionary = {}
+	for cur_idx: int in db.curriculum.size():
+		var cur_var: Variant = db.curriculum[cur_idx]
+		if not (cur_var is Dictionary):
+			errors.append("curriculum[%d]: entry must be a Dictionary" % cur_idx)
+			continue
+		var cur: Dictionary = cur_var as Dictionary
+		var czid: String = str(cur.get("zoneId", ""))
+		if czid.is_empty():
+			errors.append("curriculum[%d]: missing zoneId" % cur_idx)
+		elif not db.zones_by_id.has(czid):
+			errors.append("curriculum[%d]: unknown zoneId '%s'" % [cur_idx, czid])
+		else:
+			curriculum_zones[czid] = true
+	for zid_var: Variant in db.zones_by_id.keys():
+		var zid_str: String = str(zid_var)
+		if not curriculum_zones.has(zid_str):
+			errors.append("curriculum.json: missing coverage for zone '%s'" % zid_str)
+
+	# Validate banter.json entries (IDs, triggers, zones, lines, speakers, expressions)
+	for b_var: Variant in db.banters:
+		if not (b_var is Dictionary):
+			errors.append("banter.json: entry must be a Dictionary")
+			continue
+		var b: Dictionary = b_var as Dictionary
+		var bid: String = str(b.get("id", ""))
+		var trig: String = str(b.get("trigger", ""))
+		if not VALID_BANTER_TRIGGERS.has(trig):
+			errors.append("banter '%s': invalid trigger '%s'" % [bid, trig])
+		var tflag: String = str(b.get("trigger_flag", ""))
+		if trig == "flag_set" and (tflag.is_empty() or not _is_valid_flag_name(tflag)):
+			errors.append("banter '%s': flag_set trigger requires valid trigger_flag '%s'" % [bid, tflag])
+		var bzone: String = str(b.get("zone_id", ""))
+		if not bzone.is_empty() and not db.zones_by_id.has(bzone):
+			errors.append("banter '%s': unknown zone_id '%s'" % [bid, bzone])
+		var lines: Array = b.get("lines", [])
+		if lines.is_empty():
+			errors.append("banter '%s': lines must not be empty" % bid)
+		for l_idx: int in lines.size():
+			var l_var: Variant = lines[l_idx]
+			if not (l_var is Dictionary):
+				errors.append("banter '%s' line %d: must be a Dictionary" % [bid, l_idx])
+				continue
+			var line: Dictionary = l_var as Dictionary
+			var spk: String = str(line.get("speaker", ""))
+			if not db.characters_by_id.has(spk):
+				errors.append("banter '%s' line %d: unknown speaker '%s'" % [bid, l_idx, spk])
+			var expr: String = str(line.get("expression", "")).to_lower()
+			if not VALID_EXPRESSIONS.has(expr):
+				errors.append("banter '%s' line %d: invalid expression '%s'" % [bid, l_idx, expr])
+			if str(line.get("text", "")).strip_edges().is_empty():
+				errors.append("banter '%s' line %d: text must not be empty" % [bid, l_idx])
+
+	# Validate skill_tree.json constellation graph
+	var valid_branches: Array[String] = ["core", "data", "trees", "optimization", "deep"]
+	for sn_var: Variant in db.skill_nodes:
+		if not (sn_var is Dictionary):
+			errors.append("skill_tree.json: entry must be a Dictionary")
+			continue
+		var sn: Dictionary = sn_var as Dictionary
+		var snid: String = str(sn.get("id", ""))
+		if not valid_branches.has(str(sn.get("branch", ""))):
+			errors.append("skill_node '%s': invalid branch '%s'" % [snid, str(sn.get("branch", ""))])
+		for par_var: Variant in sn.get("parents", []):
+			var pid: String = str(par_var)
+			if not db.skill_nodes_by_id.has(pid):
+				errors.append("skill_node '%s': unknown parent '%s'" % [snid, pid])
+		var st_flag: String = str(sn.get("story_flag", ""))
+		if not st_flag.is_empty() and not _is_valid_flag_name(st_flag):
+			errors.append("skill_node '%s': invalid story_flag '%s'" % [snid, st_flag])
+		for cid_var: Variant in sn.get("codex_unlocks", []):
+			var cid: String = str(cid_var)
+			if not db.codex_by_id.has(cid):
+				errors.append("skill_node '%s': unknown codex '%s'" % [snid, cid])
+		var st_tech: String = str(sn.get("sync_technique", ""))
+		if not st_tech.is_empty() and not db.techniques_by_id.has(st_tech):
+			errors.append("skill_node '%s': unknown sync_technique '%s'" % [snid, st_tech])
+		var st_syn: String = str(sn.get("sync_syntax", ""))
+		if not st_syn.is_empty() and not db.syntax_by_id.has(st_syn):
+			errors.append("skill_node '%s': unknown sync_syntax '%s'" % [snid, st_syn])
 
 	return errors
 

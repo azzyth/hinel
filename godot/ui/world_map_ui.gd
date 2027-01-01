@@ -73,7 +73,7 @@ func _ready() -> void:
 	title_v.add_child(title_lbl)
 
 	var legend_lbl: Label = Label.new()
-	legend_lbl.text = "Gold Beacon: Here   ·   Teal Check: Completed   ·   Brass Pin: Unlocked   ·   Iron Lock: Locked"
+	legend_lbl.text = "Navigation Map · Gold: Here · Teal: Completed · Walk Sub-Maps Between Regions"
 	legend_lbl.add_theme_font_size_override("font_size", 12)
 	legend_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_PARCHMENT_DIM)
 	title_v.add_child(legend_lbl)
@@ -432,9 +432,12 @@ func _refresh_inspector() -> void:
 	elif GameState.in_battle:
 		_travel_btn.disabled = true
 		_travel_btn.text = "Disabled in Combat"
+	elif not GameState.dev_mode_unlocked:
+		_travel_btn.disabled = true
+		_travel_btn.text = "Travel via Roads & Sub-Maps"
 	else:
 		_travel_btn.disabled = false
-		_travel_btn.text = "Fast Travel to %s" % str(z.get("name", zid))
+		_travel_btn.text = "[DEV] Jump to %s" % str(z.get("name", zid))
 
 
 func _refresh_dev_controls() -> void:
@@ -448,12 +451,12 @@ func _refresh_dev_controls() -> void:
 	if GameState.dev_mode_unlocked:
 		_dev_input.visible = false
 		_dev_btn.text = "Lock Dev"
-		_dev_status_lbl.text = "DEV MODE ACTIVE: All 8 regions & portals unlocked."
+		_dev_status_lbl.text = "DEV MODE ACTIVE: All maps & instant jump unlocked."
 		_dev_status_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_TEAL)
 	else:
 		_dev_input.visible = true
 		_dev_btn.text = "Unlock"
-		_dev_status_lbl.text = "Developer password unlocks all 8 maps for testing."
+		_dev_status_lbl.text = "Travel on foot via sub-maps. Dev password unlocks instant jump."
 		_dev_status_lbl.add_theme_color_override("font_color", SteampunkTheme.COL_PARCHMENT_DIM)
 
 
@@ -479,7 +482,7 @@ func _attempt_dev_unlock(pwd: String) -> void:
 
 
 func _on_fast_travel_pressed() -> void:
-	if not GameState or GameState.in_battle:
+	if not GameState or GameState.in_battle or not GameState.dev_mode_unlocked:
 		return
 	var z: Dictionary = GameState.db.get_zone(_selected_zone_id)
 	if z.is_empty():

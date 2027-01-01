@@ -1,50 +1,86 @@
 [
   {
-    "slot": "Prologue",
-    "topic": "What It Means to Learn & Data",
+    "zoneId": "bengkel_hinel",
+    "slot": "Prologue · Bengkel HINEL",
+    "topic": "Foundations: Generalization, 3-Way Train/Val/Test Split & Loss Functions (MSE / Log-Loss)",
     "bossArchetype": "tutorial-manifestation",
-    "rewardType": "frame-calibration"
+    "rewardType": "frame-calibration + generalization codex"
   },
   {
+    "zoneId": "distrik_kuningan",
+    "slot": "Chapter 1: Beep Bop · Brass District",
+    "topic": "Burnout Manifestations, Label Noise & Scrap Economy",
+    "bossArchetype": "scrap-hound (field-drill)",
+    "rewardType": "repair-kit + overfitting codex"
+  },
+  {
+    "zoneId": "ruang_mental",
     "slot": "Chapter 1: Beep Bop",
-    "topic": "Supervised Learning, Gradient Descent & Clustering",
+    "topic": "Supervised Learning, Overfitting, Bias-Variance, Regularization, Early Stopping & K-Means Intro",
     "bossArchetype": "syntax -> shifter (supervised -> clustering)",
     "rewardType": "tabular technique + split_bersih() + keys_of_regression()"
   },
   {
-    "slot": "Chapter 2",
-    "topic": "Data Leakage & Validation Integrity",
-    "bossArchetype": "leakage-illusionist",
-    "rewardType": "leakage-guard-syntax"
+    "zoneId": "pelabuhan_data",
+    "slot": "Chapter 2: Salt & Noise",
+    "topic": "Data Cleaning (Missing Values/NaN, Outliers, Feature Scaling, Encoding), Data Leakage, Class Imbalance, Precision/Recall/F1, ROC-AUC & K-Fold CV",
+    "bossArchetype": "sludge-mire -> leakage-illusionist",
+    "rewardType": "impute_guard() + fit_train_only() + tech-clean-manifest + Teal Filter Ring"
   },
   {
-    "slot": "Chapter 3",
-    "topic": "Metrics: Precision, Recall & F1",
-    "bossArchetype": "false-positive-phantom",
-    "rewardType": "metric-targeting"
+    "zoneId": "jalur_kabut_akar",
+    "slot": "Chapter 2→3: Salt-to-Canopy Road",
+    "topic": "Border Transition: Noisy Brine Data to Clean Feature Splits",
+    "bossArchetype": "salt-briar (transition-mob)",
+    "rewardType": "repair-kit + data-cleaning refresher"
   },
   {
-    "slot": "Chapter 4",
-    "topic": "Gradient Descent & Learning Rate Schedules",
-    "bossArchetype": "vanishing-gradient-wraith",
-    "rewardType": "optimizer-syntax"
+    "zoneId": "hutan_keputusan",
+    "slot": "Chapter 3: Canopies of Doubt",
+    "topic": "Decision Trees (Gini/Pruning), Bagging (Random Forest) vs. Gradient Boosting, Hyperparameter Tuning & PCA",
+    "bossArchetype": "briar-judge -> splintered-self (tree -> ensemble)",
+    "rewardType": "prune_depth() + ensemble_vote(3) + tech-f1-balance + 3 Voting Crystals"
   },
   {
-    "slot": "Chapter 5",
-    "topic": "Feature Engineering",
-    "bossArchetype": "distortion-beast",
-    "rewardType": "feature-forge"
+    "zoneId": "jalur_lereng_angin",
+    "slot": "Chapter 3→4: Emerald-to-Alpine Ascent",
+    "topic": "3-Tier Route: Canopy Roots -> Rocky Mist Climb -> Wind-Shear Snow Ridge",
+    "bossArchetype": "gust-ram (transition-mob)",
+    "rewardType": "compute-cell + gradient refresher"
   },
   {
-    "slot": "Chapter 6",
-    "topic": "Ensembles & Variance Reduction",
-    "bossArchetype": "splintered-self",
-    "rewardType": "ensemble-module"
+    "zoneId": "puncak_gradien",
+    "slot": "Chapter 4: Wind Over the Basin",
+    "topic": "Gradient Descent, LR Schedules, Momentum, Adam Optimizer, Local vs. Global Minimum & L2 Weight Decay",
+    "bossArchetype": "overshoot-stag -> vanishing-wraith",
+    "rewardType": "momentum_step() + l2_anchor() + tech-steady-descent + Momentum Gyro-Ring"
   },
   {
-    "slot": "Finale",
-    "topic": "Generalization & The Question of Understanding",
-    "bossArchetype": "mc-negafront",
-    "rewardType": "ending-branch"
+    "zoneId": "jalur_abu_besi",
+    "slot": "Chapter 4→5: Alpine-to-Furnace Descent",
+    "topic": "3-Tier Route: Sunset Snow -> Soot & Steam Pipes -> Molten Gate Approach",
+    "bossArchetype": "cinder-sentinel (transition-mob)",
+    "rewardType": "repair-kit + backprop preview"
+  },
+  {
+    "zoneId": "benteng_besi",
+    "slot": "Chapter 5: The Furnace Ledger",
+    "topic": "Neural Networks (MLP), Activations (ReLU/Sigmoid), Backpropagation, Dropout/Norm, Fairness Audits & Attention Intro",
+    "bossArchetype": "false-positive-phantom -> furnace-warden",
+    "rewardType": "subgroup_audit() + backprop_chain() + tech-fairness-lens + Golden Backprop Halo"
+  },
+  {
+    "zoneId": "jalur_celah_frontal",
+    "slot": "Chapter 5→Finale: Fractured Approach",
+    "topic": "3-Tier Route: Frost & Iron -> Quiet Crew Camp -> Singularity Rim",
+    "bossArchetype": "memory-echo (transition-mob)",
+    "rewardType": "quiet-camp confessions + acceptance-over-burnout preview"
+  },
+  {
+    "zoneId": "pusat_frontal",
+    "slot": "Finale: Pusat Frontal",
+    "topic": "Grand Synthesis: Generalization Beyond Burnout & The Question of Understanding",
+    "bossArchetype": "mc-negafront (4-phase colossal finale)",
+    "rewardType": "generalize_grace() + tech-open-question + ending-branch"
   }
 ]

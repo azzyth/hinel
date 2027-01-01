@@ -9,10 +9,10 @@
 Rebuild HINEL in **Godot 4.8 Standard (GDScript)** inside `godot/` (Major Update **v1.10**) as an **HD-2D / 2.5D linear semi-open world RPG** combining **real-time 3D action + tactical slow-mo ML combat**, **three-layer ML learning**, and **full English VN-grade storytelling** covering the complete Chapter 1 ("Beep Bop") vertical slice.
 
 ## Next Step
-All `v1.31` features (8/8 zones, live 3D miniature map, `turbo123` dev unlock, Android APK CI run `52546185257`, and local standalone `build/windows/HINEL-v1.31.exe`) are complete and verified. Docs & folder map tidied. Ready for next brainstorming/polish pass (physical Android testing `v1.32`, Forward+ zone screenshots, Chapter 2–5 custom bosses, or Blender `.glb` swaps).
+`v1.40` complete (Story Phases 1–4 + 7 Core Crew, 12 zones w/ 4 sloped transitional routes, Full ML Evolution Cortex, 23-star Constellation Skill Tree `[T]`, 19 baked 3D portraits, `HINEL-v1.40.exe`, and `origin/main` push triggering Android Debug APK CI). Ready for physical Android testing (`v1.41`), Forward+ gameplay screenshots, or Blender `.glb` swaps.
 
 ## Current Phase
-v1.31 Complete — Live 3D Map, Android CI, Windows `.exe`, and Documentation Cleanup
+v1.40 Complete — Full Story, ML Evolution, Skill Tree [T], Walkable Ramps & Release
 
 ## Phases
 

@@ -86,14 +86,106 @@ func _ready() -> void:
 	add_interactable(
 		Vector3(-13.4, 0.0, 2.0),
 		"back-hutan",
-		"Contour Bridge: Hutan Keputusan",
+		"3-Tier Ascent: Jalur Lereng Angin",
 		"zone",
-		"hutan_keputusan",
+		"jalur_lereng_angin",
 		{},
 		"from_puncak",
 		2.0,
 		bridge_gate,
 		Vector3(-14.6, 2.8, 2.0)
+	)
+
+	# === CHAPTER 4 NPC: WARDEN KAELEN ===
+	var kaelen_npc: NpcBillboard = NpcBillboard.new()
+	kaelen_npc.name = "NpcKaelenWarden"
+	kaelen_npc.position = Vector3(-9.6, 0.0, 2.2)
+	kaelen_npc.sprite_sheet_path = "npc-kaelen-warden"
+	kaelen_npc.set("npc_style", "kaelen")
+	add_child(kaelen_npc)
+	add_interactable(
+		Vector3(-9.6, 0.0, 3.2),
+		"puncak-kaelen-intro",
+		"Confront Warden Kaelen",
+		"dialogue",
+		"puncak-kaelen-intro",
+		{"kind": "not", "condition": {"kind": "flag", "key": "story.bab4.kaelen-met"}},
+		"default",
+		1.9,
+		kaelen_npc,
+		Vector3(-9.6, 2.35, 2.2)
+	)
+
+	# === CHAPTER 4 MID-BOSS: OVERSHOOT-STAG ===
+	var stag_effigy: Node3D = Node3D.new()
+	stag_effigy.name = "OvershootStagEffigy"
+	stag_effigy.position = Vector3(-2.6, 0.0, -1.8)
+	add_child(stag_effigy)
+	var stag_orb: Node3D = Node3D.new()
+	stag_orb.position = Vector3(0.0, 2.0, 0.0)
+	stag_effigy.add_child(stag_orb)
+	EnemyActor3D.build_overshoot_stag_visual(stag_effigy, stag_orb, 0.017)
+	add_interactable(
+		Vector3(-2.6, 0.0, -0.4),
+		"boss-overshoot-stag",
+		"Confront Overshoot-Stag",
+		"dialogue",
+		"puncak-overshoot-intro",
+		{
+			"kind": "all",
+			"conditions": [
+				{"kind": "flag", "key": "story.bab4.kaelen-met"},
+				{"kind": "not", "condition": {"kind": "flag", "key": "story.bab4.stag-defeated"}},
+			],
+		},
+		"default",
+		2.05,
+		stag_effigy,
+		Vector3(-2.6, 2.8, -1.8)
+	)
+
+	# === PIONEER NOTE #3: [DESCENT LEDGER] (Andrew Ng withheld until Ch.5 WANTED wall) ===
+	var note3_pillar: Node3D = BiomeVfx.build_kaanul_crystal_pillar(Vector3(2.8, 0.0, -4.2), Color(0.42, 0.78, 1.0), 1.9)
+	add_child(note3_pillar)
+	add_interactable(
+		Vector3(2.8, 0.0, -2.8),
+		"pioneer-note-3",
+		"Inspect Survey Page",
+		"dialogue",
+		"puncak-pioneer-note-3",
+		{},
+		"default",
+		1.85,
+		note3_pillar,
+		Vector3(2.8, 2.1, -4.2)
+	)
+
+	# === CHAPTER 4 BOSS: VANISHING-GRADIENT WRAITH ===
+	var wraith_effigy: Node3D = Node3D.new()
+	wraith_effigy.name = "VanishingWraithEffigy"
+	wraith_effigy.position = Vector3(8.8, 0.0, -1.4)
+	add_child(wraith_effigy)
+	var wr_orb: Node3D = Node3D.new()
+	wr_orb.position = Vector3(0.0, 2.2, 0.0)
+	wraith_effigy.add_child(wr_orb)
+	EnemyActor3D.build_vanishing_wraith_visual(wraith_effigy, wr_orb, 0.022)
+	add_interactable(
+		Vector3(8.8, 0.0, 0.2),
+		"boss-vanishing-wraith",
+		"Confront Vanishing-Gradient Wraith",
+		"dialogue",
+		"puncak-wraith-intro",
+		{
+			"kind": "all",
+			"conditions": [
+				{"kind": "flag", "key": "story.bab4.stag-defeated"},
+				{"kind": "not", "condition": {"kind": "flag", "key": "story.bab4.wraith-defeated"}},
+			],
+		},
+		"default",
+		2.15,
+		wraith_effigy,
+		Vector3(8.8, 2.9, -1.4)
 	)
 
 	var express_arch: Node3D = AlpineProps.build_contour_arch_bridge(Vector3(-15.2, 0.0, -3.4), 0.0)
@@ -210,9 +302,9 @@ func _ready() -> void:
 	add_interactable(
 		Vector3(13.5, 0.0, 4.2),
 		"to-benteng",
-		"Mountain Descent: Benteng Besi",
+		"3-Tier Descent: Jalur Abu Besi",
 		"zone",
-		"benteng_besi",
+		"jalur_abu_besi",
 		{"kind": "flag", "key": "story.bab4.complete"},
 		"from_puncak",
 		2.0,
@@ -234,9 +326,9 @@ func _ready() -> void:
 	add_interactable(
 		Vector3(12.8, 0.0, -3.8),
 		"to-pusat",
-		"Singularity Rift: Pusat Frontal",
+		"3-Tier Approach: Jalur Celah Frontal",
 		"zone",
-		"pusat_frontal",
+		"jalur_celah_frontal",
 		{"kind": "flag", "key": "story.bab5.complete"},
 		"from_puncak",
 		2.0,

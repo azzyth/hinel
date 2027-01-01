@@ -105,6 +105,19 @@ func _draw_supervised_points() -> void:
 		])
 		draw_colored_polygon(pts, col)
 
+	var test_pts: Array = dataset.get("test", [])
+	for s_var: Variant in test_pts:
+		var s: Dictionary = s_var as Dictionary
+		var pos: Vector2 = _to_screen(s["features"])
+		var label: int = int(s["label"])
+		var col: Color = Color(0.55, 1.0, 0.92) if label == 1 else Color(1.0, 0.65, 0.88)
+		var tri: PackedVector2Array = PackedVector2Array([
+			pos + Vector2(0.0, -4.5),
+			pos + Vector2(4.2, 3.8),
+			pos + Vector2(-4.2, 3.8),
+		])
+		draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), col, 1.5, true)
+
 
 func _draw_cluster_points() -> void:
 	var palette: Array[Color] = [

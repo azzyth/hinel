@@ -89,14 +89,104 @@ func _ready() -> void:
 	add_interactable(
 		Vector3(-13.4, 0.0, -2.4),
 		"back-puncak",
-		"Mountain Ascent: Puncak Gradien",
+		"3-Tier Descent: Jalur Abu Besi",
 		"zone",
-		"puncak_gradien",
+		"jalur_abu_besi",
 		{},
 		"from_benteng",
 		2.0,
 		gate_n["root"] as Node3D,
 		Vector3(-14.5, 3.0, -2.4)
+	)
+
+	# === CHAPTER 5 NPC: WARDEN KAELEN (defected ally!) ===
+	var kaelen_npc: NpcBillboard = NpcBillboard.new()
+	kaelen_npc.name = "NpcKaelenWarden"
+	kaelen_npc.position = Vector3(-9.6, 0.0, 0.2)
+	kaelen_npc.sprite_sheet_path = "npc-kaelen-warden"
+	kaelen_npc.set("npc_style", "kaelen")
+	add_child(kaelen_npc)
+
+	# === PIONEER NOTE #4: [BACKPROP CHRONICLE] (Hinton withheld until WANTED wall) ===
+	var note4: Node3D = BiomeVfx.build_kaanul_crystal_pillar(Vector3(-8.2, 0.0, -4.6), Color(1.0, 0.62, 0.26), 1.8)
+	add_child(note4)
+	add_interactable(
+		Vector3(-8.2, 0.0, -3.2),
+		"pioneer-note-4",
+		"Inspect Outer Conduit Note",
+		"dialogue",
+		"benteng-pioneer-note-4",
+		{},
+		"default",
+		1.85,
+		note4,
+		Vector3(-8.2, 2.0, -4.6)
+	)
+
+	# === PIONEER NOTE #5: [ATTENTIVE CONSCIENCE] (Bengio withheld until WANTED wall) ===
+	var note5: Node3D = BiomeVfx.build_kaanul_crystal_pillar(Vector3(3.2, 0.0, -5.2), Color(0.86, 0.44, 1.0), 1.8)
+	add_child(note5)
+	add_interactable(
+		Vector3(3.2, 0.0, -3.8),
+		"pioneer-note-5",
+		"Inspect Core Latch Note",
+		"dialogue",
+		"benteng-pioneer-note-5",
+		{},
+		"default",
+		1.85,
+		note5,
+		Vector3(3.2, 2.0, -5.2)
+	)
+
+	# === CHAPTER 5 MID-BOSS: FALSE-POSITIVE PHANTOM ===
+	var phantom_ef: Node3D = Node3D.new()
+	phantom_ef.name = "FalsePositivePhantomEffigy"
+	phantom_ef.position = Vector3(-3.2, 0.0, 2.6)
+	add_child(phantom_ef)
+	var ph_orb: Node3D = Node3D.new()
+	ph_orb.position = Vector3(0.0, 2.0, 0.0)
+	phantom_ef.add_child(ph_orb)
+	EnemyActor3D.build_false_positive_phantom_visual(phantom_ef, ph_orb, 0.019)
+	add_interactable(
+		Vector3(-3.2, 0.0, 3.6),
+		"boss-false-positive-phantom",
+		"Confront False-Positive Phantom",
+		"dialogue",
+		"benteng-phantom-intro",
+		{"kind": "not", "condition": {"kind": "flag", "key": "story.bab5.phantom-defeated"}},
+		"default",
+		2.05,
+		phantom_ef,
+		Vector3(-3.2, 2.8, 2.6)
+	)
+
+	# === CHAPTER 5 BOSS: FURNACE WARDEN ===
+	var warden_ef: Node3D = Node3D.new()
+	warden_ef.name = "FurnaceWardenEffigy"
+	warden_ef.position = Vector3(8.2, 0.0, 2.4)
+	add_child(warden_ef)
+	var wd_orb: Node3D = Node3D.new()
+	wd_orb.position = Vector3(0.0, 1.8, 0.0)
+	warden_ef.add_child(wd_orb)
+	EnemyActor3D.build_furnace_warden_visual(warden_ef, wd_orb, 0.018)
+	add_interactable(
+		Vector3(8.2, 0.0, 3.4),
+		"boss-furnace-warden",
+		"Confront Furnace Warden",
+		"dialogue",
+		"benteng-warden-intro",
+		{
+			"kind": "all",
+			"conditions": [
+				{"kind": "flag", "key": "story.bab5.phantom-defeated"},
+				{"kind": "not", "condition": {"kind": "flag", "key": "story.bab5.warden-defeated"}},
+			],
+		},
+		"default",
+		2.15,
+		warden_ef,
+		Vector3(8.2, 2.9, 2.4)
 	)
 
 	var gate_s: Dictionary = ForgeProps.build_main_gear_gate(Vector3(-15.2, 0.0, 3.8), 0.0)
@@ -224,9 +314,9 @@ func _ready() -> void:
 	add_interactable(
 		Vector3(13.5, 0.0, 0.4),
 		"to-pusat",
-		"Sea Rift: Pusat Frontal",
+		"3-Tier Approach: Jalur Celah Frontal",
 		"zone",
-		"pusat_frontal",
+		"jalur_celah_frontal",
 		{"kind": "flag", "key": "story.bab5.complete"},
 		"from_benteng",
 		2.0,

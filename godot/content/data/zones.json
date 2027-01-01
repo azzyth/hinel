@@ -135,8 +135,8 @@
     "map_pos": [0.27, 0.70],
     "default_spawn": "default",
     "spawns": ["default", "from_district", "from_hutan"],
-    "npcs": [],
-    "enemies": [],
+    "npcs": ["npc-nora-tides"],
+    "enemies": ["nf-sludge-mire", "nf-leakage-illusionist"],
     "portals": [
       {
         "id": "back-district",
@@ -147,10 +147,47 @@
       },
       {
         "id": "to-hutan",
-        "label": "Forest Trail · Hutan Keputusan",
-        "target_zone": "hutan_keputusan",
+        "label": "Salt-to-Canopy Road · Jalur Kabut Akar",
+        "target_zone": "jalur_kabut_akar",
         "target_spawn": "from_pelabuhan",
         "unlock_flag": "story.bab2.complete"
+      }
+    ]
+  },
+  {
+    "id": "jalur_kabut_akar",
+    "legacy_id": "jalur-kabut-akar",
+    "name": "Jalur Kabut Akar",
+    "subtitle": "Salt-to-Canopy Causeway · Border Road & Roaming Anomalies",
+    "chapter": "Chapter 2→3 · Route",
+    "ml_topic": "Transition: Noisy Brine Data -> Decision Splits",
+    "scene_path": "res://world/zones/jalur_kabut_akar.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/jalur_kabut_akar.tres",
+    "biome_badge": "Mist & Canopy",
+    "badge_color": "#64DCBA",
+    "unlock_flag": "story.bab2.complete",
+    "completed_flag": "story.route.salt_briar_cleared",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.43, 0.745],
+    "default_spawn": "default",
+    "spawns": ["default", "from_pelabuhan", "from_hutan"],
+    "npcs": [],
+    "enemies": ["nf-salt-briar", "scrap-hound"],
+    "portals": [
+      {
+        "id": "back-pelabuhan",
+        "label": "Pelabuhan Data",
+        "target_zone": "pelabuhan_data",
+        "target_spawn": "from_hutan",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-hutan",
+        "label": "Hutan Keputusan",
+        "target_zone": "hutan_keputusan",
+        "target_spawn": "from_pelabuhan",
+        "unlock_flag": ""
       }
     ]
   },
@@ -172,13 +209,13 @@
     "map_pos": [0.59, 0.79],
     "default_spawn": "default",
     "spawns": ["default", "from_pelabuhan", "from_mental", "from_puncak", "from_benteng"],
-    "npcs": [],
-    "enemies": [],
+    "npcs": ["npc-tala-bough"],
+    "enemies": ["nf-briar-judge", "nf-splintered-self"],
     "portals": [
       {
         "id": "back-pelabuhan",
-        "label": "Pelabuhan Data",
-        "target_zone": "pelabuhan_data",
+        "label": "Salt-to-Canopy Road · Jalur Kabut Akar",
+        "target_zone": "jalur_kabut_akar",
         "target_spawn": "from_hutan",
         "unlock_flag": ""
       },
@@ -191,8 +228,8 @@
       },
       {
         "id": "to-puncak",
-        "label": "East Bridge · Puncak Gradien",
-        "target_zone": "puncak_gradien",
+        "label": "3-Tier Ascent · Jalur Lereng Angin",
+        "target_zone": "jalur_lereng_angin",
         "target_spawn": "from_hutan",
         "unlock_flag": "story.bab3.complete"
       },
@@ -202,6 +239,43 @@
         "target_zone": "benteng_besi",
         "target_spawn": "from_hutan",
         "unlock_flag": "story.bab4.complete"
+      }
+    ]
+  },
+  {
+    "id": "jalur_lereng_angin",
+    "legacy_id": "jalur-lereng-angin",
+    "name": "Jalur Lereng Angin",
+    "subtitle": "3-Tier Emerald-to-Alpine Ascent · Greenery -> Climb -> Peak",
+    "chapter": "Chapter 3→4 · Route",
+    "ml_topic": "Transition: Forest Splits -> Steep Loss Slopes",
+    "scene_path": "res://world/zones/jalur_lereng_angin.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/jalur_lereng_angin.tres",
+    "biome_badge": "3-Tier Ascent",
+    "badge_color": "#9ED8C8",
+    "unlock_flag": "story.bab3.complete",
+    "completed_flag": "story.route.gust_ram_cleared",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.635, 0.545],
+    "default_spawn": "default",
+    "spawns": ["default", "from_hutan", "from_puncak"],
+    "npcs": [],
+    "enemies": ["nf-gust-ram"],
+    "portals": [
+      {
+        "id": "back-hutan",
+        "label": "Hutan Keputusan",
+        "target_zone": "hutan_keputusan",
+        "target_spawn": "from_puncak",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-puncak",
+        "label": "Puncak Gradien",
+        "target_zone": "puncak_gradien",
+        "target_spawn": "from_hutan",
+        "unlock_flag": ""
       }
     ]
   },
@@ -223,8 +297,8 @@
     "map_pos": [0.675, 0.30],
     "default_spawn": "default",
     "spawns": ["default", "from_district", "from_hutan", "from_benteng", "from_pusat"],
-    "npcs": [],
-    "enemies": [],
+    "npcs": ["npc-kaelen-warden"],
+    "enemies": ["nf-overshoot-stag", "nf-vanishing-wraith"],
     "portals": [
       {
         "id": "back-district",
@@ -235,24 +309,61 @@
       },
       {
         "id": "back-hutan",
-        "label": "Hutan Keputusan",
-        "target_zone": "hutan_keputusan",
+        "label": "3-Tier Ascent · Jalur Lereng Angin",
+        "target_zone": "jalur_lereng_angin",
         "target_spawn": "from_puncak",
         "unlock_flag": ""
       },
       {
         "id": "to-benteng",
-        "label": "Mountain Descent · Benteng Besi",
-        "target_zone": "benteng_besi",
+        "label": "3-Tier Descent · Jalur Abu Besi",
+        "target_zone": "jalur_abu_besi",
         "target_spawn": "from_puncak",
         "unlock_flag": "story.bab4.complete"
       },
       {
         "id": "to-pusat",
-        "label": "Singularity Rift · Pusat Frontal",
-        "target_zone": "pusat_frontal",
+        "label": "3-Tier Approach · Jalur Celah Frontal",
+        "target_zone": "jalur_celah_frontal",
         "target_spawn": "from_puncak",
         "unlock_flag": "story.bab5.complete"
+      }
+    ]
+  },
+  {
+    "id": "jalur_abu_besi",
+    "legacy_id": "jalur-abu-besi",
+    "name": "Jalur Abu Besi",
+    "subtitle": "3-Tier Alpine-to-Furnace Descent · Snow -> Ash Pipes -> Forge Gate",
+    "chapter": "Chapter 4→5 · Route",
+    "ml_topic": "Transition: Alpine Slopes -> Deep Iron Layers",
+    "scene_path": "res://world/zones/jalur_abu_besi.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/jalur_abu_besi.tres",
+    "biome_badge": "3-Tier Descent",
+    "badge_color": "#D4845C",
+    "unlock_flag": "story.bab4.complete",
+    "completed_flag": "story.route.cinder_cleared",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.755, 0.46],
+    "default_spawn": "default",
+    "spawns": ["default", "from_puncak", "from_benteng"],
+    "npcs": [],
+    "enemies": ["nf-cinder-sentinel"],
+    "portals": [
+      {
+        "id": "back-puncak",
+        "label": "Puncak Gradien",
+        "target_zone": "puncak_gradien",
+        "target_spawn": "from_benteng",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-benteng",
+        "label": "Benteng Besi",
+        "target_zone": "benteng_besi",
+        "target_spawn": "from_puncak",
+        "unlock_flag": ""
       }
     ]
   },
@@ -274,8 +385,8 @@
     "map_pos": [0.835, 0.62],
     "default_spawn": "default",
     "spawns": ["default", "from_hutan", "from_puncak", "from_pusat"],
-    "npcs": [],
-    "enemies": [],
+    "npcs": ["npc-kaelen-warden"],
+    "enemies": ["nf-false-positive-phantom", "nf-furnace-warden"],
     "portals": [
       {
         "id": "back-hutan",
@@ -286,17 +397,61 @@
       },
       {
         "id": "back-puncak",
-        "label": "Puncak Gradien",
-        "target_zone": "puncak_gradien",
+        "label": "3-Tier Descent · Jalur Abu Besi",
+        "target_zone": "jalur_abu_besi",
         "target_spawn": "from_benteng",
         "unlock_flag": ""
       },
       {
         "id": "to-pusat",
-        "label": "Sea Rift · Pusat Frontal",
-        "target_zone": "pusat_frontal",
+        "label": "3-Tier Approach · Jalur Celah Frontal",
+        "target_zone": "jalur_celah_frontal",
         "target_spawn": "from_benteng",
         "unlock_flag": "story.bab5.complete"
+      }
+    ]
+  },
+  {
+    "id": "jalur_celah_frontal",
+    "legacy_id": "jalur-celah-frontal",
+    "name": "Jalur Celah Frontal",
+    "subtitle": "3-Tier Fractured Approach · Frost & Iron -> Quiet Camp -> Singularity Rim",
+    "chapter": "Chapter 5→Finale · Route",
+    "ml_topic": "Transition: Deep Audits -> Facing Burnout & Generalization",
+    "scene_path": "res://world/zones/jalur_celah_frontal.tscn",
+    "atmosphere_profile_path": "res://world/atmosphere/profiles/jalur_celah_frontal.tres",
+    "biome_badge": "Quiet Camp Approach",
+    "badge_color": "#D28CE8",
+    "unlock_flag": "story.bab5.complete",
+    "completed_flag": "story.finale.camp-seen",
+    "implemented": true,
+    "fast_travel_enabled": true,
+    "map_pos": [0.785, 0.34],
+    "default_spawn": "default",
+    "spawns": ["default", "from_puncak", "from_benteng", "from_pusat"],
+    "npcs": [],
+    "enemies": ["nf-memory-echo"],
+    "portals": [
+      {
+        "id": "back-puncak",
+        "label": "Puncak Gradien",
+        "target_zone": "puncak_gradien",
+        "target_spawn": "from_pusat",
+        "unlock_flag": ""
+      },
+      {
+        "id": "back-benteng",
+        "label": "Benteng Besi",
+        "target_zone": "benteng_besi",
+        "target_spawn": "from_pusat",
+        "unlock_flag": ""
+      },
+      {
+        "id": "to-pusat",
+        "label": "Pusat Frontal",
+        "target_zone": "pusat_frontal",
+        "target_spawn": "from_puncak",
+        "unlock_flag": ""
       }
     ]
   },
@@ -319,19 +474,19 @@
     "default_spawn": "default",
     "spawns": ["default", "from_puncak", "from_benteng"],
     "npcs": [],
-    "enemies": [],
+    "enemies": ["mc-negafront"],
     "portals": [
       {
         "id": "back-puncak",
-        "label": "Puncak Gradien",
-        "target_zone": "puncak_gradien",
+        "label": "Jalur Celah Frontal (Upper)",
+        "target_zone": "jalur_celah_frontal",
         "target_spawn": "from_pusat",
         "unlock_flag": ""
       },
       {
         "id": "back-benteng",
-        "label": "Benteng Besi",
-        "target_zone": "benteng_besi",
+        "label": "Jalur Celah Frontal (Lower)",
+        "target_zone": "jalur_celah_frontal",
         "target_spawn": "from_pusat",
         "unlock_flag": ""
       }

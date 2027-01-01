@@ -15,6 +15,8 @@ var items: Array = []
 var codex: Array = []
 var curriculum: Array = []
 var zones: Array = []
+var banters: Array = []
+var skill_nodes: Array = []
 
 var characters_by_id: Dictionary = {}
 var dialogues_by_id: Dictionary = {}
@@ -24,6 +26,8 @@ var syntax_by_id: Dictionary = {}
 var items_by_id: Dictionary = {}
 var codex_by_id: Dictionary = {}
 var zones_by_id: Dictionary = {}
+var banters_by_id: Dictionary = {}
+var skill_nodes_by_id: Dictionary = {}
 var zone_aliases: Dictionary = {}
 
 
@@ -38,6 +42,8 @@ func load_all() -> Array[String]:
 	codex = _load_json_array("codex.json", errors)
 	curriculum = _load_json_array("curriculum.json", errors)
 	zones = _load_json_array("zones.json", errors)
+	banters = _load_json_array("banter.json", errors)
+	skill_nodes = _load_json_array("skill_tree.json", errors)
 
 	characters_by_id = _index_by_id(characters)
 	dialogues_by_id = _index_by_id(dialogues)
@@ -47,6 +53,8 @@ func load_all() -> Array[String]:
 	items_by_id = _index_by_id(items)
 	codex_by_id = _index_by_id(codex)
 	zones_by_id = _index_by_id(zones)
+	banters_by_id = _index_by_id(banters)
+	skill_nodes_by_id = _index_by_id(skill_nodes)
 	zone_aliases = {}
 	for z_var: Variant in zones:
 		if z_var is Dictionary:

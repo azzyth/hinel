@@ -24,6 +24,11 @@ var _eyelid_bottom: MeshInstance3D = null
 var _eye_pupil: MeshInstance3D = null
 var _steam_left: GPUParticles3D = null
 var _steam_right: GPUParticles3D = null
+var _filter_ring: MeshInstance3D = null
+var _filter_ring_mat: ShaderMaterial = null
+var _voting_crystals_pivot: Node3D = null
+var _momentum_gyro_pivot: Node3D = null
+var _backprop_halo_pivot: Node3D = null
 
 var _pulse_time: float = 0.0
 var _blink_timer: float = 2.6
@@ -227,6 +232,24 @@ func _build_character_meshes() -> void:
 	gauge_root.add_child(gauge_light)
 	torso.add_child(gauge_root)
 
+	# Faceted octagonal glowing teal filtration collar framing ChestPressureGauge (unlocked in Chapter 2)
+	_filter_ring_mat = ToonCharMaterials.make_toon_material(
+		Color(0.24, 0.90, 0.80), shadow_tint, teal_rim, 0.008, 0.0, null, Color(0.22, 0.96, 0.84), 1.75
+	)
+	_filter_ring = MeshInstance3D.new()
+	_filter_ring.name = "TealFilterRing"
+	var filter_torus: TorusMesh = TorusMesh.new()
+	filter_torus.inner_radius = 0.120
+	filter_torus.outer_radius = 0.148
+	filter_torus.rings = 8
+	filter_torus.ring_segments = 6
+	_filter_ring.mesh = filter_torus
+	_filter_ring.position = Vector3(0.0, 0.23, 0.252)
+	_filter_ring.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+	_filter_ring.material_override = _filter_ring_mat
+	_filter_ring.visible = false
+	torso.add_child(_filter_ring)
+
 	# --- 4. BEVELED DOME/BOX HEAD + EXPRESSIVE EYE LENS + DATA CARD SLOT ---
 	# Ringed iron piston neck
 	head.add_child(_cyl(0.068, 0.078, 0.085, Vector3(0.0, 0.035, 0.0), mat_iron, Vector3.ZERO, 8))
@@ -329,6 +352,61 @@ func _build_character_meshes() -> void:
 			_steam_right = steam
 		accessories.add_child(vent)
 
+	# --- 8. CHAPTER 3 UPGRADE: 3 ORBITING MINI VOTING CRYSTALS (hidden until ensemble_vote(3)) ---
+	_voting_crystals_pivot = Node3D.new()
+	_voting_crystals_pivot.name = "VotingCrystalsPivot"
+	_voting_crystals_pivot.position = Vector3(0.0, 0.56, 0.0)
+	_voting_crystals_pivot.visible = false
+	var crystal_cols: Array[Color] = [
+		Color(0.28, 0.96, 0.78),
+		Color(0.98, 0.84, 0.34),
+		Color(0.46, 0.92, 0.56),
+	]
+	for ci: int in 3:
+		var ang_c: float = float(ci) * (TAU / 3.0)
+		var cmat: ShaderMaterial = ToonCharMaterials.make_toon_material(
+			crystal_cols[ci], shadow_tint, teal_rim, 0.008, 0.0, null, crystal_cols[ci], 1.75
+		)
+		var c_mesh: MeshInstance3D = MeshInstance3D.new()
+		c_mesh.mesh = EnemyActor3D.make_octahedron_mesh(0.075)
+		c_mesh.position = Vector3(cos(ang_c) * 0.48, 0.05 + sin(float(ci) * 1.4) * 0.06, sin(ang_c) * 0.48)
+		c_mesh.material_override = cmat
+		_voting_crystals_pivot.add_child(c_mesh)
+	torso.add_child(_voting_crystals_pivot)
+
+	# --- 9. CHAPTER 4 UPGRADE: BRASS MOMENTUM GYRO-RING (behind boiler, unlocked via l2_anchor()) ---
+	_momentum_gyro_pivot = Node3D.new()
+	_momentum_gyro_pivot.name = "MomentumGyroPivot"
+	_momentum_gyro_pivot.position = Vector3(0.0, 0.28, -0.32)
+	_momentum_gyro_pivot.visible = false
+	var gm: MeshInstance3D = MeshInstance3D.new()
+	var gtm: TorusMesh = TorusMesh.new()
+	gtm.inner_radius = 0.28
+	gtm.outer_radius = 0.34
+	gm.mesh = gtm
+	gm.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+	gm.material_override = mat_brass_bright
+	_momentum_gyro_pivot.add_child(gm)
+	torso.add_child(_momentum_gyro_pivot)
+
+	# --- 10. CHAPTER 5 UPGRADE: GOLDEN BACKPROP SPINE HALO (unlocked via backprop_chain()) ---
+	_backprop_halo_pivot = Node3D.new()
+	_backprop_halo_pivot.name = "BackpropHaloPivot"
+	_backprop_halo_pivot.position = Vector3(0.0, 0.56, -0.36)
+	_backprop_halo_pivot.visible = false
+	var halo_gold: ShaderMaterial = ToonCharMaterials.make_toon_material(
+		Color(1.0, 0.82, 0.32), shadow_tint, warm_rim, 0.008, 0.0, null, Color(1.0, 0.78, 0.26), 1.9
+	)
+	var hm: MeshInstance3D = MeshInstance3D.new()
+	var htm: TorusMesh = TorusMesh.new()
+	htm.inner_radius = 0.44
+	htm.outer_radius = 0.49
+	hm.mesh = htm
+	hm.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+	hm.material_override = halo_gold
+	_backprop_halo_pivot.add_child(hm)
+	torso.add_child(_backprop_halo_pivot)
+
 	set_cortex_status(cortex_status)
 
 
@@ -357,6 +435,26 @@ func set_cortex_status(status: String) -> void:
 		_steam_left.speed_scale = steam_scale
 	if _steam_right != null:
 		_steam_right.speed_scale = steam_scale
+
+
+func set_filter_ring_unlocked(unlocked: bool) -> void:
+	if _filter_ring != null:
+		_filter_ring.visible = unlocked
+
+
+func set_voting_crystals_unlocked(unlocked: bool) -> void:
+	if _voting_crystals_pivot != null:
+		_voting_crystals_pivot.visible = unlocked
+
+
+func set_momentum_gyro_unlocked(unlocked: bool) -> void:
+	if _momentum_gyro_pivot != null:
+		_momentum_gyro_pivot.visible = unlocked
+
+
+func set_backprop_halo_unlocked(unlocked: bool) -> void:
+	if _backprop_halo_pivot != null:
+		_backprop_halo_pivot.visible = unlocked
 
 
 func trigger_eye_squint(duration: float = 0.35) -> void:
@@ -411,6 +509,16 @@ func _process(delta: float) -> void:
 
 	if _gauge_glass_mat != null:
 		_gauge_glass_mat.set_shader_parameter("emission_energy", base_energy)
+	if _filter_ring != null and _filter_ring.visible and _filter_ring_mat != null:
+		_filter_ring_mat.set_shader_parameter("emission_energy", 1.45 + pulse_val * 0.65)
+	if _voting_crystals_pivot != null and _voting_crystals_pivot.visible:
+		_voting_crystals_pivot.rotate_y(delta * 1.45)
+		_voting_crystals_pivot.position.y = 0.56 + sin(_pulse_time * 2.4) * 0.04
+	if _momentum_gyro_pivot != null and _momentum_gyro_pivot.visible:
+		_momentum_gyro_pivot.rotate_z(delta * 2.4)
+		_momentum_gyro_pivot.rotate_x(delta * 1.1)
+	if _backprop_halo_pivot != null and _backprop_halo_pivot.visible:
+		_backprop_halo_pivot.rotate_z(-delta * 0.9)
 	if _thruster_mat != null:
 		_thruster_mat.set_shader_parameter("emission_energy", 1.1 + pulse_val * 0.7)
 	if gauge_light != null:

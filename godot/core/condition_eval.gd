@@ -4,7 +4,7 @@ extends RefCounted
 ## Evaluates recursive story/world conditions against flags and inventory dictionaries.
 
 
-static func evaluate(condition: Dictionary, flags: Dictionary, inventory: Dictionary) -> bool:
+static func evaluate(condition: Dictionary, flags: Dictionary, inventory: Dictionary, unlocked_syntax: Array = []) -> bool:
 	if condition.is_empty():
 		return true
 
@@ -33,15 +33,19 @@ static func evaluate(condition: Dictionary, flags: Dictionary, inventory: Dictio
 			var owned: int = int(inventory.get(item_id, 0))
 			return owned >= needed
 
+		"hasSyntax", "has_syntax":
+			var syn_id: String = str(condition.get("syntaxId", condition.get("syntax_id", "")))
+			return not syn_id.is_empty() and unlocked_syntax.has(syn_id)
+
 		"not":
 			var sub: Dictionary = condition.get("condition", {})
-			return not evaluate(sub, flags, inventory)
+			return not evaluate(sub, flags, inventory, unlocked_syntax)
 
 		"all":
 			var list: Array = condition.get("conditions", [])
 			for entry: Variant in list:
 				if entry is Dictionary:
-					if not evaluate(entry as Dictionary, flags, inventory):
+					if not evaluate(entry as Dictionary, flags, inventory, unlocked_syntax):
 						return false
 				else:
 					return false
@@ -50,7 +54,7 @@ static func evaluate(condition: Dictionary, flags: Dictionary, inventory: Dictio
 		"any":
 			var list: Array = condition.get("conditions", [])
 			for entry: Variant in list:
-				if entry is Dictionary and evaluate(entry as Dictionary, flags, inventory):
+				if entry is Dictionary and evaluate(entry as Dictionary, flags, inventory, unlocked_syntax):
 					return true
 			return false
 

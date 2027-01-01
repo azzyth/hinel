@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BiomeAtmosphereProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/atmosphere/biome_atmosphere_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+zone_id = "jalur_abu_besi"
+preset_name = "alpine_to_forge"
+sky_top_color = Color(0.14, 0.14, 0.22, 1)
+sky_horizon_color = Color(0.56, 0.30, 0.24, 1)
+sky_ground_color = Color(0.12, 0.08, 0.08, 1)
+ambient_light_color = Color(0.36, 0.28, 0.28, 1)
+ambient_light_energy = 0.64
+sun_color = Color(0.98, 0.62, 0.42, 1)
+sun_energy = 0.96
+sun_rotation_deg = Vector3(-34, -38, 0)
+fog_enabled = true
+fog_light_color = Color(0.34, 0.22, 0.20, 1)
+fog_density = 0.018
+fog_aerial_perspective = 0.38
+volumetric_fog_density = 0.024
+volumetric_fog_albedo = Color(0.52, 0.38, 0.36, 1)
+volumetric_fog_emission = Color(0.08, 0.04, 0.03, 1)
+volumetric_fog_anisotropy = 0.50
+glow_intensity = 0.64
+glow_bloom = 0.26
+glow_hdr_threshold = 1.04
+adjustment_brightness = 0.98
+adjustment_contrast = 1.15
+adjustment_saturation = 1.12
+color_tint = Color(1.0, 0.92, 0.88, 1)
+wind_direction = Vector2(0.75, -0.45)
+wind_strength = 1.05
+wind_gust_frequency = 1.05
+wind_gust_amplitude = 0.38
+biome_wetness = 0.10
+god_ray_color = Color(1.0, 0.68, 0.44, 1)
+god_ray_opacity = 0.32
+god_ray_angle = Vector3(14, 0, -28)
+particle_preset_id = "alpine_to_forge"
+ambience_bus_track = "iron_forge"
+transition_tint = Color(0.18, 0.09, 0.08, 1)
+transition_style = "steam_curtain"

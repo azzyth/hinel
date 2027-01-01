@@ -183,6 +183,22 @@ func _ready() -> void:
 	add_child(conduit_ring)
 	add_interactable(Vector3(-6.8, 0.0, 6.4), "to-hutan-secret", "Root Conduit: Hutan Keputusan", "zone", "hutan_keputusan", {"kind": "flag", "key": "story.bab2.complete"}, "from_mental", 1.7, null, Vector3(-6.8, 1.4, 6.4))
 
+	# === BOB'S MEMORY ALTAR ("Aha!" return payoff with prune_depth() + ensemble_vote(3)) ===
+	var mem_altar: Node3D = BiomeVfx.build_kaanul_crystal_pillar(Vector3(-4.4, 0.0, 5.4), Color(0.92, 0.64, 0.28), 2.0)
+	add_child(mem_altar)
+	add_interactable(
+		Vector3(-4.4, 0.0, 6.2),
+		"bob-memory-altar",
+		"Sealed Watch Altar (Bob's Memory)",
+		"dialogue",
+		"mental-bob-memory",
+		{},
+		"default",
+		1.85,
+		mem_altar,
+		Vector3(-4.4, 2.15, 5.4)
+	)
+
 	# === DUAL-TIER GPU PARTICLES ===
 	# Drifting chalk glyphs rising from the abyss: 400 PC
 	var glyphs: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 1.5, 8.0), Color(0.92, 0.88, 1.0, 0.55), 400, Vector3(0.0, 0.22, 0.0), 0.05, 0.18, Vector2(0.22, 0.22), 8.0, true, true)

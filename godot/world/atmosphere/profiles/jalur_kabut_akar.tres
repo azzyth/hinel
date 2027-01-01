@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BiomeAtmosphereProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/atmosphere/biome_atmosphere_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+zone_id = "jalur_kabut_akar"
+preset_name = "salt_to_canopy"
+sky_top_color = Color(0.20, 0.48, 0.50, 1)
+sky_horizon_color = Color(0.56, 0.80, 0.68, 1)
+sky_ground_color = Color(0.11, 0.22, 0.20, 1)
+ambient_light_color = Color(0.18, 0.34, 0.30, 1)
+ambient_light_energy = 0.72
+sun_color = Color(0.98, 0.90, 0.68, 1)
+sun_energy = 1.05
+sun_rotation_deg = Vector3(-36, -42, 0)
+fog_enabled = true
+fog_light_color = Color(0.36, 0.62, 0.58, 1)
+fog_density = 0.014
+fog_aerial_perspective = 0.40
+volumetric_fog_density = 0.024
+volumetric_fog_albedo = Color(0.68, 0.86, 0.80, 1)
+volumetric_fog_emission = Color(0.05, 0.12, 0.11, 1)
+volumetric_fog_anisotropy = 0.55
+glow_intensity = 0.58
+glow_bloom = 0.22
+glow_hdr_threshold = 1.08
+adjustment_brightness = 1.02
+adjustment_contrast = 1.08
+adjustment_saturation = 1.14
+color_tint = Color(0.92, 0.99, 0.95, 1)
+wind_direction = Vector2(0.84, 0.48)
+wind_strength = 0.96
+wind_gust_frequency = 0.95
+wind_gust_amplitude = 0.36
+biome_wetness = 0.48
+god_ray_color = Color(0.76, 0.94, 0.82, 1)
+god_ray_opacity = 0.36
+god_ray_angle = Vector3(14, 0, -28)
+particle_preset_id = "coastal_mist_leaves"
+ambience_bus_track = "emerald_forest"
+transition_tint = Color(0.10, 0.24, 0.24, 1)
+transition_style = "leaf_gust"

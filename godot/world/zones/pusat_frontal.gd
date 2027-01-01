@@ -13,18 +13,21 @@ const RESONATOR_DEFS: Array = [
 		"name": "Memory I: Clean Splits",
 		"pos": Vector3(-5.8, 0.0, -3.2),
 		"lesson": "Synthesis I: honest train/validation splits and clean data anchor truth.",
+		"dialogue_id": "pusat-resonator-data",
 	},
 	{
 		"key": "puzzle.pusat.synth_model",
 		"name": "Memory II: Generalization",
 		"pos": Vector3(0.0, 0.0, 4.4),
 		"lesson": "Synthesis II: pruning, momentum, and L2 regularization defeat brittle memorization.",
+		"dialogue_id": "pusat-resonator-model",
 	},
 	{
 		"key": "puzzle.pusat.synth_ethics",
 		"name": "Memory III: Open Gradients",
 		"pos": Vector3(5.8, 0.0, -3.2),
 		"lesson": "Synthesis III: audited gradients and curiosity break the burnout spiral.",
+		"dialogue_id": "pusat-resonator-ethics",
 	},
 ]
 
@@ -37,6 +40,7 @@ var _lightning_arcs: Array[Node3D] = []
 var _lightning_flash: OmniLight3D = null
 var _resonators: Dictionary = {}
 var _arena_ring: MeshInstance3D = null
+var _negafront_effigy: Node3D = null
 var _t: float = 0.0
 var _flash_timer: float = 2.4
 
@@ -89,15 +93,15 @@ func _ready() -> void:
 	add_invisible_boundary(Vector3(-13.4, 1.2, 0.4), Vector3(0.5, 2.6, 10.0), "GuardW")
 	add_invisible_boundary(Vector3(11.1, 1.2, 0.0), Vector3(0.5, 2.6, 16.0), "GuardE")
 
-	# === RETURN RIFTS -> PUNCAK GRADIEN (NW) & BENTENG BESI (SW) ===
+	# === RETURN RIFTS -> JALUR CELAH FRONTAL (3-TIER APPROACH) ===
 	var puncak_pillar: Node3D = BiomeVfx.build_kaanul_crystal_pillar(Vector3(-12.6, 0.0, -2.6), Color(0.96, 0.78, 0.54), 2.5)
 	add_child(puncak_pillar)
 	add_interactable(
 		Vector3(-11.4, 0.0, -2.6),
 		"back-puncak",
-		"Alpine Rift: Puncak Gradien",
+		"Jalur Celah Frontal (Upper)",
 		"zone",
-		"puncak_gradien",
+		"jalur_celah_frontal",
 		{},
 		"from_pusat",
 		1.95,
@@ -110,9 +114,9 @@ func _ready() -> void:
 	add_interactable(
 		Vector3(-11.4, 0.0, 3.2),
 		"back-benteng",
-		"Forge Rift: Benteng Besi",
+		"Jalur Celah Frontal (Lower)",
 		"zone",
-		"benteng_besi",
+		"jalur_celah_frontal",
 		{},
 		"from_pusat",
 		1.95,
@@ -139,13 +143,43 @@ func _ready() -> void:
 	_arena_ring.material_override = ProceduralMaterials.circuit_ring(Color(0.247, 0.94, 0.80), -1.0, 2.4)
 	add_child(_arena_ring)
 
+	# === FINALE BOSS EFFIGY: THE GREAT FRONTAL (mc-negafront) ===
+	_negafront_effigy = Node3D.new()
+	_negafront_effigy.name = "McNegafrontEffigy"
+	_negafront_effigy.position = Vector3(2.8, 0.0, -0.4)
+	_negafront_effigy.rotation_degrees = Vector3(0.0, -86.0, 0.0)
+	add_child(_negafront_effigy)
+	var nf_orb: Node3D = Node3D.new()
+	nf_orb.position = Vector3(0.0, 2.1, 0.0)
+	_negafront_effigy.add_child(nf_orb)
+	EnemyActor3D.build_mc_negafront_visual(_negafront_effigy, nf_orb, 0.024)
+
+	add_interactable(
+		Vector3(2.6, 0.0, 0.2),
+		"boss-mc-negafront",
+		"Face The Great Frontal",
+		"dialogue",
+		"pusat-negafront-intro",
+		{
+			"kind": "all",
+			"conditions": [
+				{"kind": "flag", "key": "puzzle.pusat.synthesis_ready"},
+				{"kind": "not", "condition": {"kind": "flag", "key": "story.finale.boss-defeated"}},
+			],
+		},
+		"default",
+		2.4,
+		_negafront_effigy,
+		Vector3(2.8, 3.6, -0.4)
+	)
+
 	add_interactable(
 		Vector3(3.8, 0.0, 0.0),
 		"final-vortex-core",
-		"Harmonize Singularity Core",
+		"Listen to Harmonized Core",
 		"dialogue",
 		"pusat-final-vortex",
-		{"kind": "flag", "key": "puzzle.pusat.synthesis_ready"},
+		{"kind": "flag", "key": "story.finale.boss-defeated"},
 		"default",
 		2.3,
 		core_root,
@@ -159,6 +193,7 @@ func _ready() -> void:
 		var rname: String = str(rdef["name"])
 		var rpos: Vector3 = rdef["pos"] as Vector3
 		var rlesson: String = str(rdef["lesson"])
+		var rdlg: String = str(rdef.get("dialogue_id", ""))
 		var rpack: Dictionary = SingularityProps.build_synthesis_resonator(rpos, rkey.replace(".", "_"))
 		var rroot: Node3D = rpack["root"] as Node3D
 		add_child(rroot)
@@ -175,7 +210,7 @@ func _ready() -> void:
 			rpos + Vector3(0.0, 2.4, 0.0)
 		)
 		prop.triggered.connect(func(_p: InteractableProp) -> void:
-			_on_resonator_activated(rkey, rname, rlesson)
+			_on_resonator_activated(rkey, rname, rlesson, rdlg)
 		)
 		rpack["prop"] = prop
 		_resonators[rkey] = rpack
@@ -273,7 +308,7 @@ func _ready() -> void:
 	_sync_singularity_state()
 
 
-func _on_resonator_activated(flag_key: String, res_name: String, lesson_msg: String) -> void:
+func _on_resonator_activated(flag_key: String, res_name: String, lesson_msg: String, dialogue_id: String = "") -> void:
 	if not GameState:
 		return
 	if bool(GameState.get_flag(flag_key, false)):
@@ -289,6 +324,10 @@ func _on_resonator_activated(flag_key: String, res_name: String, lesson_msg: Str
 
 	GameState.emit_notice(lesson_msg)
 	_check_synthesis_complete()
+	if not dialogue_id.is_empty():
+		var dr: Node = get_node_or_null("/root/DialogueRunner")
+		if dr != null and dr.has_method("start"):
+			dr.call("start", dialogue_id)
 
 
 func _check_synthesis_complete() -> void:
@@ -337,9 +376,12 @@ func _sync_singularity_state() -> void:
 			prop.label = ("%s (Aligned)" % rname) if awake else ("Awaken " + rname)
 
 	var ready: bool = bool(GameState.get_flag("puzzle.pusat.synthesis_ready", false)) if GameState else false
+	var boss_done: bool = bool(GameState.get_flag("story.finale.boss-defeated", false)) if GameState else false
 	var fin: bool = bool(GameState.get_flag("story.finale.complete", false)) if GameState else false
 	if _arena_ring != null:
 		_arena_ring.visible = ready
+	if _negafront_effigy != null:
+		_negafront_effigy.visible = ready and not boss_done
 	var core_col: Color = Color(0.247, 0.94, 0.80) if fin else (Color(0.55, 0.86, 0.96) if ready else Color(0.92, 0.30, 1.0))
 	if _core_mat != null:
 		_core_mat.albedo_color = core_col
@@ -358,6 +400,8 @@ func _process(delta: float) -> void:
 		_inner_ring.rotate_y(delta * 0.55)
 	if _orbital_shards != null:
 		_orbital_shards.rotate_y(delta * 0.12)
+	if _negafront_effigy != null and _negafront_effigy.visible:
+		_negafront_effigy.position.y = sin(_t * 1.65) * 0.12
 	for rkey_var: Variant in _resonators.keys():
 		var rpack: Dictionary = _resonators[rkey_var] as Dictionary
 		var pivot: Node3D = rpack.get("pivot", null) as Node3D

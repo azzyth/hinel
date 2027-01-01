@@ -8,6 +8,7 @@ extends Node3D
 ## plus a stylized cel-shaded + vertex-boil hovering Negative Frontal shadow entity.
 
 @export var sprite_sheet_path: String = ""
+@export var npc_style: String = ""
 @export var coat_color: Color = Color(0.24, 0.2, 0.16)
 @export var accent_color: Color = Color(0.85, 0.68, 0.25)
 @export var has_negafront_shadow: bool = false
@@ -31,6 +32,18 @@ func _ready() -> void:
 		var bob_rig: RigBobSlayer = RigBobSlayer.new()
 		rig_slot.setup("bob_the_slayer", bob_rig, 0.0)
 		rig_slot.set_facing_yaw(0.28, true)
+	elif npc_style.to_lower() == "nora" or sprite_sheet_path.to_lower().find("nora") != -1:
+		var nora_rig: RigNoraTides = RigNoraTides.new()
+		rig_slot.setup("npc_nora_tides", nora_rig, 0.0)
+		rig_slot.set_facing_yaw(-0.22, true)
+	elif npc_style.to_lower() == "tala" or sprite_sheet_path.to_lower().find("tala") != -1:
+		var tala_rig: RigTalaBough = RigTalaBough.new()
+		rig_slot.setup("npc_tala_bough", tala_rig, 0.0)
+		rig_slot.set_facing_yaw(-0.28, true)
+	elif npc_style.to_lower() == "kaelen" or sprite_sheet_path.to_lower().find("kaelen") != -1:
+		var kael_rig: RigKaelenWarden = RigKaelenWarden.new()
+		rig_slot.setup("npc_kaelen_warden", kael_rig, 0.0)
+		rig_slot.set_facing_yaw(-0.24, true)
 	else:
 		var role: String = _infer_townsfolk_role()
 		var npc_rig: RigNpcTownsfolk = RigNpcTownsfolk.new()

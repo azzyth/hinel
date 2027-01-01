@@ -16,5 +16,59 @@
     "name": "early_stop()",
     "description": "Researched with Insight. Trims learning rate (-0.40 passive) and freezes weights at the validation peak when cast in Slow-Mo.",
     "effect": { "learningRateBonus": -0.4 }
+  },
+  {
+    "id": "syntax-impute-guard",
+    "name": "impute_guard()",
+    "description": "Won from Sludge-Mire. Guards against missing NaN cells and extreme outliers (+0.12 passive regularization); casts an imputation shield that clears outlier accuracy disruption.",
+    "effect": { "regularizationBonus": 0.12 }
+  },
+  {
+    "id": "syntax-fit-train-only",
+    "name": "fit_train_only()",
+    "description": "Won from The Leakage Illusionist. Enforces strict split hygiene (+0.15 regularization, -0.10 LR passive); exposes mirage accuracy, stops Backflow Surge, and unseals Authority split ciphers.",
+    "effect": { "regularizationBonus": 0.15, "learningRateBonus": -0.1 }
+  },
+  {
+    "id": "syntax-prune-depth",
+    "name": "prune_depth()",
+    "description": "Won from Briar-Judge. Caps runaway tree depth (+0.16 passive regularization, -0.08 LR); trims overgrown Infinite Branches and restores clarity during combat.",
+    "effect": { "regularizationBonus": 0.16, "learningRateBonus": -0.08 }
+  },
+  {
+    "id": "syntax-ensemble-vote",
+    "name": "ensemble_vote(3)",
+    "description": "Won from Splintered-Self. Aligns three orbiting crystal perspectives (+0.18 passive regularization, -0.12 LR); cancels high-variance conflict spikes during Canopy Vote.",
+    "effect": { "regularizationBonus": 0.18, "learningRateBonus": -0.12 }
+  },
+  {
+    "id": "syntax-momentum-step",
+    "name": "momentum_step()",
+    "description": "Won from Overshoot-Stag. Adds rolling inertia (+0.14 regularization, -0.18 LR passive); stabilizes ridge overshoot and pushes out of shallow local minima.",
+    "effect": { "regularizationBonus": 0.14, "learningRateBonus": -0.18 }
+  },
+  {
+    "id": "syntax-l2-anchor",
+    "name": "l2_anchor()",
+    "description": "Won from Vanishing-Gradient Wraith. Smooths razor-thin cliffs (+0.22 regularization passive); dispels Local Minimum stall and powers HINEL-0's Brass Momentum Gyro-Ring.",
+    "effect": { "regularizationBonus": 0.22 }
+  },
+  {
+    "id": "syntax-subgroup-audit",
+    "name": "subgroup_audit()",
+    "description": "Won from False-Positive Phantom. Audits Precision and Recall across affected groups (+0.16 regularization, -0.10 LR passive); exposes skewed bias flags.",
+    "effect": { "regularizationBonus": 0.16, "learningRateBonus": -0.1 }
+  },
+  {
+    "id": "syntax-backprop-chain",
+    "name": "backprop_chain()",
+    "description": "Won from Furnace Warden. Sends error signals cleanly backward through deep layers (+0.20 regularization, -0.12 LR passive); shatters vanishing-gradient shields.",
+    "effect": { "regularizationBonus": 0.2, "learningRateBonus": -0.12 }
+  },
+  {
+    "id": "syntax-generalize-grace",
+    "name": "generalize_grace()",
+    "description": "Finale synthesis fragment. Releases burnout pressure (+0.24 regularization, -0.14 LR passive); clears every combat penalty and answers The Great Frontal with acceptance.",
+    "effect": { "regularizationBonus": 0.24, "learningRateBonus": -0.14 }
   }
 ]

@@ -62,7 +62,8 @@ static func apply_victory_rewards(state: Dictionary, enemy: Dictionary, already_
 			player["flags"] = flags
 			logs.append("Story record updated: %s" % fkey)
 
-	var codex_unlocks: Array = rewards.get("codexUnlocks", rewards.get("codex_unlocks", []))
+	var raw_codex: Variant = rewards.get("codexUnlocks", rewards.get("codex_unlocks", []))
+	var codex_unlocks: Array = raw_codex as Array if raw_codex is Array else []
 	var unlocked_codex: Array = next.get("unlocked_codex", [])
 	for cid_var: Variant in codex_unlocks:
 		var cid: String = str(cid_var)

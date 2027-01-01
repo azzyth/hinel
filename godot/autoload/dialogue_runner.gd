@@ -127,6 +127,11 @@ func _apply_action(act: Dictionary) -> bool:
 			var amt: int = int(act.get("amount", 0))
 			GameState.add_scrap(amt)
 			GameState.emit_notice("Received +%d Scrap." % amt)
+		"add-insight":
+			var insight_amt: int = int(act.get("amount", 0))
+			GameState.player["insight"] = int(GameState.player.get("insight", 0)) + insight_amt
+			GameState.emit_notice("Received +%d Insight." % insight_amt)
+			GameState.state_changed.emit()
 		"heal-robot":
 			GameState.heal_robot_percent(0.5)
 			GameState.emit_notice("HINEL-0 chassis restored by 50%% HP.")
@@ -153,3 +158,4 @@ func _end_dialogue() -> void:
 	active_node_id = ""
 	if not finished_id.is_empty():
 		dialogue_ended.emit(finished_id)
+		GameState.on_dialogue_ended(finished_id)

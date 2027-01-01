@@ -10,9 +10,11 @@ var ui_layer: CanvasLayer = null
 var touch_ui: TouchControlsUI = null
 var title_ui: TitleScreenUI = null
 var hud_ui: HudOverlayUI = null
+var banter_ui: BanterOverlayUI = null
 var dialogue_ui: DialogueBoxUI = null
 var workbench_ui: CortexWorkbenchUI = null
 var codex_ui: CodexNotebookUI = null
+var skill_tree_ui: SkillTreeUI = null
 var world_map_ui: WorldMapUI = null
 var shop_ui: ShopMenuUI = null
 var gallery_ui: GalleryScreenUI = null
@@ -40,6 +42,10 @@ func _ready() -> void:
 	hud_ui.visible = false
 	ui_layer.add_child(hud_ui)
 
+	banter_ui = BanterOverlayUI.new()
+	banter_ui.set_blocked_callback(_is_banter_blocked)
+	ui_layer.add_child(banter_ui)
+
 	dialogue_ui = DialogueBoxUI.new()
 	ui_layer.add_child(dialogue_ui)
 
@@ -48,6 +54,9 @@ func _ready() -> void:
 
 	codex_ui = CodexNotebookUI.new()
 	ui_layer.add_child(codex_ui)
+
+	skill_tree_ui = SkillTreeUI.new()
+	ui_layer.add_child(skill_tree_ui)
 
 	world_map_ui = WorldMapUI.new()
 	ui_layer.add_child(world_map_ui)
@@ -89,6 +98,7 @@ func _ready() -> void:
 
 	# Wire HUD & Modal overlays
 	hud_ui.world_map_clicked.connect(func() -> void: _toggle_world_map())
+	hud_ui.skill_tree_clicked.connect(func() -> void: _toggle_skill_tree())
 	hud_ui.notebook_clicked.connect(func() -> void: _open_codex())
 	hud_ui.backlog_clicked.connect(func() -> void: dialogue_ui.toggle_backlog())
 	hud_ui.gallery_clicked.connect(func() -> void: gallery_ui.open_gallery())
@@ -111,6 +121,7 @@ func _ready() -> void:
 	workbench_ui.closed.connect(_on_workbench_closed)
 	workbench_ui.analyze_requested.connect(arena.perform_analyze)
 	codex_ui.closed.connect(_refresh_input_lock)
+	skill_tree_ui.closed.connect(_refresh_input_lock)
 	world_map_ui.closed.connect(_refresh_input_lock)
 	shop_ui.closed.connect(_refresh_input_lock)
 	gallery_ui.closed.connect(func() -> void:
@@ -121,6 +132,7 @@ func _ready() -> void:
 	GameState.workbench_requested.connect(_on_sandbox_workbench)
 	GameState.shop_requested.connect(_open_shop)
 	GameState.codex_requested.connect(_open_codex)
+	GameState.skill_tree_requested.connect(_toggle_skill_tree)
 	GameState.battle_requested.connect(func(_eid: String) -> void:
 		hud_ui.set_prompt("")
 		_refresh_input_lock()
@@ -158,6 +170,7 @@ func _return_to_title() -> void:
 	TimeController.reset_time()
 	workbench_ui.visible = false
 	codex_ui.visible = false
+	skill_tree_ui.visible = false
 	world_map_ui.visible = false
 	shop_ui.visible = false
 	gallery_ui.visible = false
@@ -201,9 +214,36 @@ func _toggle_world_map() -> void:
 	_refresh_input_lock()
 
 
+func _toggle_skill_tree() -> void:
+	if title_ui.visible:
+		return
+	if skill_tree_ui.visible:
+		skill_tree_ui.close_tree()
+	else:
+		skill_tree_ui.open_tree()
+	_refresh_input_lock()
+
+
 func _open_shop() -> void:
 	shop_ui.open_shop()
 	_refresh_input_lock()
+
+
+func _is_banter_blocked() -> bool:
+	return (
+		title_ui.visible
+		or DialogueRunner.is_active()
+		or dialogue_ui.is_backlog_open()
+		or GameState.in_battle
+		or workbench_ui.visible
+		or codex_ui.visible
+		or skill_tree_ui.visible
+		or world_map_ui.visible
+		or shop_ui.visible
+		or gallery_ui.visible
+		or sync_ui.visible
+		or hud_ui.is_pause_open()
+	)
 
 
 func _refresh_input_lock() -> void:
@@ -213,6 +253,7 @@ func _refresh_input_lock() -> void:
 		or dialogue_ui.is_backlog_open()
 		or workbench_ui.visible
 		or codex_ui.visible
+		or skill_tree_ui.visible
 		or world_map_ui.visible
 		or shop_ui.visible
 		or gallery_ui.visible
@@ -222,16 +263,22 @@ func _refresh_input_lock() -> void:
 	world.set_world_input_locked(blocked)
 	if touch_ui != null:
 		touch_ui.set_gameplay_active(not blocked)
+	if banter_ui != null:
+		banter_ui.sync_visibility()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if title_ui.visible:
 		return
-	if event.is_action_pressed("open_world_map") and not workbench_ui.visible and not shop_ui.visible and not codex_ui.visible and not DialogueRunner.is_active():
+	if event.is_action_pressed("open_world_map") and not workbench_ui.visible and not shop_ui.visible and not codex_ui.visible and not skill_tree_ui.visible and not DialogueRunner.is_active():
 		get_viewport().set_input_as_handled()
 		_toggle_world_map()
 		return
-	if event.is_action_pressed("open_notebook") and not workbench_ui.visible and not shop_ui.visible and not world_map_ui.visible:
+	if event.is_action_pressed("open_skill_tree") and not workbench_ui.visible and not shop_ui.visible and not codex_ui.visible and not world_map_ui.visible and not DialogueRunner.is_active():
+		get_viewport().set_input_as_handled()
+		_toggle_skill_tree()
+		return
+	if event.is_action_pressed("open_notebook") and not workbench_ui.visible and not shop_ui.visible and not world_map_ui.visible and not skill_tree_ui.visible:
 		get_viewport().set_input_as_handled()
 		if codex_ui.visible:
 			codex_ui.close_notebook()
@@ -248,7 +295,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			world_map_ui.close_map()
 			return
-		if not DialogueRunner.is_active() and not workbench_ui.visible and not codex_ui.visible and not shop_ui.visible and not gallery_ui.visible and not sync_ui.visible and not dialogue_ui.is_backlog_open():
+		if not DialogueRunner.is_active() and not workbench_ui.visible and not codex_ui.visible and not skill_tree_ui.visible and not shop_ui.visible and not gallery_ui.visible and not sync_ui.visible and not dialogue_ui.is_backlog_open():
 			get_viewport().set_input_as_handled()
 			hud_ui.toggle_pause_menu()
 			_refresh_input_lock()

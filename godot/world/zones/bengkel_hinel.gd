@@ -80,6 +80,7 @@ func _ready() -> void:
 	cb.position = Vector3(0.0, 2.35, -4.72)
 	add_child(cb)
 	add_interactable(Vector3(0.0, 0.0, -3.55), "curriculum-board", "Curriculum Map", "dialogue", "curriculum-bab1", {}, "default", 1.85, cb, Vector3(0.0, 3.15, -4.55))
+	add_interactable(Vector3(0.0, 0.0, -2.55), "epilogue-reflect", "Reflect on the Journey", "dialogue", "pusat-epilogue-return", {"kind": "flag", "key": "story.finale.complete"}, "default", 1.85, cb, Vector3(0.0, 3.65, -4.55))
 
 	# 3. Calibration Bay (center-east) — octagonal tiered brass/iron platform, rotating teal circuit ring, 2 arched patch cables
 	var bay: Node3D = SteampunkProps.build_calibration_bay()

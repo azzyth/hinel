@@ -12,8 +12,11 @@ const CHARACTER_ORDER: Array[String] = [
 	"bob-the-slayer",
 	"shopkeeper-marta",
 	"citizen-burnout",
+	"npc-nora-tides",
 	"negafront-syntax",
 	"negafront-shifter",
+	"negafront-sludge-mire",
+	"negafront-leakage-illusionist",
 ]
 
 var _char_list: VBoxContainer = null
@@ -193,7 +196,7 @@ func _select_character(cid: String) -> void:
 	var cdef: Dictionary = GameState.db.characters_by_id.get(cid, {})
 	_name_lbl.text = str(cdef.get("name", cid))
 	var role_raw: String = str(cdef.get("role", "npc"))
-	var role_text: String = "Protagonist" if role_raw == "mc" else ("Automaton companion" if role_raw == "automaton" else ("Negative Frontal" if role_raw == "boss" else "Brass District resident"))
+	var role_text: String = "Protagonist" if role_raw == "mc" else ("Automaton companion" if role_raw == "automaton" else ("Negative Frontal" if role_raw == "boss" else ("Pelabuhan Data dockmaster" if cid == "npc-nora-tides" else "Brass District resident")))
 	_role_lbl.text = role_text
 	_bio_lbl.text = str(cdef.get("bio", ""))
 	_portrait.set_character(cid, _selected_expr, _talk_toggle.button_pressed)
