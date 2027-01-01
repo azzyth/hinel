@@ -635,7 +635,7 @@
     "map_pos": [0.1, 0.185],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-pip"],
     "enemies": [],
     "portals": [
       {
@@ -651,7 +651,12 @@
       "landmark": "garden",
       "gate_pos": [-3.2, 0.0, 3.4],
       "lore_id": "lore-bengkel-taman-atap",
-      "lore_label": "Seedling Ledger"
+      "lore_label": "Seedling Ledger",
+      "npc": {
+        "id": "npc-pip",
+        "pos": [-4.0, 0.0, -1.2],
+        "dialogue": "npc-pip-talk"
+      }
     }
   },
   {
@@ -674,7 +679,7 @@
     "map_pos": [0.19, 0.185],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-dorran"],
     "enemies": [],
     "portals": [
       {
@@ -690,7 +695,12 @@
       "landmark": "waterwheel",
       "gate_pos": [2.8, 0.0, 3.4],
       "lore_id": "lore-bengkel-kanal-belakang",
-      "lore_label": "Wheel Maintenance Plate"
+      "lore_label": "Wheel Maintenance Plate",
+      "npc": {
+        "id": "npc-dorran",
+        "pos": [-6.5, 0.0, -3.0],
+        "dialogue": "npc-dorran-talk"
+      }
     }
   },
   {
@@ -713,7 +723,7 @@
     "map_pos": [0.285, 0.25],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-lumi"],
     "enemies": [],
     "portals": [
       {
@@ -729,7 +739,12 @@
       "landmark": "stalls",
       "gate_pos": [-2.2, 0.0, -5.3],
       "lore_id": "lore-distrik-pasar-lentera",
-      "lore_label": "Price Board"
+      "lore_label": "Price Board",
+      "npc": {
+        "id": "npc-lumi",
+        "pos": [-5.5, 0.0, -3.2],
+        "dialogue": "npc-lumi-talk"
+      }
     }
   },
   {
@@ -752,7 +767,7 @@
     "map_pos": [0.375, 0.25],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-quill"],
     "enemies": [],
     "portals": [
       {
@@ -768,7 +783,12 @@
       "landmark": "clocktower",
       "gate_pos": [9.8, 0.0, -5.3],
       "lore_id": "lore-distrik-menara-jam",
-      "lore_label": "Clockkeeper Note"
+      "lore_label": "Clockkeeper Note",
+      "npc": {
+        "id": "npc-quill",
+        "pos": [-4.5, 0.0, -1.0],
+        "dialogue": "npc-quill-talk"
+      }
     }
   },
   {
@@ -791,7 +811,7 @@
     "map_pos": [0.455, 0.44],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-sera"],
     "enemies": [],
     "portals": [
       {
@@ -807,7 +827,12 @@
       "landmark": "shards",
       "gate_pos": [-7.2, 0.0, -5.3],
       "lore_id": "lore-mental-taman-gema",
-      "lore_label": "Echoing Stone"
+      "lore_label": "Echoing Stone",
+      "npc": {
+        "id": "npc-sera",
+        "pos": [1.5, 0.0, 1.8],
+        "dialogue": "npc-sera-talk"
+      }
     }
   },
   {
@@ -869,7 +894,7 @@
     "map_pos": [0.225, 0.63],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-isolde"],
     "enemies": [],
     "portals": [
       {
@@ -885,7 +910,12 @@
       "landmark": "lighthouse",
       "gate_pos": [12.5, 0.0, -4.0],
       "lore_id": "lore-pelabuhan-mercusuar",
-      "lore_label": "Keeper Logbook"
+      "lore_label": "Keeper Logbook",
+      "npc": {
+        "id": "npc-isolde",
+        "pos": [-7.0, 0.0, -1.5],
+        "dialogue": "npc-isolde-talk"
+      }
     }
   },
   {
@@ -908,7 +938,7 @@
     "map_pos": [0.315, 0.63],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-benny"],
     "enemies": [],
     "portals": [
       {
@@ -924,7 +954,12 @@
       "landmark": "mangrove",
       "gate_pos": [-10.5, 0.0, -4.0],
       "lore_id": "lore-pelabuhan-rawa-bakau",
-      "lore_label": "Tide Gauge"
+      "lore_label": "Tide Gauge",
+      "npc": {
+        "id": "npc-benny",
+        "pos": [1.0, 0.0, 1.6],
+        "dialogue": "npc-benny-talk"
+      }
     }
   },
   {
@@ -947,7 +982,7 @@
     "map_pos": [0.545, 0.72],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-mira"],
     "enemies": [],
     "portals": [
       {
@@ -963,7 +998,12 @@
       "landmark": "waterwheel",
       "gate_pos": [-11.0, 0.0, -5.2],
       "lore_id": "lore-hutan-danau-teratai",
-      "lore_label": "Lily Marker"
+      "lore_label": "Lily Marker",
+      "npc": {
+        "id": "npc-mira",
+        "pos": [1.0, 0.0, 1.6],
+        "dialogue": "npc-mira-talk"
+      }
     }
   },
   {
@@ -986,7 +1026,7 @@
     "map_pos": [0.635, 0.72],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-grum"],
     "enemies": [],
     "portals": [
       {
@@ -1002,7 +1042,12 @@
       "landmark": "roots",
       "gate_pos": [9.0, 0.0, -5.3],
       "lore_id": "lore-hutan-rongga-akar",
-      "lore_label": "Carved Root"
+      "lore_label": "Carved Root",
+      "npc": {
+        "id": "npc-grum",
+        "pos": [-4.5, 0.0, -1.0],
+        "dialogue": "npc-grum-talk"
+      }
     }
   },
   {
@@ -1064,7 +1109,7 @@
     "map_pos": [0.72, 0.23],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-zephy"],
     "enemies": [],
     "portals": [
       {
@@ -1080,7 +1125,12 @@
       "landmark": "windmill",
       "gate_pos": [8.0, 0.0, -5.3],
       "lore_id": "lore-puncak-teras-awan",
-      "lore_label": "Wind Vane Plate"
+      "lore_label": "Wind Vane Plate",
+      "npc": {
+        "id": "npc-zephy",
+        "pos": [-8.0, 0.0, -1.6],
+        "dialogue": "npc-zephy-talk"
+      }
     }
   },
   {
@@ -1103,7 +1153,7 @@
     "map_pos": [0.79, 0.55],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-rosa"],
     "enemies": [],
     "portals": [
       {
@@ -1119,7 +1169,12 @@
       "landmark": "gears",
       "gate_pos": [-5.0, 0.0, -5.3],
       "lore_id": "lore-benteng-tambang-bara",
-      "lore_label": "Signal Relay"
+      "lore_label": "Signal Relay",
+      "npc": {
+        "id": "npc-rosa",
+        "pos": [-6.5, 0.0, -3.0],
+        "dialogue": "npc-rosa-talk"
+      }
     }
   },
   {
@@ -1220,7 +1275,7 @@
     "map_pos": [0.9, 0.17],
     "default_spawn": "default",
     "spawns": ["default"],
-    "npcs": [],
+    "npcs": ["npc-astra"],
     "enemies": [],
     "portals": [
       {
@@ -1236,7 +1291,12 @@
       "landmark": "shards",
       "gate_pos": [8.2, 0.0, -5.3],
       "lore_id": "lore-pusat-tangga-bintang",
-      "lore_label": "Star Step"
+      "lore_label": "Star Step",
+      "npc": {
+        "id": "npc-astra",
+        "pos": [-7.5, 0.0, -1.4],
+        "dialogue": "npc-astra-talk"
+      }
     }
   }
 ]

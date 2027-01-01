@@ -1,7 +1,7 @@
 class_name ZoneSubArea
 extends ZoneBase
 
-## Data-driven sub-map. zones.json supplies the layout, landmark, theme and lore point,
+## Data-driven sub-map. zones.json supplies the layout, landmark, theme, lore point and resident,
 ## so adding another side area needs no new script. The owner sets "zone_meta" before add_child.
 
 const WATER_Y: float = -2.4
@@ -60,6 +60,7 @@ func _ready() -> void:
 	_build_lanterns()
 	_build_landmark(str(sub.get("landmark", "garden")))
 	_build_lore(lore_pos, str(sub.get("lore_id", "")), str(sub.get("lore_label", "Inspect")))
+	_build_resident(sub.get("npc", {}) as Dictionary)
 	_build_exit()
 
 
@@ -504,6 +505,22 @@ func _build_lore(pos: Vector3, lore_id: String, label: String) -> void:
 	_mesh(slab, Vector3(0.0, 0.95, 0.0), ProceduralMaterials.brushed_brass(), stand, Vector3(-14.0, 0.0, 0.0))
 	_mesh(_sphere(0.14), Vector3(0.0, 1.62, 0.0), _flat(Color("#6CF6FF"), 2.2), stand)
 	add_interactable(pos, lore_id, label, "dialogue", lore_id, {}, "default", 1.85, stand)
+
+
+func _build_resident(data: Dictionary) -> void:
+	var cid: String = str(data.get("id", ""))
+	var at: Array = data.get("pos", []) as Array
+	if cid.is_empty() or at.size() != 3:
+		return
+	var pos: Vector3 = Vector3(float(at[0]), float(at[1]), float(at[2]))
+	var npc: NpcBillboard = NpcBillboard.new()
+	npc.name = "Resident"
+	npc.character_id = cid
+	npc.position = pos
+	add_child(npc)
+	var cdef: Dictionary = GameState.db.characters_by_id.get(cid, {})
+	add_interactable(pos + Vector3(0.0, 0.0, 0.9), cid, str(cdef.get("name", cid)), "dialogue",
+		str(data.get("dialogue", "")), {}, "default", 1.7, npc, pos + Vector3(0.0, 2.45, 0.0))
 
 
 func _build_exit() -> void:

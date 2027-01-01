@@ -1,14 +1,14 @@
 class_name CompanionHinel0
 extends Node3D
 
-## HINEL-0 stylized 3D steampunk automaton companion.
+## HINEL-0 steampunk automaton companion (skinned PBR model).
 ## Smoothly follows Hinel Danka in exploration, syncs live Cortex status to its
 ## chest pressure gauge & eye lens, and fires accuracy-scaled Cortex bolts & shields in battle.
 
 var visual_slot: VisualRigSlot = null
 var follow_target: Node3D = null
 
-var _rig: RigHinel0 = null
+var _rig: RigModelHinel0 = null
 var _shield_mesh: MeshInstance3D = null
 var _bob_time: float = 0.0
 var _shield_active: bool = false
@@ -20,8 +20,8 @@ func _ready() -> void:
 	visual_slot = VisualRigSlot.new()
 	visual_slot.name = "VisualRigSlot"
 	add_child(visual_slot)
-	_rig = RigHinel0.new()
-	visual_slot.setup("hinel_0", _rig)
+	_rig = RigModelHinel0.new()
+	visual_slot.setup("", _rig)
 	if visual_slot.active_rig != _rig:
 		_rig = null
 

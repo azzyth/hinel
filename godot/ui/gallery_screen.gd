@@ -1,8 +1,8 @@
 class_name GalleryScreenUI
 extends Control
 
-## Interactive 3D Character & Expression Gallery showcasing all 7 speakers with
-## their 3D-baked animated portrait sheets, 6 selectable expressions, and Idle/Talking preview.
+## Interactive Character & Expression Gallery showcasing the 20 modelled characters
+## and four Negative Frontals with their animated portrait sheets, 6 selectable expressions, and Idle/Talking preview.
 
 signal closed
 
@@ -13,6 +13,20 @@ const CHARACTER_ORDER: Array[String] = [
 	"shopkeeper-marta",
 	"citizen-burnout",
 	"npc-nora-tides",
+	"npc-tala-bough",
+	"npc-kaelen-warden",
+	"npc-pip",
+	"npc-dorran",
+	"npc-lumi",
+	"npc-quill",
+	"npc-sera",
+	"npc-isolde",
+	"npc-benny",
+	"npc-mira",
+	"npc-grum",
+	"npc-zephy",
+	"npc-rosa",
+	"npc-astra",
 	"negafront-syntax",
 	"negafront-shifter",
 	"negafront-sludge-mire",
@@ -196,7 +210,7 @@ func _select_character(cid: String) -> void:
 	var cdef: Dictionary = GameState.db.characters_by_id.get(cid, {})
 	_name_lbl.text = str(cdef.get("name", cid))
 	var role_raw: String = str(cdef.get("role", "npc"))
-	var role_text: String = "Protagonist" if role_raw == "mc" else ("Automaton companion" if role_raw == "automaton" else ("Negative Frontal" if role_raw == "boss" else ("Pelabuhan Data dockmaster" if cid == "npc-nora-tides" else "Brass District resident")))
+	var role_text: String = str(cdef.get("title", "Negative Frontal" if role_raw == "boss" else "Resident"))
 	_role_lbl.text = role_text
 	_bio_lbl.text = str(cdef.get("bio", ""))
 	_portrait.set_character(cid, _selected_expr, _talk_toggle.button_pressed)

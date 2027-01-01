@@ -162,8 +162,8 @@ func _run() -> void:
 	_check(bool(GameState.get_flag("story.bab2.arrival-seen", false)), "story.bab2.arrival-seen set")
 	_check(GameState.unlocked_codex.has("data-cleaning"), "pelabuhan-arrival unlocks data-cleaning Codex")
 
-	# Beat 2: Nora 3D rig + choice branches + Cortex Link BanterOverlayUI
-	_check(harbor._nora_npc != null and harbor._nora_npc.rig_slot != null and harbor._nora_npc.rig_slot.active_rig is RigNoraTides, "RigNoraTides mounted in Pelabuhan Data")
+	# Beat 2: Nora 3D model + choice branches + Cortex Link BanterOverlayUI
+	_check(harbor._nora_npc != null and harbor._nora_npc.rig_slot != null and harbor._nora_npc.rig_slot.active_rig is RigModel and (harbor._nora_npc.rig_slot.active_rig as RigModel).character_id == "npc-nora-tides", "Nora 3D model mounted in Pelabuhan Data")
 	GameState.notify_zone_entered("pelabuhan_data")
 	await get_tree().process_frame
 	_check(banter_ui.is_banter_visible() and GameState.cortex_link.active_banter_id == "banter-pelabuhan-mist", "BanterOverlayUI displays banter-pelabuhan-mist")
@@ -296,7 +296,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	_check(bool(GameState.get_flag("story.bab2.nora-joined", false)), "pelabuhan-leakage-defeat sets story.bab2.nora-joined")
 	_check(bool(GameState.get_flag("story.bab2.complete", false)), "pelabuhan-leakage-defeat sets story.bab2.complete")
-	_check(world.companion != null and world.companion._rig != null and world.companion._rig._filter_ring.visible, "HINEL-0 chest Teal Filter Ring visible after Chapter 2 boss")
+	_check(world.companion != null and world.companion._rig != null and world.companion._rig.is_part_visible("FilterRing"), "HINEL-0 chest Teal Filter Ring visible after Chapter 2 boss")
 	GameState.cortex_link.dismiss()
 	GameState.set_flag("puzzle.pelabuhan.leakage_fixed", true)
 	_check(dais_prop != null and GameState.eval_condition(dais_prop.condition), "pier-audit-dais unlocks after story.bab2.leakage-defeated")
@@ -560,6 +560,17 @@ func _run() -> void:
 			await get_tree().physics_frame
 		_check(world.current_zone.zone_id == sub_id, "Loaded sub-map %s" % sub_id)
 		_check(world.player.global_position.y > -0.2, "%s spawn stands on solid ground" % sub_id)
+		var resident: Dictionary = (sub_z.get("sub", {}) as Dictionary).get("npc", {})
+		if not resident.is_empty():
+			var rid: String = str(resident.get("id", ""))
+			var npc: NpcBillboard = world.current_zone.get_node_or_null("Resident") as NpcBillboard
+			var rig: RigModel = (npc.rig_slot.active_rig as RigModel) if npc != null else null
+			_check(rig != null and rig.character_id == rid and rig.skeleton != null, "%s lives in %s" % [rid, sub_id])
+			_check(DialogueRunner.start_dialogue(str(resident.get("dialogue", ""))), "%s can be talked to" % rid)
+			for i: int in 12:
+				if DialogueRunner.is_active():
+					DialogueRunner.advance()
+			_check(not DialogueRunner.is_active(), "%s conversation finishes" % rid)
 		var back: InteractableProp = _find_portal(world.current_zone, parent_id)
 		_check(back != null and back.spawn_tag == "from_" + sub_id, "%s has a way back" % sub_id)
 		GameState.zone_requested.emit(parent_id, "from_" + sub_id)

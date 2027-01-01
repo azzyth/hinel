@@ -353,7 +353,7 @@ func test_content_validation() -> bool:
 	for e: String in errs:
 		push_error("ContentValidator: %s" % e)
 	assert_eq(errs.size(), 0, "all English Chapter 1 content valid")
-	# Verify all 7 characters point to baked 3D animated portrait sheets (zero 8-bit portrait photos)
+	# Every character points to an animated portrait sheet (zero 8-bit portrait photos)
 	var db: ContentDB = ContentDB.new()
 	db.load_all()
 	for c_var: Variant in db.characters:
@@ -361,6 +361,19 @@ func test_content_validation() -> bool:
 		var p: String = str(c.get("portrait", ""))
 		assert_true(p.begins_with("res://assets/portraits_3d/"), "character '%s' uses 3D-baked portrait sheet" % str(c.get("id", "")))
 		assert_true(FileAccess.file_exists(p), "3D portrait sheet exists for '%s'" % str(c.get("id", "")))
+	# The 20 modelled characters (Hinel included) ship a skinned low-poly model and its portrait sheet
+	var manifest: Dictionary = RigModel.manifest()
+	assert_eq(manifest.size(), 20, "20 character models including Hinel")
+	for cid: String in manifest:
+		var entry: Dictionary = manifest[cid]
+		assert_true(RigModel.has_model(cid), "'%s' model is imported" % cid)
+		assert_true(int(entry.get("tris", 0)) > 2000 and int(entry.get("tris", 0)) <= 12000, "'%s' stays inside the low-poly budget" % cid)
+		assert_eq(int(entry.get("open_solid_edges", -1)), 0, "'%s' solid parts are watertight" % cid)
+		for slot: String in ["albedo", "normal", "orm", "mask"]:
+			assert_true(ResourceLoader.exists("res://assets/characters3d/%s_%s.png" % [cid, slot]), "'%s' has its %s map" % [cid, slot])
+		assert_true(db.characters_by_id.has(cid), "'%s' has a character entry" % cid)
+		var face: Texture2D = load(str((db.characters_by_id.get(cid, {}) as Dictionary).get("portrait", ""))) as Texture2D
+		assert_true(face != null and face.get_width() == 1536 and face.get_height() == 1536, "'%s' portrait sheet is 6x6" % cid)
 	return true
 
 

@@ -6,7 +6,8 @@
     "portrait": "res://assets/portraits_3d/mc_sheet.png",
     "sprite": "",
     "sheet": "",
-    "bio": "A young brass-district mechanic who built HINEL-0 from spare shop parts. He wants to know how a machine learns to handle unfamiliar problems. Friends rely on his steady nerve, though he still worries about getting stuck in his own head."
+    "bio": "A young brass-district mechanic who built HINEL-0 from spare shop parts. He wants to know how a machine learns to handle unfamiliar problems. Friends rely on his steady nerve, though he still worries about getting stuck in his own head.",
+    "title": "Protagonist"
   },
   {
     "id": "automaton",
@@ -15,7 +16,8 @@
     "portrait": "res://assets/portraits_3d/automaton_sheet.png",
     "sprite": "",
     "sheet": "",
-    "bio": "Hinel's first automaton, named after the Highly Integrated Neural Explicit Life project. Built from boiler brass, steam valves, and patch cables, it fights only as well as the model running inside its cortex."
+    "bio": "Hinel's first automaton, named after the Highly Integrated Neural Explicit Life project. Built from boiler brass, steam valves, and patch cables, it fights only as well as the model running inside its cortex.",
+    "title": "Automaton companion"
   },
   {
     "id": "bob-the-slayer",
@@ -24,7 +26,8 @@
     "portrait": "res://assets/portraits_3d/bob-the-slayer_sheet.png",
     "sprite": "",
     "sheet": "",
-    "bio": "An old friend of Hinel who still patrols the Brass District on his own. Blunt in conversation, dangerous in an alley fight, and hopeless around steam tools. His violet eye spots the Negative Frontals trailing exhausted citizens."
+    "bio": "An old friend of Hinel who still patrols the Brass District on his own. Blunt in conversation, dangerous in an alley fight, and hopeless around steam tools. His violet eye spots the Negative Frontals trailing exhausted citizens.",
+    "title": "Brass District slayer"
   },
   {
     "id": "shopkeeper-marta",
@@ -33,7 +36,8 @@
     "portrait": "res://assets/portraits_3d/shopkeeper-marta_sheet.png",
     "sprite": "",
     "sheet": "",
-    "bio": "A parts dealer in the Brass District who sells repair kits and compute cells out of a covered cart. She keeps track of every rumor the city watch would rather bury."
+    "bio": "A parts dealer in the Brass District who sells repair kits and compute cells out of a covered cart. She keeps track of every rumor the city watch would rather bury.",
+    "title": "Brass District parts dealer"
   },
   {
     "id": "citizen-burnout",
@@ -42,7 +46,8 @@
     "portrait": "res://assets/portraits_3d/citizen-burnout_sheet.png",
     "sprite": "",
     "sheet": "",
-    "bio": "A district draftsman sitting over smudged bridge ledgers while a faint violet shadow hovers behind his shoulder."
+    "bio": "A district draftsman sitting over smudged bridge ledgers while a faint violet shadow hovers behind his shoulder.",
+    "title": "Brass District resident"
   },
   {
     "id": "negafront-syntax",
@@ -69,7 +74,8 @@
     "portrait": "res://assets/portraits_3d/npc-nora-tides_sheet.png",
     "sprite": "",
     "sheet": "",
-    "bio": "Former harbor dockmaster of Pelabuhan Data who tracks every manifest discrepancy the Authority tries to bury under salt mist. Practical, sharp-eyed, and skeptical of anyone claiming clean numbers without showing their split."
+    "bio": "Former harbor dockmaster of Pelabuhan Data who tracks every manifest discrepancy the Authority tries to bury under salt mist. Practical, sharp-eyed, and skeptical of anyone claiming clean numbers without showing their split.",
+    "title": "Pelabuhan Data dockmaster"
   },
   {
     "id": "negafront-sludge-mire",
@@ -96,7 +102,8 @@
     "portrait": "res://assets/portraits_3d/npc-tala-bough_sheet.png",
     "sprite": "",
     "sheet": "",
-    "bio": "Young root-shrine keeper of Hutan Keputusan who inherited her vanished mother's archive of condition lanterns. Terrified that pruning even one outdated rule erases the last piece of her mother's voice, she carries the weight of every lost traveler alone."
+    "bio": "Young root-shrine keeper of Hutan Keputusan who inherited her vanished mother's archive of condition lanterns. Terrified that pruning even one outdated rule erases the last piece of her mother's voice, she carries the weight of every lost traveler alone.",
+    "title": "Root-shrine keeper"
   },
   {
     "id": "negafront-briar-judge",
@@ -132,7 +139,8 @@
     "portrait": "res://assets/portraits_3d/npc-kaelen-warden_sheet.png",
     "sprite": "",
     "sheet": "",
-    "bio": "Former senior auditor and iron warden of Benteng Besi who signed off on the rigid black-box report that ruined Bob's rookie. Sent to hunt down the five unsigned Pioneer Notes, he begins cracking when the Authority's model abandons real villagers on the ridge."
+    "bio": "Former senior auditor and iron warden of Benteng Besi who signed off on the rigid black-box report that ruined Bob's rookie. Sent to hunt down the five unsigned Pioneer Notes, he begins cracking when the Authority's model abandons real villagers on the ridge.",
+    "title": "Iron warden of Benteng Besi"
   },
   {
     "id": "negafront-overshoot-stag",
@@ -178,5 +186,137 @@
     "sprite": "",
     "sheet": "",
     "bio": "A colossal mirrored reflection of Hinel himself, shaped by every late night spent chasing impossible scores alone. It carries no hatred for Hinel, only the exhaustion of refusing to stop."
+  },
+  {
+    "id": "npc-pip",
+    "name": "Pip Corrigan",
+    "role": "npc",
+    "title": "Rooftop kite flyer",
+    "portrait": "res://assets/portraits_3d/npc-pip_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#14292c",
+    "bio": "A neighbour's kid who treats the workshop roof as a private kingdom. Pip flies one kite in every kind of wind and is sure that one good afternoon proves it will always fly."
+  },
+  {
+    "id": "npc-dorran",
+    "name": "Old Dorran",
+    "role": "npc",
+    "title": "Canal ferryman",
+    "portrait": "res://assets/portraits_3d/npc-dorran_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#1a2418",
+    "bio": "A retired ferryman who still poles the back canals from memory. He has seen the water rise in ways no almanac printed."
+  },
+  {
+    "id": "npc-lumi",
+    "name": "Lumi",
+    "role": "npc",
+    "title": "Lantern seller",
+    "portrait": "res://assets/portraits_3d/npc-lumi_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#2e1420",
+    "bio": "A cheerful lantern seller who remembers every customer and guesses what they will buy next. She is usually right, and curious about the times she is not."
+  },
+  {
+    "id": "npc-quill",
+    "name": "Professor Hollis Quill",
+    "role": "npc",
+    "title": "Keeper of the clock tower",
+    "portrait": "res://assets/portraits_3d/npc-quill_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#241430",
+    "bio": "Once a lecturer at the Authority college, now the only person who winds the district clock. He distrusts any answer that arrives too quickly."
+  },
+  {
+    "id": "npc-sera",
+    "name": "Sera",
+    "role": "npc",
+    "title": "A voice in the Echo Garden",
+    "portrait": "res://assets/portraits_3d/npc-sera_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#161436",
+    "bio": "A pale girl who appears wherever Hinel's thoughts repeat themselves. She finishes sentences she has heard before and falls silent at anything new."
+  },
+  {
+    "id": "npc-isolde",
+    "name": "Captain Isolde Marr",
+    "role": "npc",
+    "title": "Lighthouse keeper",
+    "portrait": "res://assets/portraits_3d/npc-isolde_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#0f1c34",
+    "bio": "A retired packet captain who keeps the reef light. Her logbook is the one record on the coast that notes which entries are guesses."
+  },
+  {
+    "id": "npc-benny",
+    "name": "Benny Reed",
+    "role": "npc",
+    "title": "Mangrove crab catcher",
+    "portrait": "res://assets/portraits_3d/npc-benny_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#2a1c0e",
+    "bio": "A broad, unhurried crab catcher who knows which gauge posts the crabs like to sit on. He has saved the harbour from more false alarms than anyone thanks him for."
+  },
+  {
+    "id": "npc-mira",
+    "name": "Mira of the Lotus",
+    "role": "npc",
+    "title": "Herbalist",
+    "portrait": "res://assets/portraits_3d/npc-mira_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#2a1622",
+    "bio": "A herbalist who sorts leaves by asking one question at a time. She has learned the hard way that too many questions sort nothing."
+  },
+  {
+    "id": "npc-grum",
+    "name": "Grum the Root-Digger",
+    "role": "npc",
+    "title": "Mushroom forager",
+    "portrait": "res://assets/portraits_3d/npc-grum_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#231a10",
+    "bio": "A huge, gentle forager who has slept under the old roots so long that moss took to his beard. He never trusts one opinion about a mushroom, not even his own."
+  },
+  {
+    "id": "npc-zephy",
+    "name": "Zephy Vane",
+    "role": "npc",
+    "title": "Cloud-terrace courier",
+    "portrait": "res://assets/portraits_3d/npc-zephy_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#0f2a32",
+    "bio": "A courier who crosses the terraces on a folding glider and lands by feel. Every crash taught Zephy something about step size."
+  },
+  {
+    "id": "npc-rosa",
+    "name": "Rosa Cinder",
+    "role": "npc",
+    "title": "Forge apprentice",
+    "portrait": "res://assets/portraits_3d/npc-rosa_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#2c140a",
+    "bio": "An apprentice smith who was once blamed for a whole batch of cracked gears. She now traces every fault back to the step that caused it."
+  },
+  {
+    "id": "npc-astra",
+    "name": "Astra Vell",
+    "role": "npc",
+    "title": "Star cartographer",
+    "portrait": "res://assets/portraits_3d/npc-astra_sheet.png",
+    "sprite": "",
+    "sheet": "",
+    "backdrop": "#0d0c28",
+    "bio": "An old cartographer who charts the stair of stars. She keeps one chart sealed that she has never looked at while drawing the others."
   }
 ]

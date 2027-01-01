@@ -1,7 +1,8 @@
 class_name AnimatedPortraitUI
 extends Control
 
-## Animated 2D sprite portrait player baked from HINEL's articulated 3D character rigs.
+## Animated 2D portrait player. All sheets are baked from the 3D models and rigs by
+## tools/bake_3d_portraits.gd.
 ## Sheet contract (1536x1536, 256x256 cells):
 ##   Rows (6): neutral, smile, sad, worried, determined, surprised
 ##   Cols (6): idle_0, idle_1, idle_blink, talk_0, talk_1, talk_2
@@ -134,6 +135,11 @@ func _resolve_sheet_path(char_id: String) -> String:
 
 
 func _backdrop_for(char_id: String) -> Color:
+	var gs: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
+	if gs != null and gs.get("db") != null:
+		var cdef: Dictionary = (gs.get("db").get("characters_by_id") as Dictionary).get(char_id, {})
+		if cdef.has("backdrop"):
+			return Color(str(cdef["backdrop"]))
 	match char_id:
 		"mc":
 			return Color(0.14, 0.10, 0.08, 1.0)

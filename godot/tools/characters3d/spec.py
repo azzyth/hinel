@@ -1,0 +1,76 @@
+"""Specs for the 20 3D characters. All designs are original to HINEL."""
+
+
+def _c(**kw):
+    base = dict(skin="#f2c49b", hair="#6b3a22", eye="#7a4a1e", c1="#7a4a2c", c2="#e9d8b4", c3="#d6a24c",
+                pants="#3d3550", boots="#5a3322", outfit="tunic", hairstyle="cap", length="none",
+                acc=[], scale=1.0, sw=29, hw=19, backdrop="#1c1714")
+    base.update(kw)
+    return base
+
+
+CAST = {
+    # ---- the eight characters already in the story, repainted ----------------
+    "mc": _c(tilt=-3, stance=1.15, skin="#f4c39a", hair="#8a4a26", eye="#d08a1e", outfit="coat", c1="#9a5a32", c2="#3f7478", c3="#e8b24a",
+             pants="#33384e", boots="#6a3a24", hairstyle="spiky", hat="goggles", glove="#6a3a24", prop="wrench",
+             acc=["scarf", "satchel", "pouches"], scarf_col="#d8563e"),
+    "automaton": _c(kind="bot"),
+    "bob-the-slayer": _c(tilt=5, stance=1.2, skin="#d9a47e", hair="#241a28", eye="#6a5a6a", outfit="jacket", c1="#3b2a44", c2="#5a2030", c3="#b23a46",
+                         pants="#2a2236", boots="#1e1826", hairstyle="swept", hat="hood", hat_col="#8e2c3a", violet="near",
+                         glove="#241a28", back="cape", cape_col="#6e1f30", acc=["scarf", "sash"], scarf_col="#a8323e",
+                         face="square", sw=32, scale=1.04, thick_brow=True),
+    "shopkeeper-marta": _c(hip_hand=True, tilt=-5, skin="#efbb92", hair="#a8482a", eye="#8a5a24", outfit="apron", c1="#e9cda0", c2="#a8662e", c3="#e8b24a",
+                           pants="#6a3a34", hairstyle="bob", length="bob", hat="cap", hat_col="#d8603a", prop="basket", goods="#d6a24c",
+                           acc=["pouches", "earring", "freckles"], face="round", sw=30, hw=23, scale=0.98, legw=1.1, bare_forearm=True),
+    "citizen-burnout": _c(tilt=8, stance=0.75, skin="#e3bd9e", hair="#3a3038", eye="#5a5560", outfit="coat", c1="#55566a", c2="#cfc8dc", c3="#8a6a86",
+                          pants="#33303e", boots="#2a242e", hairstyle="curtain", face="long", prop="ledger",
+                          acc=["topknot", "mustache", "glasses"], scale=0.99, sw=27, old=True),
+    "npc-nora-tides": _c(hip_hand=True, tilt=3, skin="#eab68c", hair="#8e3f22", eye="#2e8a78", outfit="coat", c1="#1f6a74", c2="#e9e0c8", c3="#f08a3c",
+                         pants="#2b3a4e", boots="#3a2a22", hairstyle="part", length="long", prop="spyglass",
+                         acc=["scarf", "earring", "freckles"], glove="#3a2a22", back=None),
+    "npc-tala-bough": _c(tilt=-5, skin="#f0c196", hair="#5a6a2e", eye="#3f8a4a", outfit="robe", c1="#3f7a48", c2="#e6dcb4", c3="#d6a24c",
+                         boots="#5a4026", hairstyle="curtain", length="long", hat="leafcrown", hat_col="#7cc04e",
+                         prop="lantern", back="cape", cape_col="#2f5a3c", scale=0.93, face="round", sw=25, hw=17),
+    "npc-kaelen-warden": _c(stance=1.2, skin="#dfb092", hair="#c9ccd6", brow="#8a8e9a", eye="#5a7a92", outfit="armor", c1="#9aa4b6", c2="#3a3444", c3="#b23a34",
+                            metal="#c98b4a", pants="#2e2a38", boots="#26222c", hairstyle="swept", face="square", old=True,
+                            back="cape", cape_col="#8a2a30", acc=["pauldrons"], prop="staff", staff_col="#9aa4b6", orb="#ff9a5a",
+                            sw=35, hw=21, scale=1.08, armw=1.15, legw=1.12, thick_brow=True),
+
+    # ---- twelve new side characters, one per themed sub-map -------------------
+    "npc-pip": _c(hip_hand=True, tilt=-7, stance=1.25, skin="#c98a62", hair="#3a241c", eye="#6a3a14", outfit="overalls", c1="#3f8a8a", c2="#f2c14e", c3="#e0524a",
+                  pants="#3f8a8a", boots="#c4523c", hairstyle="curly", back="kite", hat="goggles", face="round",
+                  acc=["freckles"], scale=0.76, head_s=1.34, sw=24, hw=17, bare_forearm=True, eye_s=1.08),
+    "npc-dorran": _c(tilt=5, skin="#c99272", hair="#d8d4cc", brow="#9a968e", eye="#4a6a7a", outfit="vest", c1="#4a5a4a", c2="#b9a784", c3="#c98b4a",
+                     pants="#4a3c34", boots="#33281e", hairstyle="tufts", hat="widebrim", hat_col="#b98a4a", prop="paddle",
+                     acc=["beard", "sash"], old=True, face="square", sw=31, scale=0.96, bare_forearm=True),
+    "npc-lumi": _c(tilt=7, skin="#f6c9a6", hair="#2a2344", eye="#c2408a", outfit="dress", c1="#c8385a", c2="#ffe0a0", c3="#ffc24a",
+                   pants="#3a2244", boots="#4a2030", hairstyle="curtain", hat="flower", hat_col="#ff9ac0", prop="paperlanterns",
+                   acc=["pigtails", "earring"], face="round", scale=0.91, sw=25, hw=18, eye_s=1.08),
+    "npc-quill": _c(hip_hand=True, tilt=-4, skin="#eec4a4", hair="#b8b0c4", brow="#7a7288", eye="#3a5a9a", outfit="coat", c1="#6a2f5a", c2="#e6d9c0", c3="#d6a24c",
+                    pants="#2e2a44", boots="#221c30", hairstyle="swept", hat="tophat", hat_col="#3a2450", face="long",
+                    acc=["mustache", "glasses", "pouches"], old=True, prop="wrench", sw=26, hw=17, scale=0.99),
+    "npc-sera": _c(tilt=-7, skin="#dfe8ff", hair="#8fd8ee", brow="#5a9ac0", eye="#6a5cd8", outfit="robe", c1="#8a7ae0", c2="#dff6ff", c3="#6cf0e0",
+                   hairstyle="wisp", length="xlong", prop="bell", ghost=True, scale=0.9, face="soft", sw=24, hw=16, eye_s=1.12),
+    "npc-isolde": _c(hip_hand=True, stance=1.15, skin="#b87a54", hair="#231a22", eye="#3a7a9a", outfit="coat", c1="#24386a", c2="#e8e0cc", c3="#e8b24a",
+                     pants="#d8cfb8", boots="#1e1a26", hairstyle="part", length="bob", hat="captain", hat_col="#24386a",
+                     prop="spyglass", acc=["earring", "sash"], glove="#e8e0cc", scale=1.05, sw=30),
+    "npc-benny": _c(tilt=-4, stance=1.15, skin="#a86a44", hair="#1e1612", eye="#4a2a10", outfit="vest", c1="#d8862e", c2="#5aa89a", c3="#f2d06a",
+                    pants="#5a4a36", boots="#3a4a3a", hairstyle="cap", hat="bandana", hat_col="#d0463a", prop="net",
+                    acc=["pouches"], face="round", sw=34, hw=22, armw=1.2, legw=1.15, scale=1.0, bare_forearm=True),
+    "npc-mira": _c(tilt=6, skin="#e8b48a", hair="#2e2418", eye="#5a7a2a", outfit="dress", c1="#d8728a", c2="#f6ead0", c3="#7ab85a",
+                   pants="#4a6a4a", boots="#6a4a2e", hairstyle="curtain", hat="widebrim", hat_col="#e4c072", prop="basket",
+                   goods="#f29ac0", acc=["braid", "satchel"], scale=0.95, sw=26, hw=19, bare_forearm=True),
+    "npc-grum": _c(stance=1.05, skin="#c8a27a", hair="#6a8a4a", beard_col="#7a9a52", eye="#6a4a1a", outfit="tunic", c1="#6a4a32", c2="#a89a6a", c3="#c9b06a",
+                   pants="#4a3a2a", boots="#33241a", hairstyle="tufts", hat="mushroom", hat_col="#c2483a", prop="broom",
+                   back="backpack", acc=["beard", "pouches"], old=True, face="round", sw=40, hw=27, armw=1.35, legw=1.3,
+                   scale=1.02, thick_brow=True),
+    "npc-zephy": _c(hip_hand=True, tilt=-6, stance=1.3, skin="#f0bc94", hair="#d8a02e", eye="#2e7ac0", outfit="jacket", c1="#e8683c", c2="#f6f0e0", c3="#3fc0b4",
+                    pants="#3a4a72", boots="#7a3a2a", hairstyle="swept", hat="goggles", back="glider", glide=True,
+                    acc=["buns", "scarf"], scarf_col="#3fc0b4", scale=0.94, sw=26, hw=18, glove="#7a3a2a"),
+    "npc-rosa": _c(hip_hand=True, tilt=4, stance=1.25, skin="#b9774e", hair="#3a1c14", eye="#a85a14", outfit="apron", c1="#3a3a48", c2="#6e4430", c3="#ff8a2e",
+                   pants="#3a2e30", boots="#241c1e", hairstyle="swept", hat="headscarf", hat_col="#e06a2a", prop="hammer",
+                   acc=["ponytail", "pouches", "freckles"], glove="#4a342a", sw=31, armw=1.15, scale=0.98, bare_forearm=True),
+    "npc-astra": _c(tilt=-3, skin="#d8a888", hair="#e8e4f4", brow="#9a92b8", eye="#6a4ac0", outfit="robe", c1="#2a2a6a", c2="#6a4aa8", c3="#e8c064",
+                    boots="#1e1838", hairstyle="part", length="xlong", hat="starhat", hat_col="#2a2a6a", prop="astrolabe",
+                    back="quiver", old=True, acc=["earring"], scale=0.95, sw=27, hw=18),
+}

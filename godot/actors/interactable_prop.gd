@@ -121,6 +121,8 @@ func activate() -> void:
 	if AudioManager:
 		AudioManager.play_sfx("ui_click")
 	triggered.emit(self)
+	if highlight_target is NpcBillboard:
+		(highlight_target as NpcBillboard).play_gesture()
 	match action_kind:
 		"dialogue":
 			DialogueRunner.start_dialogue(target_id)

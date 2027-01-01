@@ -1,12 +1,10 @@
 class_name NpcBillboard
 extends Node3D
 
-## Mounts stylized cel-shaded 3D character rigs via VisualRigSlot:
-## - Bob the Slayer (when sprite_sheet_path contains "bob-the-slayer")
-## - Articulated steampunk townsfolk (Marta, Exhausted Draftsman, citizens)
-## Preserves all existing @export fields for Distrik Kuningan compatibility,
-## plus a stylized cel-shaded + vertex-boil hovering Negative Frontal shadow entity.
+## Mounts a skinned 3D character model (RigModel) picked by `character_id` or the legacy
+## sprite/style fields, plus the hovering Negative Frontal shadow entity when requested.
 
+@export var character_id: String = ""
 @export var sprite_sheet_path: String = ""
 @export var npc_style: String = ""
 @export var coat_color: Color = Color(0.24, 0.2, 0.16)
@@ -28,43 +26,27 @@ func _ready() -> void:
 	rig_slot.name = "VisualRigSlot"
 	add_child(rig_slot)
 
-	if sprite_sheet_path.find("bob-the-slayer") != -1:
-		var bob_rig: RigBobSlayer = RigBobSlayer.new()
-		rig_slot.setup("bob_the_slayer", bob_rig, 0.0)
-		rig_slot.set_facing_yaw(0.28, true)
-	elif npc_style.to_lower() == "nora" or sprite_sheet_path.to_lower().find("nora") != -1:
-		var nora_rig: RigNoraTides = RigNoraTides.new()
-		rig_slot.setup("npc_nora_tides", nora_rig, 0.0)
-		rig_slot.set_facing_yaw(-0.22, true)
-	elif npc_style.to_lower() == "tala" or sprite_sheet_path.to_lower().find("tala") != -1:
-		var tala_rig: RigTalaBough = RigTalaBough.new()
-		rig_slot.setup("npc_tala_bough", tala_rig, 0.0)
-		rig_slot.set_facing_yaw(-0.28, true)
-	elif npc_style.to_lower() == "kaelen" or sprite_sheet_path.to_lower().find("kaelen") != -1:
-		var kael_rig: RigKaelenWarden = RigKaelenWarden.new()
-		rig_slot.setup("npc_kaelen_warden", kael_rig, 0.0)
-		rig_slot.set_facing_yaw(-0.24, true)
-	else:
-		var role: String = _infer_townsfolk_role()
-		var npc_rig: RigNpcTownsfolk = RigNpcTownsfolk.new()
-		npc_rig.coat_color = coat_color
-		npc_rig.accent_color = accent_color
-		npc_rig.role_style = role
-		var model_key: String = "npc_%s" % role
-		rig_slot.setup(model_key, npc_rig, 0.0)
-		if role == "draftsman":
-			rig_slot.set_facing_yaw(-0.24, true)
+	if character_id.is_empty():
+		character_id = _infer_character_id()
+	var rig: RigModel = RigModel.new(character_id)
+	rig_slot.setup("", rig, 0.0)
+	rig_slot.set_facing_yaw(0.28 if character_id == "bob-the-slayer" else -0.2, true)
 
 	if has_negafront_shadow:
 		_build_shadow_entity()
 
 
-func _infer_townsfolk_role() -> String:
-	if has_negafront_shadow:
-		return "draftsman"
-	if coat_color.r > coat_color.b + 0.12:
-		return "marta"
-	return "townsfolk"
+func _infer_character_id() -> String:
+	var hint: String = (npc_style + " " + sprite_sheet_path).to_lower()
+	for pair: Array in [["bob", "bob-the-slayer"], ["nora", "npc-nora-tides"], ["tala", "npc-tala-bough"], ["kaelen", "npc-kaelen-warden"]]:
+		if hint.contains(str(pair[0])):
+			return str(pair[1])
+	return "citizen-burnout" if has_negafront_shadow else "shopkeeper-marta"
+
+
+func play_gesture() -> void:
+	if rig_slot != null and rig_slot.active_rig is RigModel:
+		(rig_slot.active_rig as RigModel).play_gesture()
 
 
 func _build_shadow_entity() -> void:

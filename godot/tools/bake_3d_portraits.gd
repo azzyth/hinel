@@ -1,8 +1,8 @@
 extends Node3D
 
-## Reproducible 3D-to-2D Animated Portrait Sprite Sheet Baker for HINEL v1.20.
-## Renders all 7 speaking characters x 6 expressions x 6 animation frames (idle + blink + talk)
-## directly from their articulated 3D rigs (and respects drop-in .glb models if present)
+## Reproducible 3D-to-2D Animated Portrait Sprite Sheet Baker for HINEL.
+## Renders the 20 modelled characters and the Negative Frontals x 6 expressions x 6 animation frames (idle + blink + talk)
+## directly from their skinned models and articulated rigs
 ## into res://assets/portraits_3d/<char_id>_sheet.png (1536x1536, 256x256 cells).
 ##
 ## Run with real Vulkan GPU binary (NOT --headless):
@@ -12,6 +12,16 @@ const CELL_SIZE: int = 256
 const COLS: int = 6 # [idle_0, idle_1, idle_blink, talk_0, talk_1, talk_2]
 const EXPRESSIONS: Array[String] = ["neutral", "smile", "sad", "worried", "determined", "surprised"]
 const OUT_DIR: String = "res://assets/portraits_3d"
+const MODEL_RIMS: Dictionary = {
+	"mc": Color(0.98, 0.82, 0.48), "automaton": Color(0.32, 0.96, 0.84), "bob-the-slayer": Color(0.76, 0.36, 0.98),
+	"shopkeeper-marta": Color(1.0, 0.82, 0.42), "citizen-burnout": Color(0.68, 0.56, 0.92),
+	"npc-nora-tides": Color(0.28, 0.88, 0.82), "npc-tala-bough": Color(0.42, 0.96, 0.68),
+	"npc-kaelen-warden": Color(0.70, 0.84, 0.98), "npc-pip": Color(1.0, 0.78, 0.40), "npc-dorran": Color(0.40, 0.84, 0.86),
+	"npc-lumi": Color(1.0, 0.62, 0.52), "npc-quill": Color(0.90, 0.62, 0.86), "npc-sera": Color(0.62, 0.88, 1.0),
+	"npc-isolde": Color(0.52, 0.78, 1.0), "npc-benny": Color(0.62, 0.92, 0.56), "npc-mira": Color(0.98, 0.70, 0.76),
+	"npc-grum": Color(0.86, 0.72, 0.42), "npc-zephy": Color(0.60, 0.95, 0.96), "npc-rosa": Color(1.0, 0.58, 0.30),
+	"npc-astra": Color(0.66, 0.66, 1.0),
+}
 
 var _sub_vp: SubViewport = null
 var _cam: Camera3D = null
@@ -84,37 +94,10 @@ func _run_bake() -> void:
 	var abs_out: String = ProjectSettings.globalize_path(OUT_DIR)
 	DirAccess.make_dir_recursive_absolute(abs_out)
 
-	var specs: Array[Dictionary] = [
-		{
-			"id": "mc",
-			"cam_pos": Vector3(0.20, 1.66, 1.58),
-			"cam_target": Vector3(0.0, 1.61, 0.02),
-			"rim": Color(0.98, 0.82, 0.48),
-		},
-		{
-			"id": "automaton",
-			"cam_pos": Vector3(0.24, 1.06, 1.74),
-			"cam_target": Vector3(0.0, 1.00, 0.04),
-			"rim": Color(0.32, 0.96, 0.84),
-		},
-		{
-			"id": "bob-the-slayer",
-			"cam_pos": Vector3(0.22, 1.92, 1.70),
-			"cam_target": Vector3(0.0, 1.87, 0.06),
-			"rim": Color(0.76, 0.36, 0.98),
-		},
-		{
-			"id": "shopkeeper-marta",
-			"cam_pos": Vector3(0.20, 1.60, 1.52),
-			"cam_target": Vector3(0.0, 1.55, 0.02),
-			"rim": Color(1.0, 0.82, 0.42),
-		},
-		{
-			"id": "citizen-burnout",
-			"cam_pos": Vector3(0.20, 1.54, 1.56),
-			"cam_target": Vector3(0.0, 1.49, 0.10),
-			"rim": Color(0.68, 0.56, 0.92),
-		},
+	var specs: Array[Dictionary] = []
+	for model_id: String in MODEL_RIMS:
+		specs.append({"id": model_id, "rim": MODEL_RIMS[model_id]})
+	specs.append_array([
 		{
 			"id": "negafront-syntax",
 			"cam_pos": Vector3(0.42, 2.46, 3.85),
@@ -126,12 +109,6 @@ func _run_bake() -> void:
 			"cam_pos": Vector3(0.36, 2.98, 2.90),
 			"cam_target": Vector3(0.0, 2.86, 0.06),
 			"rim": Color(0.28, 0.96, 0.86),
-		},
-		{
-			"id": "npc-nora-tides",
-			"cam_pos": Vector3(0.20, 1.62, 1.54),
-			"cam_target": Vector3(0.0, 1.57, 0.02),
-			"rim": Color(0.28, 0.88, 0.82),
 		},
 		{
 			"id": "negafront-sludge-mire",
@@ -146,12 +123,6 @@ func _run_bake() -> void:
 			"rim": Color(0.25, 0.96, 0.86),
 		},
 		{
-			"id": "npc-tala-bough",
-			"cam_pos": Vector3(0.20, 1.58, 1.52),
-			"cam_target": Vector3(0.0, 1.53, 0.02),
-			"rim": Color(0.42, 0.96, 0.68),
-		},
-		{
 			"id": "negafront-briar-judge",
 			"cam_pos": Vector3(0.32, 2.38, 5.20),
 			"cam_target": Vector3(0.0, 2.24, 0.0),
@@ -162,12 +133,6 @@ func _run_bake() -> void:
 			"cam_pos": Vector3(0.18, 2.28, 5.65),
 			"cam_target": Vector3(0.0, 2.18, 0.0),
 			"rim": Color(0.62, 0.96, 0.82),
-		},
-		{
-			"id": "npc-kaelen-warden",
-			"cam_pos": Vector3(0.22, 1.80, 1.62),
-			"cam_target": Vector3(0.0, 1.74, 0.02),
-			"rim": Color(0.70, 0.84, 0.98),
 		},
 		{
 			"id": "negafront-overshoot-stag",
@@ -199,7 +164,11 @@ func _run_bake() -> void:
 			"cam_target": Vector3(0.0, 2.82, 0.08),
 			"rim": Color(0.96, 0.36, 1.0),
 		},
-	]
+	])
+	# optional: `-- id1 id2` bakes only those sheets
+	var wanted: PackedStringArray = OS.get_cmdline_user_args()
+	if not wanted.is_empty():
+		specs = specs.filter(func(spec: Dictionary) -> bool: return wanted.has(str(spec["id"])))
 
 	for spec: Dictionary in specs:
 		await _bake_character_sheet(spec)
@@ -215,18 +184,17 @@ func _bake_character_sheet(spec: Dictionary) -> void:
 
 	var cid: String = str(spec["id"])
 	_rim_light.light_color = spec["rim"] as Color
-	_cam.position = spec["cam_pos"] as Vector3
-	_cam.look_at(spec["cam_target"] as Vector3, Vector3.UP)
-
 	var actor_info: Dictionary = _spawn_portrait_actor(cid)
 	var root_node: Node3D = actor_info["root"] as Node3D
 	_stage.add_child(root_node)
+	if root_node is RigModel:
+		_frame_model(root_node as RigModel)
+	else:
+		_cam.position = spec["cam_pos"] as Vector3
+		_cam.look_at(spec["cam_target"] as Vector3, Vector3.UP)
 
 	# Freeze autonomous _process animations so every frame is posed deterministically
 	_freeze_tree(root_node)
-	var tala_staff: Node3D = root_node.find_child("SporeLanternStaff", true, false) as Node3D
-	if tala_staff != null:
-		tala_staff.visible = false
 	await get_tree().process_frame
 	await get_tree().process_frame
 
@@ -273,29 +241,23 @@ func _bake_character_sheet(spec: Dictionary) -> void:
 		print("  -> baked %s (%dx%d)" % [save_path, sheet.get_width(), sheet.get_height()])
 
 
+## Bust framing from the skeleton, so short and tall characters are both centred.
+func _frame_model(rig: RigModel) -> void:
+	var head: int = rig.skeleton.find_bone("head")
+	var head_y: float = rig.skeleton.get_bone_global_rest(head).origin.y
+	var robot: bool = rig.character_id == "automaton"
+	var target: Vector3 = Vector3(0.0, head_y + (-0.08 if robot else 0.05), 0.02)
+	var distance: float = 1.95 if robot else 1.42
+	_cam.position = target + Vector3(0.20, 0.06, distance)
+	_cam.look_at(target, Vector3.UP)
+
+
 func _spawn_portrait_actor(cid: String) -> Dictionary:
+	if RigModel.has_model(cid):
+		var model_rig: RigModel = RigModelHinel0.new() if cid == "automaton" else RigModel.new(cid)
+		var kinds: Dictionary = {"automaton": "automaton", "bob-the-slayer": "bob", "citizen-burnout": "draftsman"}
+		return {"root": model_rig, "rig": model_rig, "kind": str(kinds.get(cid, "human"))}
 	match cid:
-		"mc":
-			var rig: RigHinelDanka = RigHinelDanka.new()
-			return {"root": rig, "rig": rig, "kind": "human"}
-		"automaton":
-			var rig0: RigHinel0 = RigHinel0.new()
-			return {"root": rig0, "rig": rig0, "kind": "automaton"}
-		"bob-the-slayer":
-			var rigb: RigBobSlayer = RigBobSlayer.new()
-			return {"root": rigb, "rig": rigb, "kind": "bob"}
-		"shopkeeper-marta":
-			var rigm: RigNpcTownsfolk = RigNpcTownsfolk.new()
-			rigm.role_style = "marta"
-			rigm.coat_color = Color(0.42, 0.22, 0.16)
-			rigm.accent_color = Color(0.95, 0.78, 0.28)
-			return {"root": rigm, "rig": rigm, "kind": "human"}
-		"citizen-burnout":
-			var rigd: RigNpcTownsfolk = RigNpcTownsfolk.new()
-			rigd.role_style = "draftsman"
-			rigd.coat_color = Color(0.20, 0.22, 0.28)
-			rigd.accent_color = Color(0.68, 0.65, 0.74)
-			return {"root": rigd, "rig": rigd, "kind": "draftsman"}
 		"negafront-syntax":
 			var root: Node3D = Node3D.new()
 			var body_p: Node3D = Node3D.new()
@@ -348,9 +310,6 @@ func _spawn_portrait_actor(cid: String) -> Dictionary:
 							mi.position = Vector3(0.0, 3.55, 0.05)
 							mi.scale = Vector3(0.62, 0.62, 0.62)
 			return {"root": root2, "body": body_p2, "orbit": orb2, "skull_mat": skull_mat, "kind": "shifter"}
-		"npc-nora-tides":
-			var rign: RigNoraTides = RigNoraTides.new()
-			return {"root": rign, "rig": rign, "kind": "human"}
 		"negafront-sludge-mire":
 			var roots: Node3D = Node3D.new()
 			var body_ps: Node3D = Node3D.new()
@@ -376,12 +335,6 @@ func _spawn_portrait_actor(cid: String) -> Dictionary:
 			var mask_face: MeshInstance3D = lrefs.get("mask_face", null) as MeshInstance3D
 			var mask_mat: ShaderMaterial = mask_face.material_override as ShaderMaterial if mask_face != null else null
 			return {"root": rootl, "body": body_pl, "orbit": orbl, "mask_node": mask_node, "mask_mat": mask_mat, "kind": "leakage"}
-		"npc-tala-bough":
-			var rigt: RigTalaBough = RigTalaBough.new()
-			var staff_node: Node3D = rigt.accessories.get_node_or_null("SporeLanternStaff") as Node3D
-			if staff_node != null:
-				staff_node.visible = false
-			return {"root": rigt, "rig": rigt, "kind": "human"}
 		"negafront-briar-judge":
 			var rootb: Node3D = Node3D.new()
 			var body_pb: Node3D = Node3D.new()
@@ -408,9 +361,6 @@ func _spawn_portrait_actor(cid: String) -> Dictionary:
 				(mlist[1] as Node3D).position = Vector3(-0.98, 2.16, 0.35)
 				(mlist[2] as Node3D).position = Vector3(0.98, 2.16, 0.35)
 			return {"root": roots2, "body": body_ps2, "orbit": orbs2, "mask_mat": srefs2.get("mask_mat", null), "kind": "splinter"}
-		"npc-kaelen-warden":
-			var rigk: RigKaelenWarden = RigKaelenWarden.new()
-			return {"root": rigk, "rig": rigk, "kind": "human"}
 		"negafront-overshoot-stag":
 			var r_os: Node3D = Node3D.new()
 			var b_os: Node3D = Node3D.new()
@@ -457,7 +407,7 @@ func _spawn_portrait_actor(cid: String) -> Dictionary:
 			var ref_mn: Dictionary = EnemyActor3D.build_mc_negafront_visual(b_mn, o_mn, 0.0)
 			return {"root": r_mn, "body": b_mn, "orbit": o_mn, "mask_mat": ref_mn.get("mask_mat", null), "kind": "p3boss", "accent": Color(0.96, 0.34, 1.0), "base": Color(0.28, 0.21, 0.36)}
 		_:
-			var fallback: RigHinelDanka = RigHinelDanka.new()
+			var fallback: RigModel = RigModel.new("mc")
 			return {"root": fallback, "rig": fallback, "kind": "human"}
 
 
@@ -509,6 +459,8 @@ func _apply_pose_and_expression(
 		var base_head_x: float = 0.02 if kind == "draftsman" else (-0.06 if kind == "bob" else 0.0)
 		rig.torso.rotation = Vector3(base_torso_x + expr_pitch * 0.30, yaw * 0.35, expr_roll * 0.30)
 		rig.head.rotation = Vector3(base_head_x + expr_pitch + pitch, yaw + 0.06, expr_roll)
+		if rig is RigModel:
+			(rig as RigModel).apply_pose()
 	elif kind == "syntax":
 		var body_p: Node3D = info["body"] as Node3D
 		var orb: Node3D = info["orbit"] as Node3D

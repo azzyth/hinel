@@ -1,7 +1,7 @@
 class_name PlayerHinel
 extends CharacterBody3D
 
-## Playable 3D Stylized Cel-Shaded Hinel Danka controller.
+## Playable Hinel Danka controller (skinned PBR model).
 ## Handles WASD exploration, combat dodge dash with i-frames + afterimages,
 ## interaction prompts, and combat strike/shield relay commands to HINEL-0.
 
@@ -55,16 +55,15 @@ func _ready() -> void:
 	visual_slot = VisualRigSlot.new()
 	visual_slot.name = "VisualRigSlot"
 	add_child(visual_slot)
-	visual_slot.setup("hinel_danka", RigHinelDanka.new())
+	visual_slot.setup("", RigModel.new("mc"))
 
-	# Fallback hip lantern light only if an external .glb replaced the procedural RigHinelDanka
-	if visual_slot.active_rig == null:
-		var lantern: OmniLight3D = OmniLight3D.new()
-		lantern.position = Vector3(-0.25, 0.92, 0.22)
-		lantern.light_color = Color(1.0, 0.824, 0.290)
-		lantern.light_energy = 1.3
-		lantern.omni_range = 6.0
-		add_child(lantern)
+	# Brass hip lantern light
+	var lantern: OmniLight3D = OmniLight3D.new()
+	lantern.position = Vector3(-0.25, 0.92, 0.22)
+	lantern.light_color = Color(1.0, 0.824, 0.290)
+	lantern.light_energy = 1.3
+	lantern.omni_range = 6.0
+	add_child(lantern)
 
 	_interact_area = Area3D.new()
 	_interact_area.collision_layer = 0

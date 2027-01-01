@@ -205,3 +205,11 @@
 - 16 data-driven sub-maps (2 per main region) built by `world/zones/sub_area.gd`; each has a gate in its parent, a return gate and one lore dialogue. Entries carry `parent_zone`, are exempt from curriculum coverage, and show in the World Map inspector (12 main pins unchanged, small orbs on the diorama).
 - No battles, curriculum slots or save-format changes added. Version strings left untouched.
 - Verification: `check_godot_project.py` 0/0, `check_scripts_compile.gd` 104/104, `compile_shaders.gd` 26/26, `content_validator.gd` valid, `run_tests.gd` 592/592, `integration_runner.tscn` 269/269. Screenshots rendered on software Vulkan; not tested on a real GPU or phone. Legacy web: `npm test` 19/19, `npm run build`, `npm run validate-content` passed. `check_3d_scene.gd` not run.
+
+## Session Update — 2027-01-01 (20 low-poly 3D characters + 12 new residents)
+- New skinned models for Hinel, HINEL-0, 6 existing speakers and 12 new residents: `tools/characters3d/` (procedural Blender build, A-pose, one 512px PBR atlas each, face blendshapes, elbow/knee correctives). 5,772 to 9,328 triangles per character, average 7,566.
+- Runtime: `actors/rigs/rig_model.gd` (+ `rig_model_hinel0.gd`) drives the skeleton from the existing pivot animation, with `TwoBoneIK3D` for planted feet while idle, `SpringBoneSimulator3D` for hair / coat tails / scarves, and `char_pbr` / `char_hair` / `char_outline` shaders.
+- 12 new NPCs placed in sub-maps with one dialogue graph each. Four sub-maps still have no resident: `mental_jembatan_pikiran`, `puncak_air_terjun`, `benteng_halaman_roda`, `pusat_pecahan_memori`.
+- Portrait sheets for the 20 characters re-baked from the new models. Negative Frontal bosses unchanged. The old procedural rig scripts remain in the repo but the player, companion and NPCs no longer use them.
+- Limits: single atlas (Godot has no UDIM), procedural folds (no hand sculpt), skin uses backlight (screen-space SSS stalled with the outline pass on the software renderer), LODs are Godot auto-generated.
+- Verification: `check_godot_project.py` 0/0, `check_scripts_compile.gd` 105/105, `compile_shaders.gd` 29/29, `run_tests.gd` 797/797, `integration_runner.tscn` 305/305, legacy web `npm test` 19/19, `npm run build`, `npm run validate-content`. Screenshots rendered on software Vulkan only; no real GPU or phone test, so frame rate is not measured.

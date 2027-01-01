@@ -4061,5 +4061,541 @@
         "type": "end"
       }
     }
+  },
+  {
+    "id": "npc-pip-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-pip",
+        "expression": "smile",
+        "text": "Hinel! My kite flew nine times out of nine. It is officially the best kite ever built.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Nine flights. Were any of them on a windy day?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-pip",
+        "expression": "surprised",
+        "text": "...They were all after lunch. Lunch wind is very calm.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "smile",
+        "text": "Recommendation: keep a few strange days aside. Test the kite on those before you brag.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "npc-pip",
+        "expression": "determined",
+        "text": "Fine. Storm test on Sunday. Bring your robot, it can hold the string.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-dorran-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-dorran",
+        "expression": "neutral",
+        "text": "Forty years on this canal. I could steer it asleep, and some mornings I did.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "smile",
+        "text": "So you always know where the shallows are?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-dorran",
+        "expression": "worried",
+        "text": "Knew. Then the Authority dug a new lock upstream, and my old map started lying to me.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-dorran",
+        "expression": "determined",
+        "text": "Water changed, boy. When the world changes, what you learned has to be checked again.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-lumi-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-lumi",
+        "expression": "smile",
+        "text": "Red lantern for the gentleman? You look like a red lantern person.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "How would you know that?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-lumi",
+        "expression": "neutral",
+        "text": "Last week, ten people in brown coats bought red. So: brown coat, red lantern.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "worried",
+        "text": "Warning. Coat colour may have nothing to do with it. The festival started last week.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "npc-lumi",
+        "expression": "surprised",
+        "text": "Oh. Oh! They would have bought red wearing anything at all. Your kettle is clever.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-quill-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-quill",
+        "expression": "neutral",
+        "text": "This tower loses two minutes a day. Every day. Wonderfully consistent.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Then it is wrong.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-quill",
+        "expression": "smile",
+        "text": "Consistently wrong. That is a bias, and a bias you can measure is a bias you can correct.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-quill",
+        "expression": "worried",
+        "text": "It is the clock that is five minutes fast on Monday and eight slow on Friday that frightens me.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "automaton",
+        "expression": "neutral",
+        "text": "Logged: bias is a steady lean. Variance is a wobble. Check for both.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-sera-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-sera",
+        "expression": "neutral",
+        "text": "You are going to say you should have studied harder. You always say that here.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "...How do you know what I was going to say?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-sera",
+        "expression": "sad",
+        "text": "I only learned one of your nights. The bad one. I can repeat it perfectly.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "determined",
+        "text": "Then you need other nights. The ones where HINEL-0 worked. The ones where Bob laughed.",
+        "next": "l5"
+      },
+      "l5": {
+        "id": "l5",
+        "type": "line",
+        "speaker": "npc-sera",
+        "expression": "surprised",
+        "text": "There are other ones? Tell me. I would like to stop being only an echo.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-isolde-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-isolde",
+        "expression": "determined",
+        "text": "Halt. Before you read my logbook: a circle means I saw it, a square means I guessed it.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "The harbour ledgers just fill every blank with a number.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-isolde",
+        "expression": "worried",
+        "text": "And then some young pilot steers by a guess, thinking a person saw it.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-isolde",
+        "expression": "smile",
+        "text": "Fill your gaps if you must. Just never let a filled gap dress up as an observation.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-benny-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-benny",
+        "expression": "smile",
+        "text": "Before you panic about that tide gauge: it is a crab. It is always a crab.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "surprised",
+        "text": "The board says the water is four hundred metres high.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-benny",
+        "expression": "neutral",
+        "text": "And your boots are dry. One wild number, go look at where it came from.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-benny",
+        "expression": "worried",
+        "text": "But do not sweep away every odd one. The year the big surge came, the odd number was the true one.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-mira-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-mira",
+        "expression": "smile",
+        "text": "Is the leaf waxy? Does it smell of pepper? Two questions, and I know most of what grows here.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "Why stop at two? You could ask twenty and never be wrong.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-mira",
+        "expression": "worried",
+        "text": "I tried. Question seventeen was whether it had a beetle bite on the left side.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-mira",
+        "expression": "determined",
+        "text": "That told me about one leaf on one morning. Prune the questions that only remember.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-grum-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-grum",
+        "expression": "neutral",
+        "text": "Hm. Brown cap, white gills. I say safe. My cousin says no. My other cousin says smell it first.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "So who is right?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-grum",
+        "expression": "smile",
+        "text": "Ask all three. Each looks at something different. We go with most, and nobody eats alone.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-grum",
+        "expression": "determined",
+        "text": "But three copies of me would agree on the same mistake. The cousins must be different.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-zephy-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-zephy",
+        "expression": "smile",
+        "text": "Express post! Also express crashing, if you are in a hurry to learn that.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "neutral",
+        "text": "How do you find the landing ledge in this fog?",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-zephy",
+        "expression": "determined",
+        "text": "Drop a little, look, drop a little. Downhill is wherever the ground says it is.",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-zephy",
+        "expression": "surprised",
+        "text": "Drop too much and I sail past it. Then past it the other way. Very fun to watch, apparently.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-rosa-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-rosa",
+        "expression": "determined",
+        "text": "Forty cracked gears, and the foreman blamed me because I touched them last.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "sad",
+        "text": "That is how the Authority writes most of its reports.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "npc-rosa",
+        "expression": "neutral",
+        "text": "So I walked it backward. Quench, hammer, furnace, ore. How much did each step move the crack?",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-rosa",
+        "expression": "smile",
+        "text": "Mostly the furnace. A little me. I fixed my part and handed the foreman his.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
+  },
+  {
+    "id": "npc-astra-talk",
+    "start": "l1",
+    "nodes": {
+      "l1": {
+        "id": "l1",
+        "type": "line",
+        "speaker": "npc-astra",
+        "expression": "neutral",
+        "text": "Every chart on my table I have corrected a hundred times. They fit the sky beautifully.",
+        "next": "l2"
+      },
+      "l2": {
+        "id": "l2",
+        "type": "line",
+        "speaker": "npc-astra",
+        "expression": "smile",
+        "text": "This one stays sealed. When I think I am done, I open it once and find out.",
+        "next": "l3"
+      },
+      "l3": {
+        "id": "l3",
+        "type": "line",
+        "speaker": "mc",
+        "expression": "worried",
+        "text": "What if it shows you were wrong?",
+        "next": "l4"
+      },
+      "l4": {
+        "id": "l4",
+        "type": "line",
+        "speaker": "npc-astra",
+        "expression": "determined",
+        "text": "Then it did its job, traveller. A test you peek at is just another chart to memorise.",
+        "next": "end"
+      },
+      "end": {
+        "id": "end",
+        "type": "end"
+      }
+    }
   }
 ]
