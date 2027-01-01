@@ -534,6 +534,7 @@ func _run() -> void:
 	_check(PlatformGraphics.is_mobile_ui_mode() and PlatformGraphics.is_mobile_graphics_tier(), "Simulate Mobile Mode switches auto tier to mobile")
 	var touch_ui: TouchControlsUI = main.get("touch_ui") as TouchControlsUI
 	_check(touch_ui != null and touch_ui.visible, "TouchControlsUI visible when Simulate Mobile Mode is ON during gameplay")
+	_check(touch_ui._skill_btns.size() == 4, "TouchControlsUI provides 4 circular ML Skill Orbs for Android combat")
 	wb.open_workbench("training-sim", false)
 	await get_tree().process_frame
 	_check(wb._lr_slider.custom_minimum_size.y >= 48.0 and wb._train_btn.custom_minimum_size.y >= 48.0, "CortexWorkbench enforces >=48px touch targets in Mobile mode")

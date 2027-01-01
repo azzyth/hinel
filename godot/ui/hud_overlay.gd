@@ -604,7 +604,7 @@ func set_zone_banner(title: String, _subtitle: String) -> void:
 
 
 func set_prompt(_text: String) -> void:
-	_combat_hint_panel.visible = GameState.in_battle
+	_combat_hint_panel.visible = false
 	_sync_floating_prompt_visibility()
 
 
@@ -726,7 +726,7 @@ func refresh() -> void:
 		var base_t: String = "Tree" if mobile_ui else "Tree [T]"
 		_tree_btn.text = ("%s *" % base_t) if avail > 0 else base_t
 
-	_combat_hint_panel.visible = GameState.in_battle
+	_combat_hint_panel.visible = false
 	_sync_floating_prompt_visibility()
 
 

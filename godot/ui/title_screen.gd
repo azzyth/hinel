@@ -58,14 +58,19 @@ func _ready() -> void:
 
 	var eyebrow: Label = Label.new()
 	eyebrow.text = "Chapter 1: Beep Bop  |  v%s" % SaveManager.GAME_VERSION
-	eyebrow.add_theme_font_size_override("font_size", 12)
+	eyebrow.add_theme_font_override("font", SteampunkTheme.get_pixel_bold_font())
+	eyebrow.add_theme_font_size_override("font_size", 14)
 	eyebrow.add_theme_color_override("font_color", SteampunkTheme.COL_TEAL)
 	right_v.add_child(eyebrow)
 
 	var title: Label = Label.new()
 	title.text = "HINEL"
-	title.add_theme_font_size_override("font_size", 46)
-	title.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS)
+	title.add_theme_font_override("font", SteampunkTheme.get_display_font())
+	title.add_theme_font_size_override("font_size", 42)
+	title.add_theme_color_override("font_color", SteampunkTheme.COL_BRASS_BRIGHT)
+	title.add_theme_color_override("font_shadow_color", Color(0.05, 0.03, 0.02, 0.95))
+	title.add_theme_constant_override("shadow_offset_x", 3)
+	title.add_theme_constant_override("shadow_offset_y", 3)
 	right_v.add_child(title)
 
 	var sub: Label = Label.new()

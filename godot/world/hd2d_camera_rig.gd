@@ -18,6 +18,10 @@ var _lead: Vector3 = Vector3.ZERO
 var _trauma: float = 0.0
 var _shake_time: float = 0.0
 var _last_usec: int = 0
+var _whip_timer: float = 0.0
+var _whip_duration: float = 0.24
+var _whip_target: Vector3 = Vector3.ZERO
+var _whip_zoom: float = 0.0
 
 
 func _ready() -> void:
@@ -36,6 +40,7 @@ func snap_to_target() -> void:
 	if follow_target != null and is_instance_valid(follow_target):
 		_focus = follow_target.global_position
 		_lead = Vector3.ZERO
+	_whip_timer = 0.0
 	_snap_camera()
 
 
@@ -45,6 +50,15 @@ func add_trauma(amount: float) -> void:
 	if _trauma <= 0.0:
 		_last_usec = Time.get_ticks_usec()
 	_trauma = minf(_trauma + maxf(0.0, amount), 1.0)
+
+
+func trigger_whip_pan(target_world_pos: Vector3, zoom_punch: float = 4.5, duration: float = 0.26) -> void:
+	if GameState and GameState.reduce_shake:
+		zoom_punch *= 0.3
+	_whip_target = target_world_pos
+	_whip_zoom = clampf(zoom_punch, 0.0, 9.0)
+	_whip_duration = maxf(0.08, duration)
+	_whip_timer = _whip_duration
 
 
 func _snap_camera() -> void:
@@ -83,6 +97,13 @@ func _process(delta: float) -> void:
 		_lead = _lead.lerp(vel_lead, 1.0 - exp(-6.0 * real_dt))
 
 	var target_focus: Vector3 = _focus + _lead
+	var whip_w: float = 0.0
+	if _whip_timer > 0.0:
+		_whip_timer = maxf(0.0, _whip_timer - real_dt)
+		var u: float = _whip_timer / maxf(0.01, _whip_duration)
+		whip_w = sin(u * PI)
+		target_focus = target_focus.lerp(_whip_target, whip_w * 0.45)
+
 	var clamped: Vector3 = Vector3(
 		clampf(target_focus.x, bounds_xz.position.x, bounds_xz.end.x),
 		target_focus.y,
@@ -90,7 +111,9 @@ func _process(delta: float) -> void:
 	)
 	var desired_offset: Vector3 = combat_offset if in_combat_framing else base_offset
 	var desired_pos: Vector3 = clamped + desired_offset
-	global_position = global_position.lerp(desired_pos, 1.0 - exp(-7.5 * real_dt))
+	var follow_rate: float = 20.0 if whip_w > 0.05 else 7.5
+	global_position = global_position.lerp(desired_pos, 1.0 - exp(-follow_rate * real_dt))
+	camera.fov = lerpf(camera.fov, 40.0 - _whip_zoom * whip_w, 1.0 - exp(-18.0 * real_dt))
 
 	var shake_vec: Vector3 = Vector3.ZERO
 	if _trauma > 0.0:

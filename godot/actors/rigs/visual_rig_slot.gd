@@ -145,6 +145,59 @@ func trigger_attack_recoil() -> void:
 	_ext_recoil_timer = 0.22
 
 
+func play_combat_action(action_id: String, duration: float = 0.32, hold_ratio: float = 0.32) -> void:
+	if active_rig != null:
+		active_rig.play_combat_action(action_id, duration, hold_ratio)
+		return
+	_ext_recoil_timer = maxf(0.18, duration)
+
+
+func set_combat_stance(enabled: bool) -> void:
+	if active_rig != null:
+		active_rig.set_combat_stance(enabled)
+
+
+func set_shield_brace(enabled: bool) -> void:
+	if active_rig != null:
+		active_rig.set_shield_brace(enabled)
+
+
+func set_look_target(world_pos: Vector3) -> void:
+	if active_rig != null:
+		active_rig.set_look_target(world_pos)
+
+
+func clear_look_target() -> void:
+	if active_rig != null:
+		active_rig.clear_look_target()
+
+
+func set_overfit_stress(level: float) -> void:
+	if active_rig != null:
+		active_rig.set_overfit_stress(level)
+
+
+func set_fatigue_level(level: float) -> void:
+	if active_rig != null:
+		active_rig.set_fatigue_level(level)
+
+
+func set_cadence_burst(duration_sec: float = 0.22) -> void:
+	if active_rig != null:
+		active_rig.set_cadence_burst(duration_sec)
+
+
+func get_effective_cadence_fps() -> float:
+	if active_rig != null:
+		return active_rig.get_effective_cadence_fps()
+	return CharacterVisual3D.CADENCE_TWOS
+
+
+func trigger_eye_dart(yaw_offset: float = 0.14) -> void:
+	if active_rig != null and active_rig.has_method("trigger_eye_dart"):
+		active_rig.call("trigger_eye_dart", yaw_offset)
+
+
 func flash_tint(col: Color, duration: float = 0.16) -> void:
 	if active_rig != null:
 		active_rig.flash_tint(col, duration)

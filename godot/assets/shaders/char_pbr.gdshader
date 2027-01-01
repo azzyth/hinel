@@ -16,10 +16,24 @@ uniform float rim_amount : hint_range(0.0, 1.0) = 0.22;
 uniform float flash_mix : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 flash_color : source_color = vec3(1.0, 1.0, 1.0);
 
+global uniform bool is_mobile_tier;
+
+uniform float halftone_strength : hint_range(0.0, 0.4) = 0.14;
+
 void fragment() {
 	vec3 base = texture(albedo_tex, UV).rgb * tint;
 	vec3 orm = texture(orm_tex, UV).rgb;
 	vec3 mask = texture(mask_tex, UV).rgb;
+	// Subtle comic Ben-Day halftone dot accent in mid-dark recesses (PC tier)
+	if (!is_mobile_tier && halftone_strength > 0.001) {
+		float shadow_band = smoothstep(0.65, 0.18, orm.r);
+		if (shadow_band > 0.05) {
+			vec2 rot_p = vec2(FRAGCOORD.x + FRAGCOORD.y, FRAGCOORD.x - FRAGCOORD.y) * 0.24;
+			vec2 cell = fract(rot_p) - 0.5;
+			float dot_mask = 1.0 - step(0.32 * shadow_band, length(cell));
+			base = mix(base, base * vec3(0.76, 0.72, 0.84), dot_mask * halftone_strength);
+		}
+	}
 	ALBEDO = mix(base, flash_color, flash_mix);
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	AO = orm.r;

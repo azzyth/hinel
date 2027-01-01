@@ -10,6 +10,8 @@ var ui_layer: CanvasLayer = null
 var touch_ui: TouchControlsUI = null
 var title_ui: TitleScreenUI = null
 var hud_ui: HudOverlayUI = null
+var combat_fx_ui: CombatScreenFxUI = null
+var combat_deck_ui: CombatActionDeckUI = null
 var banter_ui: BanterOverlayUI = null
 var dialogue_ui: DialogueBoxUI = null
 var workbench_ui: CortexWorkbenchUI = null
@@ -37,10 +39,22 @@ func _ready() -> void:
 	ui_layer.name = "UILayer"
 	add_child(ui_layer)
 
+	combat_fx_ui = CombatScreenFxUI.new()
+	combat_fx_ui.name = "CombatScreenFxUI"
+	ui_layer.add_child(combat_fx_ui)
+	arena.set_screen_fx(combat_fx_ui)
+
 	var hud_scene: PackedScene = load("res://ui/hud.tscn") as PackedScene
 	hud_ui = hud_scene.instantiate() as HudOverlayUI if hud_scene != null else HudOverlayUI.new()
 	hud_ui.visible = false
 	ui_layer.add_child(hud_ui)
+
+	combat_deck_ui = CombatActionDeckUI.new()
+	combat_deck_ui.name = "CombatActionDeckUI"
+	ui_layer.add_child(combat_deck_ui)
+	combat_deck_ui.skill_slot_clicked.connect(arena.cast_skill_slot)
+	combat_deck_ui.skill_cycle_clicked.connect(arena.cycle_skill_page)
+	combat_deck_ui.threshold_shift_clicked.connect(arena.cycle_threshold_mode)
 
 	banter_ui = BanterOverlayUI.new()
 	banter_ui.set_blocked_callback(_is_banter_blocked)
@@ -88,6 +102,12 @@ func _ready() -> void:
 	if world.camera_rig != null and world.camera_rig.camera != null:
 		hud_ui.set_camera(world.camera_rig.camera)
 	arena.boss_hud_updated.connect(hud_ui.set_boss_hud)
+	arena.combat_deck_updated.connect(combat_deck_ui.update_deck)
+	if touch_ui != null:
+		arena.combat_deck_updated.connect(touch_ui.update_combat_deck)
+		touch_ui.skill_slot_clicked.connect(arena.cast_skill_slot)
+		touch_ui.skill_cycle_clicked.connect(arena.cycle_skill_page)
+		touch_ui.threshold_shift_clicked.connect(arena.cycle_threshold_mode)
 	arena.slow_mo_workbench_requested.connect(_on_combat_slow_mo_workbench)
 
 	# Wire Title Screen

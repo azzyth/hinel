@@ -1,11 +1,19 @@
 class_name CharacterVisual3D
 extends Node3D
 
-## Articulated 3D stylized character rig base for HINEL v1.10.
-## Provides standard pivot hierarchy (pelvis -> torso -> head/arms/cape/accessories,
-## pelvis -> legs), procedural idle/walk/dash/recoil animations, smooth yaw turning
-## with turn banking, stepped-FPS pose quantization (e.g. 10 FPS for bosses),
-## shader hit-flash, squash-and-stretch, and dash afterimage ghost trails.
+## Articulated 3D stylized character rig base for HINEL (v1.40+ Combat & Animation Overhaul).
+## Implements a locked 24 FPS timeline with dynamic mixed frame-rate cadence:
+## - On Twos (12 FPS): default locomotion, idle contrapposto, lip-sync & combat readiness
+## - On Threes/Fours (8-6 FPS): heavy holds, wind-up anticipation, shield brace, flinch
+## - On Ones (24 FPS): selective climax bursts (dash smear, parry counter, skill release)
+## Features stepped blocking poses, upper/lower body masking, additive recoil/overfit layers,
+## quaternion SLERP turning, look-at target tracking, squash-and-stretch, and echo trails.
+
+const TIMELINE_FPS: float = 24.0
+const CADENCE_ONES: float = 24.0
+const CADENCE_TWOS: float = 12.0
+const CADENCE_THREES: float = 8.0
+const CADENCE_FOURS: float = 6.0
 
 var pelvis: Node3D = null
 var torso: Node3D = null
@@ -17,11 +25,11 @@ var right_leg: Node3D = null
 var cape_coat: Node3D = null
 var accessories: Node3D = null
 
-@export var turn_speed: float = 12.0
-@export var walk_bob_height: float = 0.055
-@export var arm_swing_rad: float = 0.56
-@export var leg_swing_rad: float = 0.68
-@export var idle_breath_amp: float = 0.018
+@export var turn_speed: float = 15.0
+@export var walk_bob_height: float = 0.062
+@export var arm_swing_rad: float = 0.62
+@export var leg_swing_rad: float = 0.74
+@export var idle_breath_amp: float = 0.020
 
 var _pivots_ready: bool = false
 var _base_scale: Vector3 = Vector3.ONE
@@ -36,22 +44,47 @@ var _cape_rest_rot: Vector3 = Vector3.ZERO
 
 var _speed_ratio: float = 0.0
 var _is_dashing: bool = false
+var _combat_stance: bool = false
+var _shield_bracing: bool = false
 var _target_yaw: float = 0.0
+var _facing_quat: Quaternion = Quaternion.IDENTITY
 var _anim_time: float = 0.0
 var _walk_phase: float = 0.0
 var _turn_bank: float = 0.0
 
+# Stepped Combat Action State Machine (upper-body masked over locomotion)
+var _action_state: String = "idle"
+var _action_elapsed: float = 0.0
+var _action_duration: float = 0.0
+var _action_hold_ratio: float = 0.30
+
+# Legacy recoil timer kept in sync for backward compatibility
 var _attack_timer: float = 0.0
-var _attack_duration: float = 0.24
+var _attack_duration: float = 0.26
 var _attack_strength: float = 1.0
 
+# Additive layers (overfit heat vibration, fatigue breath, impulse kick)
+var _overfit_stress: float = 0.0
+var _fatigue_level: float = 0.0
+var _additive_kick: float = 0.0
+
+# Look-at threat tracking (clamped head/neck offset)
+var _has_look_target: bool = false
+var _look_target_world: Vector3 = Vector3.ZERO
+var _head_look_yaw: float = 0.0
+var _head_look_pitch: float = 0.0
+
+# Flash & squash feedback
 var _flash_timer: float = 0.0
 var _flash_duration: float = 0.16
 var _flash_color: Color = Color.WHITE
 var _flash_peak: float = 0.85
 
-var _stepped_fps: float = 0.0
+# Mixed-cadence 24fps stepper
+var _pinned_stepped_fps: float = 0.0 # >0 overrides dynamic cadence (e.g. bosses at 10 FPS)
+var _cadence_burst_timer: float = 0.0
 var _step_accum: float = 0.0
+var _current_cadence_fps: float = CADENCE_TWOS
 
 var _squash_tween: Tween = null
 var _cached_toon_mats: Array[ShaderMaterial] = []
@@ -65,6 +98,7 @@ func _init() -> void:
 func _ready() -> void:
 	_ensure_pivots()
 	_base_scale = scale
+	_facing_quat = Quaternion.from_euler(Vector3(0.0, rotation.y, 0.0))
 	_build_character_meshes()
 	_capture_rest_pose()
 	refresh_material_cache()
@@ -126,7 +160,7 @@ func _build_character_meshes() -> void:
 	pass
 
 
-## Optional virtual hook invoked whenever the pose updates (respects set_stepped_fps).
+## Optional virtual hook invoked whenever the stepped pose updates.
 func _on_pose_update(_delta: float, _anim_time_sec: float) -> void:
 	pass
 
@@ -173,7 +207,7 @@ func _try_register_mat(mat: Material) -> void:
 
 
 func set_move_state(speed_ratio: float, move_dir_xz: Vector2, is_dashing: bool = false) -> void:
-	_speed_ratio = clampf(speed_ratio, 0.0, 1.5)
+	_speed_ratio = clampf(speed_ratio, 0.0, 1.6)
 	_is_dashing = is_dashing
 	if move_dir_xz.length_squared() > 0.0009:
 		_target_yaw = atan2(move_dir_xz.x, move_dir_xz.y)
@@ -182,16 +216,83 @@ func set_move_state(speed_ratio: float, move_dir_xz: Vector2, is_dashing: bool =
 func set_facing_yaw(yaw_rad: float, immediate: bool = false) -> void:
 	_target_yaw = yaw_rad
 	if immediate:
+		_facing_quat = Quaternion.from_euler(Vector3(0.0, yaw_rad, 0.0))
 		rotation.y = yaw_rad
 
 
+func set_combat_stance(enabled: bool) -> void:
+	_combat_stance = enabled
+
+
+func set_shield_brace(enabled: bool) -> void:
+	_shield_bracing = enabled
+
+
+func set_overfit_stress(level: float) -> void:
+	_overfit_stress = clampf(level, 0.0, 1.0)
+
+
+func set_fatigue_level(level: float) -> void:
+	_fatigue_level = clampf(level, 0.0, 1.0)
+
+
+func set_look_target(world_pos: Vector3) -> void:
+	_has_look_target = true
+	_look_target_world = world_pos
+
+
+func clear_look_target() -> void:
+	_has_look_target = false
+
+
+func set_cadence_burst(duration_sec: float = 0.22) -> void:
+	_cadence_burst_timer = maxf(_cadence_burst_timer, duration_sec)
+
+
+func get_effective_cadence_fps() -> float:
+	if _pinned_stepped_fps > 0.0:
+		return _pinned_stepped_fps
+	if _cadence_burst_timer > 0.0 or _is_dashing:
+		return CADENCE_ONES
+	if _action_state == "heavy_hold" or _action_state == "flinch":
+		return CADENCE_FOURS
+	if _action_state == "skill_cast" and _action_duration > 0.0:
+		var u: float = _action_elapsed / _action_duration
+		if u < _action_hold_ratio:
+			return CADENCE_THREES # snappy wind-up / moving hold on threes
+		return CADENCE_ONES       # explosive release on ones
+	if _action_state == "parry_counter":
+		return CADENCE_ONES
+	if _shield_bracing and _speed_ratio < 0.15:
+		return CADENCE_THREES
+	return CADENCE_TWOS
+
+
+func get_action_state() -> String:
+	return _action_state
+
+
+func play_combat_action(action_id: String, duration: float = 0.32, hold_ratio: float = 0.32) -> void:
+	_action_state = action_id
+	_action_elapsed = 0.0
+	_action_duration = maxf(0.12, duration)
+	_action_hold_ratio = clampf(hold_ratio, 0.08, 0.68)
+	_attack_strength = 1.25 if (action_id == "strike_3" or action_id == "skill_cast" or action_id == "parry_counter") else 1.0
+	_attack_duration = _action_duration
+	_attack_timer = _action_duration
+	_additive_kick = 1.0
+	if action_id == "parry_counter" or action_id == "strike_3":
+		set_cadence_burst(0.22)
+	# Force immediate hard-cut pose snap (inertialization / snappy timing)
+	_step_accum = 1.0
+
+
 func trigger_attack_recoil() -> void:
-	_attack_strength = 1.0
-	_attack_timer = _attack_duration
+	play_combat_action("strike_1", 0.26, 0.25)
 
 
 func set_stepped_fps(fps: float) -> void:
-	_stepped_fps = maxf(0.0, fps)
+	_pinned_stepped_fps = maxf(0.0, fps)
 	_step_accum = 0.0
 
 
@@ -213,7 +314,7 @@ func pop_squash(stretch: Vector3 = Vector3(1.18, 0.84, 1.18)) -> void:
 	scale = _base_scale * stretch
 	_squash_tween = create_tween()
 	_squash_tween.set_ignore_time_scale(true)
-	_squash_tween.tween_property(self, "scale", _base_scale, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_squash_tween.tween_property(self, "scale", _base_scale, 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func spawn_afterimage(tint: Color = Color(0.32, 0.88, 0.78, 0.55), duration: float = 0.24) -> void:
@@ -235,7 +336,7 @@ func spawn_afterimage(tint: Color = Color(0.32, 0.88, 0.78, 0.55), duration: flo
 	ghost_mat.albedo_color = tint
 	ghost_mat.emission_enabled = true
 	ghost_mat.emission = Color(tint.r, tint.g, tint.b, 1.0)
-	ghost_mat.emission_energy_multiplier = 1.1
+	ghost_mat.emission_energy_multiplier = 1.25
 	ghost_mat.no_depth_test = false
 	ghost_mat.cull_mode = BaseMaterial3D.CULL_BACK
 
@@ -272,30 +373,56 @@ func _process(delta: float) -> void:
 	if not _pivots_ready:
 		return
 
+	if _cadence_burst_timer > 0.0:
+		_cadence_burst_timer = maxf(0.0, _cadence_burst_timer - delta)
+	if _additive_kick > 0.0:
+		_additive_kick = maxf(0.0, _additive_kick - delta * 6.5)
+
 	# Smooth flash decay every frame
 	if _flash_timer > 0.0:
 		_flash_timer = maxf(0.0, _flash_timer - delta)
 		var ratio: float = _flash_timer / maxf(0.01, _flash_duration)
 		_apply_flash_uniforms(ratio * _flash_peak)
 
-	# Smooth yaw rotation & turn banking (parent moves smoothly at 60 FPS)
-	var yaw_diff: float = wrapf(_target_yaw - rotation.y, -PI, PI)
+	# Quaternion SLERP yaw turning (gimbal-lock free) + turn banking
+	var target_q: Quaternion = Quaternion.from_euler(Vector3(0.0, _target_yaw, 0.0))
 	var turn_t: float = 1.0 - exp(-turn_speed * delta)
-	rotation.y = lerp_angle(rotation.y, _target_yaw, turn_t)
-	var desired_bank: float = clampf(-yaw_diff * 0.22 * maxf(0.25, _speed_ratio), -0.22, 0.22)
-	_turn_bank = lerpf(_turn_bank, desired_bank, 1.0 - exp(-10.0 * delta))
+	_facing_quat = _facing_quat.slerp(target_q, turn_t).normalized()
+	var new_yaw: float = _facing_quat.get_euler().y
+	var yaw_diff: float = wrapf(_target_yaw - new_yaw, -PI, PI)
+	rotation.y = new_yaw
+	var desired_bank: float = clampf(-yaw_diff * 0.24 * maxf(0.28, _speed_ratio), -0.26, 0.26)
+	_turn_bank = lerpf(_turn_bank, desired_bank, 1.0 - exp(-12.0 * delta))
 
-	# Stepped FPS pose quantization (e.g. 10 FPS for Negative Frontal bosses)
-	if _stepped_fps > 0.0:
-		var step_dt: float = 1.0 / _stepped_fps
-		_step_accum += delta
-		if _step_accum < step_dt:
-			return
-		var consumed: float = floorf(_step_accum / step_dt) * step_dt
-		_step_accum -= consumed
-		_update_procedural_pose(consumed)
+	# Look-at threat angle calculation (clamped to natural neck range)
+	if _has_look_target and is_inside_tree():
+		var to_t: Vector3 = _look_target_world - (global_position + Vector3(0.0, 1.35, 0.0))
+		if to_t.length_squared() > 0.04:
+			var world_yaw: float = atan2(to_t.x, to_t.z)
+			var rel_yaw: float = clampf(wrapf(world_yaw - rotation.y, -PI, PI), -0.78, 0.78)
+			var horiz: float = maxf(0.2, Vector2(to_t.x, to_t.z).length())
+			var rel_pitch: float = clampf(-atan2(to_t.y, horiz), -0.32, 0.28)
+			_head_look_yaw = lerpf(_head_look_yaw, rel_yaw, 1.0 - exp(-14.0 * delta))
+			_head_look_pitch = lerpf(_head_look_pitch, rel_pitch, 1.0 - exp(-14.0 * delta))
 	else:
-		_update_procedural_pose(delta)
+		_head_look_yaw = lerpf(_head_look_yaw, 0.0, 1.0 - exp(-10.0 * delta))
+		_head_look_pitch = lerpf(_head_look_pitch, 0.0, 1.0 - exp(-10.0 * delta))
+
+	# Mixed-cadence stepped 24 FPS timeline
+	_current_cadence_fps = get_effective_cadence_fps()
+	var step_dt: float = 1.0 / maxf(4.0, _current_cadence_fps)
+	_step_accum += delta
+	if _step_accum < step_dt:
+		return
+	var consumed: float = minf(0.12, floorf(_step_accum / step_dt) * step_dt)
+	_step_accum = fmod(_step_accum, step_dt)
+	_update_procedural_pose(consumed)
+
+
+func _step_wave(phase: float, steps: int = 4) -> float:
+	# Quantizes a sine wave into snappy stepped blocking poses (contact/down/passing/up).
+	var q: float = floorf((phase / TAU) * float(steps)) / float(steps) * TAU
+	return sin(q)
 
 
 func _update_procedural_pose(dt: float) -> void:
@@ -303,70 +430,195 @@ func _update_procedural_pose(dt: float) -> void:
 	if _attack_timer > 0.0:
 		_attack_timer = maxf(0.0, _attack_timer - dt)
 
+	# Advance combat action state machine
+	if _action_duration > 0.0 and _action_state != "idle":
+		_action_elapsed += dt
+		if _action_elapsed >= _action_duration:
+			_action_state = "idle"
+			_action_elapsed = 0.0
+			_action_duration = 0.0
+
 	var walk_w: float = clampf(_speed_ratio, 0.0, 1.0)
 	if walk_w > 0.04:
-		_walk_phase += dt * lerpf(6.0, 12.2, walk_w)
+		_walk_phase += dt * lerpf(6.8, 13.0, walk_w)
 	else:
-		# Settle walk phase smoothly toward neutral
-		_walk_phase = lerpf(_walk_phase, roundf(_walk_phase / PI) * PI, clampf(dt * 8.0, 0.0, 1.0))
+		_walk_phase = lerpf(_walk_phase, roundf(_walk_phase / PI) * PI, clampf(dt * 12.0, 0.0, 1.0))
 
-	var breath: float = sin(_anim_time * 2.6)
-	var swing: float = sin(_walk_phase)
+	# Fatigue-amplified breath + stepped locomotion cycle (contact, down, passing, up)
+	var breath_freq: float = 2.6 + _fatigue_level * 1.8
+	var breath: float = sin(_anim_time * breath_freq) * (1.0 + _fatigue_level * 0.65)
+	var swing: float = _step_wave(_walk_phase, 8) if walk_w > 0.1 else sin(_walk_phase)
 	var bob: float = absf(swing) * walk_bob_height * walk_w
 
-	# Attack recoil curve: sharp snap then elastic settle
-	var atk_t: float = 0.0
-	if _attack_timer > 0.0:
-		var u: float = _attack_timer / maxf(0.01, _attack_duration)
-		atk_t = sin(u * PI) * _attack_strength
+	# Contrapposto & combat readiness center-of-mass shift
+	var stance_w: float = (1.0 if _combat_stance else 0.0) * (1.0 - walk_w * 0.65)
+	var contrapposto_hip: float = 0.12 * stance_w + (0.06 if not _combat_stance and walk_w < 0.08 else 0.0)
+	var contrapposto_roll: float = -0.045 * stance_w
 
+	# Compute stepped upper-body combat keyframe offsets (anticipation -> moving hold -> explosive release)
+	var act_pelvis_y: float = 0.0
+	var act_pelvis_yaw: float = 0.0
+	var act_torso_rot: Vector3 = Vector3.ZERO
+	var act_larm_rot: Vector3 = Vector3.ZERO
+	var act_rarm_rot: Vector3 = Vector3.ZERO
+	var act_cape_flare: float = 0.0
+
+	if _action_state != "idle" and _action_duration > 0.0:
+		var u: float = clampf(_action_elapsed / _action_duration, 0.0, 1.0)
+		var micro_tremor: float = sin(_anim_time * 48.0) * 0.035 # moving hold pressurized vibration
+		match _action_state:
+			"strike_1": # Prototype Strike: crisp snap-point anticipation -> forward punch
+				if u < _action_hold_ratio:
+					act_pelvis_y = -0.05
+					act_pelvis_yaw = -0.22
+					act_torso_rot = Vector3(0.08, -0.34, 0.04)
+					act_rarm_rot = Vector3(0.55, 0.0, -0.35)
+					act_larm_rot = Vector3(-0.35, 0.0, 0.28)
+				elif u < 0.72:
+					act_pelvis_y = 0.02
+					act_pelvis_yaw = 0.28
+					act_torso_rot = Vector3(0.22, 0.46, -0.06)
+					act_rarm_rot = Vector3(-1.38, 0.0, -0.18)
+					act_larm_rot = Vector3(0.45, 0.0, 0.34)
+					act_cape_flare = 0.34
+				else:
+					act_torso_rot = Vector3(0.10, 0.16, 0.0)
+					act_rarm_rot = Vector3(-0.65, 0.0, -0.12)
+			"strike_2": # Train/Val Partition: wide cross-body calibration slash
+				if u < _action_hold_ratio:
+					act_pelvis_y = -0.07
+					act_pelvis_yaw = 0.30
+					act_torso_rot = Vector3(0.12, 0.48, -0.08)
+					act_rarm_rot = Vector3(-0.85, 0.35, -0.82)
+					act_larm_rot = Vector3(-0.65, 0.0, 0.45)
+				elif u < 0.74:
+					act_pelvis_y = 0.03
+					act_pelvis_yaw = -0.36
+					act_torso_rot = Vector3(0.24, -0.56, 0.10)
+					act_rarm_rot = Vector3(-1.12, -0.45, 0.42)
+					act_larm_rot = Vector3(0.55, 0.0, 0.48)
+					act_cape_flare = 0.46
+				else:
+					act_torso_rot = Vector3(0.08, -0.22, 0.04)
+					act_rarm_rot = Vector3(-0.48, -0.15, 0.15)
+			"strike_3": # Gradient Bolt Finisher: deep crouch wind-up -> double-hand surge
+				if u < _action_hold_ratio:
+					act_pelvis_y = -0.12
+					act_pelvis_yaw = -0.32
+					act_torso_rot = Vector3(0.24 + micro_tremor, -0.42, 0.08)
+					act_rarm_rot = Vector3(0.75, 0.0, -0.55)
+					act_larm_rot = Vector3(0.55, 0.0, 0.48)
+				elif u < 0.78:
+					act_pelvis_y = 0.05
+					act_pelvis_yaw = 0.36
+					act_torso_rot = Vector3(-0.10, 0.52, -0.08)
+					act_rarm_rot = Vector3(-1.55, 0.0, -0.10)
+					act_larm_rot = Vector3(-1.25, 0.0, 0.16)
+					act_cape_flare = 0.62
+				else:
+					act_torso_rot = Vector3(0.06, 0.18, 0.0)
+					act_rarm_rot = Vector3(-0.72, 0.0, -0.12)
+			"skill_cast", "heavy_hold": # Iconic Cortex Command moving hold -> release
+				if u < _action_hold_ratio:
+					act_pelvis_y = -0.10
+					act_torso_rot = Vector3(0.18 + micro_tremor, -0.28 + micro_tremor, 0.06)
+					act_rarm_rot = Vector3(-1.85 + micro_tremor, 0.0, -0.42)
+					act_larm_rot = Vector3(-0.95, 0.0, 0.52)
+					act_cape_flare = 0.28
+				elif u < 0.76:
+					act_pelvis_y = 0.04
+					act_pelvis_yaw = 0.24
+					act_torso_rot = Vector3(0.20, 0.38, -0.06)
+					act_rarm_rot = Vector3(-1.42, 0.0, -0.12)
+					act_larm_rot = Vector3(-1.18, 0.0, 0.35)
+					act_cape_flare = 0.58
+				else:
+					act_torso_rot = Vector3(0.06, 0.12, 0.0)
+					act_rarm_rot = Vector3(-0.62, 0.0, -0.18)
+			"parry_counter": # Early Stop precision parry -> open teal counter flash
+				if u < 0.28:
+					act_pelvis_y = -0.09
+					act_torso_rot = Vector3(0.16, -0.35, 0.08)
+					act_larm_rot = Vector3(-1.28, 0.45, 0.55)
+					act_rarm_rot = Vector3(-1.15, -0.35, -0.45)
+				else:
+					act_pelvis_y = 0.04
+					act_torso_rot = Vector3(-0.14, 0.42, -0.08)
+					act_larm_rot = Vector3(-0.45, 0.0, 0.95)
+					act_rarm_rot = Vector3(-1.48, 0.0, -0.75)
+					act_cape_flare = 0.65
+			"flinch": # Heavy stagger override pose
+				act_pelvis_y = -0.06
+				act_torso_rot = Vector3(-0.28 + micro_tremor, 0.22, -0.14)
+				act_larm_rot = Vector3(-0.55, 0.0, 0.62)
+				act_rarm_rot = Vector3(-0.48, 0.0, -0.62)
+				act_cape_flare = 0.38
+
+	# Shield brace override (compatible with running sideways via upper-body mask)
+	var brace_w: float = 1.0 if (_shield_bracing and _action_state == "idle") else 0.0
+	if brace_w > 0.0:
+		act_pelvis_y -= 0.07 * brace_w
+		act_torso_rot += Vector3(0.16, -0.26, 0.05) * brace_w
+		act_larm_rot += Vector3(-1.12, 0.35, 0.42) * brace_w
+		act_rarm_rot += Vector3(-0.92, -0.25, -0.28) * brace_w
+
+	# Additive overfit heat tremor & shot kick
+	var overfit_jit: float = sin(_anim_time * 54.0) * 0.04 * _overfit_stress
 	var dash_w: float = 1.0 if _is_dashing else 0.0
 
-	# Pelvis: idle breath + walk bounce + subtle hip twist + turn banking
-	pelvis.position = _pelvis_rest_pos + Vector3(0.0, breath * idle_breath_amp * (1.0 - walk_w * 0.5) + bob - dash_w * 0.08, 0.0)
+	# Pelvis: CoM drop on anticipation/brace/dash + stepped stride bounce + contrapposto
+	pelvis.position = _pelvis_rest_pos + Vector3(
+		0.0,
+		breath * idle_breath_amp * (1.0 - walk_w * 0.5) + bob - dash_w * 0.11 + act_pelvis_y,
+		0.0
+	)
 	pelvis.rotation = Vector3(
-		dash_w * 0.16,
-		swing * 0.08 * walk_w + atk_t * 0.24,
-		_turn_bank
+		dash_w * 0.22,
+		swing * 0.09 * walk_w + contrapposto_hip + act_pelvis_yaw + overfit_jit,
+		_turn_bank + contrapposto_roll
 	)
 
-	# Torso: breathing pitch + walk lean + dash lean + attack twist
+	# Torso: line-of-action pitch/twist + upper-body masked combat action + additive kick
 	torso.rotation = _torso_rest_rot + Vector3(
-		breath * 0.025 + walk_w * 0.10 + dash_w * 0.30 + atk_t * 0.18,
-		-swing * 0.10 * walk_w - atk_t * 0.42,
-		_turn_bank * 0.35
-	)
+		breath * 0.028 + walk_w * 0.12 + dash_w * 0.36 + stance_w * 0.09 - _additive_kick * 0.06,
+		-swing * 0.11 * walk_w - contrapposto_hip * 0.8 + overfit_jit,
+		_turn_bank * 0.38 - contrapposto_roll * 0.7
+	) + act_torso_rot
 
-	# Head: subtle counter-stabilization during dash/walk + breathing nod
+	# Head: look-at tracking + counter-stabilization during dash/stance
 	head.rotation = _head_rest_rot + Vector3(
-		-breath * 0.02 - dash_w * 0.20 - atk_t * 0.08,
-		swing * 0.05 * walk_w + atk_t * 0.18,
+		-breath * 0.022 - dash_w * 0.22 + _head_look_pitch,
+		swing * 0.05 * walk_w + _head_look_yaw * 0.85,
 		-_turn_bank * 0.45
 	)
 
-	# Legs: opposing walk stride or wide dash stride
+	# Legs (lower body mask): stepped stride cycles or dynamic combat split stance
 	var leg_stride: float = swing * leg_swing_rad * walk_w
-	left_leg.rotation = _left_leg_rest_rot + Vector3(leg_stride - dash_w * 0.35, 0.0, 0.0)
-	right_leg.rotation = _right_leg_rest_rot + Vector3(-leg_stride + dash_w * 0.42, 0.0, 0.0)
+	var stance_split: float = 0.20 * stance_w
+	left_leg.rotation = _left_leg_rest_rot + Vector3(leg_stride - dash_w * 0.42 - stance_split, 0.0, 0.04 * stance_w)
+	right_leg.rotation = _right_leg_rest_rot + Vector3(-leg_stride + dash_w * 0.50 + stance_split, 0.0, -0.04 * stance_w)
 
-	# Arms: counter-swinging walk + swept-back dash + punchy right-arm recoil
-	var arm_stride: float = swing * arm_swing_rad * walk_w
+	# Arms (upper body mask): suppresses swing when executing a combat action or bracing
+	var action_mask: float = 0.18 if (_action_state != "idle" or brace_w > 0.0) else 1.0
+	var arm_stride: float = swing * arm_swing_rad * walk_w * action_mask
+	var ready_arm_l: float = -0.34 * stance_w * action_mask
+	var ready_arm_r: float = -0.24 * stance_w * action_mask
 	left_arm.rotation = _left_arm_rest_rot + Vector3(
-		-arm_stride - dash_w * 0.52 + atk_t * 0.25,
+		-arm_stride - dash_w * 0.62 + ready_arm_l,
 		0.0,
-		0.06 + breath * 0.025 + dash_w * 0.18
-	)
+		0.07 + breath * 0.025 + dash_w * 0.22 + 0.12 * stance_w
+	) + act_larm_rot
 	right_arm.rotation = _right_arm_rest_rot + Vector3(
-		arm_stride - dash_w * 0.52 - atk_t * 1.15,
+		arm_stride - dash_w * 0.62 + ready_arm_r,
 		0.0,
-		-0.06 - breath * 0.025 - dash_w * 0.18
-	)
+		-0.07 - breath * 0.025 - dash_w * 0.22 - 0.12 * stance_w
+	) + act_rarm_rot
 
-	# Cape / coat tail: reactive trail flare on walk, dash, and attack
+	# Cape / coat tail: exaggerated follow-through & overlapping secondary action
 	cape_coat.rotation = _cape_rest_rot + Vector3(
-		-0.05 - walk_w * 0.16 - bob * 1.8 - dash_w * 0.48 - atk_t * 0.22,
+		-0.06 - walk_w * 0.20 - bob * 2.1 - dash_w * 0.58 - act_cape_flare,
 		0.0,
-		sin(_anim_time * 3.1) * 0.03 * (0.4 + walk_w) - _turn_bank * 0.65
+		sin(_anim_time * 3.4) * 0.035 * (0.4 + walk_w) - _turn_bank * 0.78
 	)
 
 	_on_pose_update(dt, _anim_time)

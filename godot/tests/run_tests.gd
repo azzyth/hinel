@@ -34,6 +34,7 @@ func _initialize() -> void:
 		"test_phase3_bab4_bab5_and_submaps",
 		"test_phase4_finale_and_mc_negafront",
 		"test_ml_evolution_classifiers_and_skill_tree",
+		"test_ml_combat_skills_and_24fps_cadence",
 	]
 
 	for t: String in tests:
@@ -989,3 +990,36 @@ func test_ml_evolution_classifiers_and_skill_tree() -> bool:
 	var eff_old: Array[String] = SkillTreeSystem.get_effective_unlocked_nodes(p, old_r, db.skill_nodes)
 	assert_true(eff_old.has("core-prototype"), "Legacy save without unlocked_skills safely resolves starter & story stars")
 	return true
+
+
+func test_ml_combat_skills_and_24fps_cadence() -> bool:
+	var r: Dictionary = CortexState.create_initial_robot()
+	var starter: Array[Dictionary] = MlCombatSkills.get_unlocked_skills(r, false)
+	assert_eq(starter.size(), 4, "Starter robot unlocks 4 core ML combat skills on Page 1")
+	var all_dev: Array[Dictionary] = MlCombatSkills.get_unlocked_skills(r, true)
+	assert_eq(all_dev.size(), 12, "Dev mode exposes all 12 ML combat skills across 3 pages")
+	var p2: Dictionary = MlCombatSkills.get_hotbar_page(r, 1, true)
+	assert_eq(int(p2["total_pages"]), 3, "12 skills paginate into 3 hotbar pages")
+	assert_eq((p2["slots"] as Array).size(), 4, "Page 2 holds 4 skills")
+
+	# Threshold Shift cycling & combo multiplier scaling
+	assert_eq(MlCombatSkills.next_threshold_mode("balanced"), "precision", "Threshold shifts balanced -> precision")
+	assert_eq(MlCombatSkills.next_threshold_mode("precision"), "recall", "Threshold shifts precision -> recall")
+	assert_eq(MlCombatSkills.next_threshold_mode("recall"), "balanced", "Threshold shifts recall -> balanced")
+	var m_base: float = MlCombatSkills.compute_combo_multiplier(0, "balanced", false, 1.2, false)
+	var m_fin: float = MlCombatSkills.compute_combo_multiplier(2, "precision", true, 1.4, true)
+	assert_true(m_fin > m_base * 2.0, "Combo finisher + Precision + F1 Overdrive + Weakpoint scales strongly")
+
+	# 24 FPS mixed-cadence animation rig checks
+	var rig: CharacterVisual3D = CharacterVisual3D.new()
+	assert_eq(rig.get_effective_cadence_fps(), CharacterVisual3D.CADENCE_TWOS, "Default rig cadence is 12 FPS (on twos)")
+	rig.set_shield_brace(true)
+	assert_eq(rig.get_effective_cadence_fps(), CharacterVisual3D.CADENCE_THREES, "Shield brace holds on threes (8 FPS)")
+	rig.set_shield_brace(false)
+	rig.play_combat_action("heavy_hold", 0.4, 0.5)
+	assert_eq(rig.get_effective_cadence_fps(), CharacterVisual3D.CADENCE_FOURS, "Heavy hold drops to on fours (6 FPS)")
+	rig.play_combat_action("parry_counter", 0.35, 0.25)
+	assert_eq(rig.get_effective_cadence_fps(), CharacterVisual3D.CADENCE_ONES, "Parry counter snaps to on ones (24 FPS)")
+	rig.free()
+	return true
+

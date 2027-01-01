@@ -74,6 +74,15 @@ func _build_clips() -> void:
 	_clips["slow_mo_off"] = _synth_tone(200.0, 560.0, 0.16, "sine", 0.35)
 	_clips["phase_shift"] = _synth_tone(140.0, 420.0, 0.35, "saw", 0.45)
 	_clips["victory"] = _synth_tone(440.0, 880.0, 0.32, "triangle", 0.45)
+	_clips["parry_clang"] = _synth_tone(960.0, 1480.0, 0.19, "triangle", 0.55)
+	_clips["skill_cast"] = _synth_tone(320.0, 760.0, 0.20, "saw", 0.44)
+	_clips["ensemble_chord"] = _synth_tone(392.0, 1175.0, 0.26, "triangle", 0.48)
+	_clips["kmeans_pulse"] = _synth_tone(240.0, 620.0, 0.28, "sine", 0.48)
+	_clips["backprop_chain"] = _synth_tone(880.0, 210.0, 0.30, "saw", 0.50)
+	_clips["overfit_clank"] = _synth_tone(175.0, 95.0, 0.14, "square", 0.38)
+	_clips["threshold_shift"] = _synth_tone(480.0, 720.0, 0.08, "square", 0.32)
+	_clips["combo_finisher"] = _synth_tone(260.0, 580.0, 0.22, "saw", 0.50)
+	_clips["impact_boom"] = _synth_tone(125.0, 48.0, 0.24, "saw", 0.56)
 
 
 func set_ambience_track(track_id: String) -> void:

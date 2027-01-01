@@ -2,9 +2,12 @@ class_name RigModel
 extends CharacterVisual3D
 
 ## Skinned 3D character built by tools/characters3d (A-pose bind, PBR atlas, blendshapes).
-## The base class still animates its pivot nodes; this rig copies those rotations onto the
-## skeleton, adds knee and elbow bends with joint corrective shapes, plants the feet with IK
-## while idle (FK while moving) and lets spring bones drive hair, coat tails and scarves.
+## Drives Skeleton3D from the locked 24 FPS mixed-cadence pivot poses with:
+## - Knee/elbow bends + joint corrective shapes (JCM)
+## - TwoBoneIK3D foot locking while standing/bracing, crisp FK stride when moving
+## - SpringBoneSimulator3D hair, coat tails & scarf secondary motion
+## - Expressive 3D face acting: eye darts/saccades, tension blink cadence, brow-cheek coupling,
+##   and on-twos viseme lip-sync quantization.
 
 const MODEL_DIR: String = "res://assets/characters3d/"
 const PBR_SHADER: String = "res://assets/shaders/char_pbr.gdshader"
@@ -17,7 +20,7 @@ const EXPRESSIONS: Dictionary = {
 	"smile": {"mouthSmile": 1.0, "browUp": 0.35},
 	"sad": {"mouthFrown": 0.9, "browSad": 1.0, "eyeBlink": 0.25},
 	"worried": {"browSad": 0.8, "mouthFrown": 0.45, "eyeWide": 0.5},
-	"determined": {"browDown": 1.0, "mouthFrown": 0.2},
+	"determined": {"browDown": 1.0, "mouthFrown": 0.25},
 	"surprised": {"eyeWide": 1.0, "browUp": 1.0, "jawOpen": 0.55},
 }
 
@@ -39,6 +42,8 @@ var _blink_left: float = 0.0
 var _gesture_left: float = 0.0
 var _expression: String = "neutral"
 var _mouth: float = 0.0
+var _saccade_yaw: float = 0.0
+var _saccade_wait: float = 1.4
 var _last_position: Vector3 = Vector3.INF
 
 
@@ -88,6 +93,7 @@ func _build_character_meshes() -> void:
 	_build_leg_ik()
 	_build_springs()
 	_blink_wait = 1.0 + fmod(float(absi(hash(character_id))) * 0.001, 2.5)
+	_saccade_wait = 0.8 + fmod(float(absi(hash(character_id))) * 0.002, 1.8)
 	_anim_time = fmod(float(absi(hash(character_id))) * 0.01, 2.0)
 	apply_pose()
 
@@ -182,8 +188,8 @@ func _build_springs() -> void:
 		springs.set_end_bone_name(i, chains[i][1])
 		springs.set_extend_end_bone(i, true)
 		springs.set_end_bone_length(i, 0.07)
-		springs.set_stiffness(i, 1.2 if head_gear else 2.2)
-		springs.set_drag(i, 0.55)
+		springs.set_stiffness(i, 1.35 if head_gear else 2.4)
+		springs.set_drag(i, 0.58)
 		springs.set_gravity(i, 0.0)
 
 
@@ -209,7 +215,12 @@ func _set_shape(shape: String, value: float) -> void:
 		body_mesh.set_blend_shape_value(idx, clampf(value, 0.0, 1.0))
 
 
-## Copies the animated pivots (plus procedural joint bends) onto the skeleton.
+func trigger_eye_dart(yaw_offset: float = 0.14) -> void:
+	_saccade_yaw = clampf(yaw_offset, -0.22, 0.22)
+	_saccade_wait = 0.45
+
+
+## Copies the stepped 24fps pivots (plus combat elbows/knees & face acting) onto the skeleton.
 func apply_pose() -> void:
 	if skeleton == null:
 		return
@@ -226,50 +237,82 @@ func apply_pose() -> void:
 			offset = (_rest_basis[parent] as Basis).inverse() * offset
 		skeleton.set_bone_pose_position(hips, skeleton.get_bone_rest(hips).origin + offset)
 		_rotate_bone("hips", Basis.from_euler(pelvis.rotation))
+
 	var half_torso: Basis = Basis.from_euler(torso.rotation * 0.5)
 	_rotate_bone("spine", half_torso)
 	_rotate_bone("chest", half_torso)
-	_rotate_bone("neck", Basis.from_euler(head.rotation * 0.4))
-	_rotate_bone("head", Basis.from_euler(head.rotation * 0.6))
+	var head_rot: Vector3 = head.rotation + Vector3(0.0, _saccade_yaw, 0.0)
+	_rotate_bone("neck", Basis.from_euler(head_rot * 0.42))
+	_rotate_bone("head", Basis.from_euler(head_rot * 0.58))
 
 	var relax: float = ARM_RELAX if character_id != "automaton" else 0.0
 	var wave: float = 0.0
 	if _gesture_left > 0.0:
 		wave = clampf(minf(_gesture_left, GESTURE_TIME - _gesture_left) * 4.0, 0.0, 1.0)
+
+	var bracing: bool = _shield_bracing and _action_state == "idle"
 	for side: String in ["l", "r"]:
 		var left: bool = side == "l"
 		var arm: Node3D = left_arm if left else right_arm
 		var down: float = -relax if left else relax
 		var raise: float = 0.0 if left else wave
-		var arm_basis: Basis = Basis.from_euler(arm.rotation) * _euler(0.0, 0.0, down * (1.0 - raise * 0.35))
+		var action_open: float = 0.45 if (_action_state != "idle" or bracing) else 0.0
+		var arm_basis: Basis = Basis.from_euler(arm.rotation) * _euler(0.0, 0.0, down * (1.0 - maxf(raise * 0.35, action_open)))
 		arm_basis = _euler(-raise * 0.75) * arm_basis
-		var elbow: float = 0.16 + walk * (0.35 + 0.25 * maxf(0.0, -swing if left else swing)) + raise * 1.35
-		if not left:
-			elbow += atk * 0.9
+		var elbow: float = 0.18 + walk * (0.38 + 0.28 * maxf(0.0, -swing if left else swing)) + raise * 1.35
+		if _combat_stance:
+			elbow += 0.32
+		if bracing:
+			elbow += 0.95 if left else 0.72
+		if _action_state != "idle":
+			if not left:
+				elbow += atk * 0.95
+			elif _action_state == "strike_3" or _action_state == "skill_cast" or _action_state == "parry_counter":
+				elbow += atk * 0.85
 		_rotate_bone("upper_arm_" + side, arm_basis)
-		_rotate_bone("forearm_" + side, _euler(-elbow))
+		_rotate_bone("forearm_" + side, _euler(-minf(1.95, elbow)))
 		var twist: float = raise * sin(_anim_time * 10.0) * 0.5
+		if _action_state == "strike_2" and not left:
+			twist += 0.55
 		_rotate_bone("forearm_twist_" + side, _euler(0.0, twist * 0.5))
 		_rotate_bone("hand_" + side, _euler(0.0, twist, 0.0))
-		_set_shape("jcm_elbow_" + side, elbow / 1.5)
+		_set_shape("jcm_elbow_" + side, minf(1.0, elbow / 1.5))
 
 		var leg: Node3D = left_leg if left else right_leg
-		var knee: float = maxf(0.0, -swing if left else swing) * 1.15 * walk
+		var stance_knee: float = 0.24 if (_combat_stance and walk < 0.15) else 0.0
+		var knee: float = maxf(0.0, -swing if left else swing) * 1.18 * walk + stance_knee + (0.28 if bracing else 0.0)
 		_rotate_bone("thigh_" + side, Basis.from_euler(leg.rotation))
-		_rotate_bone("shin_" + side, _euler(knee))
+		_rotate_bone("shin_" + side, _euler(minf(1.5, knee)))
 		_rotate_bone("foot_" + side, _euler(-(leg.rotation.x + knee) * 0.55))
-		_set_shape("jcm_knee_" + side, knee / 1.3)
+		_set_shape("jcm_knee_" + side, minf(1.0, knee / 1.3))
 
-	# IK while standing keeps the soles planted under the breathing hips; FK takes over when moving.
+	# Foot locking via TwoBoneIK3D while idle/braced; FK stride takes over cleanly during movement/dash.
 	if leg_ik != null:
 		leg_ik.influence = 1.0 - clampf(walk * 5.0 + (1.0 if _is_dashing else 0.0), 0.0, 1.0)
 	_apply_face(breath)
 
 
 func _apply_face(_breath: float) -> void:
-	var weights: Dictionary = (EXPRESSIONS.get(_expression, {}) as Dictionary).duplicate()
+	var expr_key: String = _expression
+	if _combat_stance and expr_key == "neutral":
+		if _action_state == "flinch" or _overfit_stress >= 0.6:
+			expr_key = "worried"
+		elif _action_state != "idle" or _shield_bracing:
+			expr_key = "determined"
+	var weights: Dictionary = (EXPRESSIONS.get(expr_key, {}) as Dictionary).duplicate()
+
+	# Brow-cheek coupling during intense holds, skills, and overfit strain
+	if _action_state == "heavy_hold" or _action_state == "skill_cast" or _action_state == "strike_3":
+		weights["browDown"] = maxf(float(weights.get("browDown", 0.0)), 0.95)
+		weights["mouthFrown"] = maxf(float(weights.get("mouthFrown", 0.0)), 0.40)
+	elif _action_state == "parry_counter":
+		weights["eyeWide"] = maxf(float(weights.get("eyeWide", 0.0)), 0.55)
+		weights["browDown"] = maxf(float(weights.get("browDown", 0.0)), 0.85)
+
 	if _mouth > 0.0:
-		weights["jawOpen"] = maxf(float(weights.get("jawOpen", 0.0)), _mouth)
+		# Quantize viseme jaw opening on stepped levels (0.0, 0.35, 0.72)
+		var q_mouth: float = roundf(_mouth * 3.0) / 3.0
+		weights["jawOpen"] = maxf(float(weights.get("jawOpen", 0.0)), q_mouth)
 	if _blink_left > 0.0:
 		weights["eyeBlink"] = 1.0
 		weights["eyeWide"] = 0.0
@@ -289,14 +332,28 @@ func play_gesture() -> void:
 
 
 func _on_pose_update(delta: float, _time_sec: float) -> void:
+	# Tension-reactive blink cadence (shorter intervals during combat or overfit stress)
 	_blink_wait -= delta
 	_blink_left = maxf(0.0, _blink_left - delta)
 	if _blink_wait <= 0.0:
-		_blink_left = 0.13
-		_blink_wait = 2.2 + fmod(_anim_time * 0.73, 2.4)
+		_blink_left = 0.12
+		var base_cd: float = 1.35 if (_combat_stance or _overfit_stress > 0.3) else 2.4
+		_blink_wait = base_cd + fmod(_anim_time * 0.73, 1.8)
+
+	# Natural eye darts / saccades scanning arena threats
+	_saccade_wait -= delta
+	if _saccade_wait <= 0.0:
+		if _combat_stance:
+			_saccade_yaw = (0.14 if fmod(_anim_time * 3.7, 2.0) > 1.0 else -0.14) if _action_state == "idle" else 0.0
+			_saccade_wait = 0.85 + fmod(_anim_time * 0.41, 0.9)
+		else:
+			_saccade_yaw = 0.0
+			_saccade_wait = 2.0
+
 	if _gesture_left > 0.0:
 		_gesture_left = maxf(0.0, _gesture_left - delta)
-		_mouth = maxf(0.0, sin(_anim_time * 17.0)) * 0.6 if _gesture_left > 0.0 else 0.0
+		# On-twos stepped phoneme mouth cycle
+		_mouth = maxf(0.0, sin(_anim_time * 16.0)) * 0.68 if _gesture_left > 0.0 else 0.0
 	apply_pose()
 	if model != null and _floating:
 		model.position.y = 0.16 + sin(_anim_time * 2.0) * 0.07
@@ -328,6 +385,9 @@ func spawn_afterimage(tint: Color = Color(0.32, 0.88, 0.78, 0.55), duration: flo
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.albedo_color = tint
+	mat.emission_enabled = true
+	mat.emission = Color(tint.r, tint.g, tint.b, 1.0)
+	mat.emission_energy_multiplier = 1.2
 	for mesh: MeshInstance3D in _meshes(ghost):
 		mesh.material_override = mat
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

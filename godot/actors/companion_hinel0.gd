@@ -1,9 +1,9 @@
 class_name CompanionHinel0
 extends Node3D
 
-## HINEL-0 steampunk automaton companion (skinned PBR model).
-## Smoothly follows Hinel Danka in exploration, syncs live Cortex status to its
-## chest pressure gauge & eye lens, and fires accuracy-scaled Cortex bolts & shields in battle.
+## HINEL-0 steampunk automaton companion (skinned PBR model, 24fps mixed-cadence animation).
+## Follows Hinel Danka, syncs live Cortex status & overfit tremor to its chest gauge & eye lens,
+## and executes stylized smear bolts, Threshold Shift firing arcs, and ML skill animations.
 
 var visual_slot: VisualRigSlot = null
 var follow_target: Node3D = null
@@ -27,16 +27,16 @@ func _ready() -> void:
 
 	_shield_mesh = MeshInstance3D.new()
 	var sphere: SphereMesh = SphereMesh.new()
-	sphere.radius = 1.15
-	sphere.height = 2.0
+	sphere.radius = 1.22
+	sphere.height = 2.15
 	_shield_mesh.mesh = sphere
 	_shield_mesh.position = Vector3(0.0, 0.95, 0.0)
 	var smat: StandardMaterial3D = StandardMaterial3D.new()
 	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	smat.albedo_color = Color(0.25, 0.85, 0.72, 0.26)
+	smat.albedo_color = Color(0.25, 0.88, 0.74, 0.28)
 	smat.emission_enabled = true
-	smat.emission = Color(0.25, 0.85, 0.72)
-	smat.emission_energy_multiplier = 1.3
+	smat.emission = Color(0.25, 0.88, 0.74)
+	smat.emission_energy_multiplier = 1.45
 	_shield_mesh.material_override = smat
 	_shield_mesh.visible = false
 	add_child(_shield_mesh)
@@ -51,45 +51,79 @@ func set_shield_visual(active: bool) -> void:
 	_shield_active = active
 	if _shield_mesh != null:
 		_shield_mesh.visible = active
+	if visual_slot != null:
+		visual_slot.set_shield_brace(active)
 	if changed and active and visual_slot != null:
-		visual_slot.pop_squash(Vector3(1.12, 0.90, 1.12))
+		visual_slot.pop_squash(Vector3(1.16, 0.86, 1.16))
 		visual_slot.flash_tint(Color(0.35, 0.95, 0.82), 0.16)
 
 
-func fire_bolt_visual(target_world_pos: Vector3, is_seen: bool, strong_hit: bool) -> void:
+func set_combat_focus(target_world_pos: Vector3, in_combat: bool) -> void:
+	if visual_slot == null:
+		return
+	visual_slot.set_combat_stance(in_combat)
+	if in_combat:
+		visual_slot.set_look_target(target_world_pos)
+	else:
+		visual_slot.clear_look_target()
+
+
+func play_skill_pose(action_id: String, accent_col: Color, target_world_pos: Vector3) -> void:
 	var dir_to: Vector3 = target_world_pos - global_position
 	var flat_dir: Vector2 = Vector2(dir_to.x, dir_to.z)
 	if flat_dir.length_squared() > 0.001:
 		_last_facing = flat_dir.normalized()
 	if visual_slot != null:
 		visual_slot.set_move_state(0.0, _last_facing, false)
-		visual_slot.trigger_attack_recoil()
-		visual_slot.pop_squash(Vector3(1.22, 0.86, 1.22))
+		visual_slot.play_combat_action(action_id, 0.36, 0.28)
+		visual_slot.set_cadence_burst(0.28)
+		visual_slot.pop_squash(Vector3(1.26, 0.78, 1.26))
+		visual_slot.flash_tint(accent_col, 0.20)
+		visual_slot.spawn_afterimage(Color(accent_col.r, accent_col.g, accent_col.b, 0.50), 0.22)
+	if _rig != null:
+		_rig.trigger_eye_squint(0.42)
+
+
+func fire_bolt_visual(target_world_pos: Vector3, is_seen: bool, strong_hit: bool, combo_step: int = 0, threshold_mode: String = "balanced") -> void:
+	var dir_to: Vector3 = target_world_pos - global_position
+	var flat_dir: Vector2 = Vector2(dir_to.x, dir_to.z)
+	if flat_dir.length_squared() > 0.001:
+		_last_facing = flat_dir.normalized()
+	var action_name: String = "strike_3" if combo_step >= 2 else ("strike_2" if combo_step == 1 else "strike_1")
+	if visual_slot != null:
+		visual_slot.set_move_state(0.0, _last_facing, false)
+		visual_slot.play_combat_action(action_name, 0.30 if combo_step >= 2 else 0.24, 0.26)
+		visual_slot.pop_squash(Vector3(1.26, 0.80, 1.26) if combo_step >= 2 else Vector3(1.18, 0.86, 1.18))
 	if _rig != null:
 		_rig.trigger_eye_squint(0.36)
 
-	var bolt: MeshInstance3D = MeshInstance3D.new()
-	var sphere: SphereMesh = SphereMesh.new()
-	sphere.radius = 0.22 if strong_hit else 0.13
-	bolt.mesh = sphere
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	var col: Color = Color(1.0, 0.82, 0.29) if is_seen else Color(0.25, 0.85, 0.72)
+	var col: Color = Color(1.0, 0.82, 0.29) if is_seen else Color(0.25, 0.90, 0.78)
 	if not strong_hit:
-		col = Color(0.75, 0.35, 0.32)
-	mat.albedo_color = col
-	mat.emission_enabled = true
-	mat.emission = col
-	mat.emission_energy_multiplier = 2.6 if strong_hit else 1.2
-	bolt.material_override = mat
+		col = Color(0.84, 0.34, 0.32)
+	elif threshold_mode == "precision":
+		col = Color(0.45, 0.98, 0.90)
+	elif threshold_mode == "recall":
+		col = Color(1.0, 0.78, 0.28)
 
-	var parent_node: Node = get_parent()
+	var parent_node: Node3D = get_parent() as Node3D
 	if parent_node == null:
 		return
-	parent_node.add_child(bolt)
-	bolt.global_position = global_position + Vector3(0.0, 0.92, 0.0)
-	var tw: Tween = bolt.create_tween()
-	tw.tween_property(bolt, "global_position", target_world_pos + Vector3(0.0, 1.1, 0.0), 0.18).set_ease(Tween.EASE_OUT)
-	tw.tween_callback(bolt.queue_free)
+	var start_pos: Vector3 = global_position + Vector3(0.0, 0.96, 0.0)
+	var end_pos: Vector3 = target_world_pos + Vector3(0.0, 1.10, 0.0)
+
+	# Stylized smear beam + spark burst tailored to combo step & threshold stance
+	var thick: float = 0.22 if combo_step >= 2 else (0.14 if strong_hit else 0.08)
+	if threshold_mode == "precision":
+		CombatVfx3D.spawn_smear_beam(parent_node, start_pos, end_pos, col, thick * 0.72, 0.22)
+	elif threshold_mode == "recall":
+		CombatVfx3D.spawn_smear_slash(parent_node, global_position, target_world_pos, col, 1.18)
+		CombatVfx3D.spawn_smear_beam(parent_node, start_pos, end_pos, col, thick, 0.20)
+	else:
+		if combo_step == 1:
+			CombatVfx3D.spawn_smear_slash(parent_node, global_position, target_world_pos, col, 1.05)
+		CombatVfx3D.spawn_smear_beam(parent_node, start_pos, end_pos, col, thick, 0.22 if combo_step >= 2 else 0.16)
+
+	CombatVfx3D.spawn_spark_burst(parent_node, end_pos, col, 12 if combo_step >= 2 else 7, 1.7 if strong_hit else 0.9)
 
 
 func _sync_cortex_status() -> void:
@@ -100,6 +134,13 @@ func _sync_cortex_status() -> void:
 	if status != _last_cortex_status:
 		_last_cortex_status = status
 		_rig.set_cortex_status(status)
+	# Additive overfit heat vibration & fatigue breath synced live to HINEL-0
+	var overfit_v: float = 1.0 if status == "overfit" else (0.25 if status == "underfit" else 0.0)
+	_rig.set_overfit_stress(overfit_v)
+	var hp_cur: float = float(GameState.robot.get("hp", 70))
+	var hp_max: float = maxf(1.0, float((GameState.robot.get("frame", {}) as Dictionary).get("max_hp", 70)))
+	_rig.set_fatigue_level(clampf(1.0 - (hp_cur / hp_max), 0.0, 1.0))
+
 	var unlocked_techs: Array = GameState.robot.get("unlocked_techniques", []) as Array
 	var filter_unlocked: bool = bool(GameState.get_flag("story.bab2.leakage-defeated", false)) or unlocked_techs.has("tech-clean-manifest")
 	_rig.set_filter_ring_unlocked(filter_unlocked)
@@ -122,7 +163,7 @@ func _process(delta: float) -> void:
 		var desired: Vector3 = follow_target.global_position + offset
 		var prev_pos: Vector3 = global_position
 		var dist: float = global_position.distance_to(desired)
-		var t: float = 1.0 - exp(-6.5 * delta)
+		var t: float = 1.0 - exp(-6.8 * delta)
 		if dist > 0.20:
 			var step: Vector3 = desired - global_position
 			global_position = global_position.lerp(desired, t)

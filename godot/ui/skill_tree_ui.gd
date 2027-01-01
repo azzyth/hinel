@@ -261,11 +261,11 @@ func _draw_constellation() -> void:
 		[Vector2(0.78, 0.22), Color(0.54, 0.36, 0.16, 0.10), "OPTIMIZATION"],
 		[Vector2(0.78, 0.78), Color(0.42, 0.16, 0.56, 0.10), "DEEP & FAIRNESS"],
 	]
-	var font: Font = ThemeDB.fallback_font
+	var font: Font = SteampunkTheme.get_pixel_font()
 	for q: Array in quads:
 		var qpos: Vector2 = Vector2((q[0] as Vector2).x * sz.x, (q[0] as Vector2).y * sz.y)
 		_canvas.draw_circle(qpos, minf(sz.x, sz.y) * 0.26, q[1] as Color)
-		_canvas.draw_string(font, qpos + Vector2(-62.0, -minf(sz.x, sz.y) * 0.18), str(q[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.85, 0.80, 0.70, 0.42))
+		_canvas.draw_string(font, qpos + Vector2(-68.0, -minf(sz.x, sz.y) * 0.20), str(q[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.85, 0.80, 0.70, 0.50))
 
 	# Subtle deterministic starfield speckles
 	for si: int in 48:
