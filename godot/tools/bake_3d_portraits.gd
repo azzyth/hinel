@@ -123,6 +123,12 @@ func _run_bake() -> void:
 			"rim": Color(0.25, 0.96, 0.86),
 		},
 		{
+			"id": "negafront-salt-briar",
+			"cam_pos": Vector3(0.28, 1.24, 3.05),
+			"cam_target": Vector3(0.0, 1.06, 0.0),
+			"rim": Color(0.42, 0.94, 0.72),
+		},
+		{
 			"id": "negafront-briar-judge",
 			"cam_pos": Vector3(0.32, 2.38, 5.20),
 			"cam_target": Vector3(0.0, 2.24, 0.0),
@@ -335,6 +341,12 @@ func _spawn_portrait_actor(cid: String) -> Dictionary:
 			var mask_face: MeshInstance3D = lrefs.get("mask_face", null) as MeshInstance3D
 			var mask_mat: ShaderMaterial = mask_face.material_override as ShaderMaterial if mask_face != null else null
 			return {"root": rootl, "body": body_pl, "orbit": orbl, "mask_node": mask_node, "mask_mat": mask_mat, "kind": "leakage"}
+		"negafront-salt-briar":
+			var r_sb: Node3D = Node3D.new()
+			var b_sb: Node3D = Node3D.new()
+			r_sb.add_child(b_sb)
+			EnemyActor3D.build_salt_briar_visual(b_sb, 0.0)
+			return {"root": r_sb, "body": b_sb, "kind": "salt_briar"}
 		"negafront-briar-judge":
 			var rootb: Node3D = Node3D.new()
 			var body_pb: Node3D = Node3D.new()
@@ -527,6 +539,10 @@ func _apply_pose_and_expression(
 		sp_body.position = Vector3(0.0, (bob_y + expr_lift) * 1.8, 0.0)
 		if sp_orb != null:
 			sp_orb.rotation.y = sin(orbit * 1.4) * 0.14
+	elif kind == "salt_briar":
+		var sb_body: Node3D = info["body"] as Node3D
+		sb_body.position = Vector3(0.0, (bob_y + expr_lift) * 1.6, 0.0)
+		sb_body.rotation = Vector3(expr_pitch * 0.55 + pitch, yaw * 1.2, expr_roll * 0.85)
 	elif kind == "p3boss":
 		var p_body: Node3D = info["body"] as Node3D
 		var p_orb: Node3D = info["orbit"] as Node3D

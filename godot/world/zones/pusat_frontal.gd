@@ -87,11 +87,15 @@ func _ready() -> void:
 	add_decor_box(Vector3(1.6, 0.04, 7.5), Vector3(18.6, 0.08, 0.24), teal_trim)
 	add_decor_box(Vector3(10.8, 0.04, 0.0), Vector3(0.24, 0.08, 15.2), magenta_trim)
 
-	# Invisible perimeter void guard rails
-	add_invisible_boundary(Vector3(-2.0, 1.2, -7.8), Vector3(26.5, 2.6, 0.5), "GuardN")
-	add_invisible_boundary(Vector3(-2.0, 1.2, 7.8), Vector3(26.5, 2.6, 0.5), "GuardS")
-	add_invisible_boundary(Vector3(-13.4, 1.2, 0.4), Vector3(0.5, 2.6, 10.0), "GuardW")
-	add_invisible_boundary(Vector3(11.1, 1.2, 0.0), Vector3(0.5, 2.6, 16.0), "GuardE")
+	# Invisible perimeter void guard rails (sealed around both FinalVortexArena and narrower MemoryCauseway)
+	add_invisible_boundary(Vector3(1.6, 1.5, -7.75), Vector3(19.2, 3.2, 0.5), "GuardN")
+	add_invisible_boundary(Vector3(1.6, 1.5, 7.75), Vector3(19.2, 3.2, 0.5), "GuardS")
+	add_invisible_boundary(Vector3(-13.45, 1.5, 0.4), Vector3(0.5, 3.2, 9.8), "GuardW")
+	add_invisible_boundary(Vector3(11.05, 1.5, 0.0), Vector3(0.5, 3.2, 16.0), "GuardE")
+	add_invisible_boundary(Vector3(-10.55, 1.5, -4.35), Vector3(6.2, 3.2, 0.5), "CausewayGuardN")
+	add_invisible_boundary(Vector3(-10.55, 1.5, 5.15), Vector3(6.2, 3.2, 0.5), "CausewayGuardS")
+	add_invisible_boundary(Vector3(-7.85, 1.5, -6.05), Vector3(0.5, 3.2, 3.8), "ArenaStepW_N")
+	add_invisible_boundary(Vector3(-7.85, 1.5, 6.45), Vector3(0.5, 3.2, 3.0), "ArenaStepW_S")
 
 	# === RETURN RIFTS -> JALUR CELAH FRONTAL (3-TIER APPROACH) ===
 	var puncak_pillar: Node3D = BiomeVfx.build_kaanul_crystal_pillar(Vector3(-12.6, 0.0, -2.6), Color(0.96, 0.78, 0.54), 2.5)
@@ -261,11 +265,11 @@ func _ready() -> void:
 		add_child(BiomeVfx.build_god_ray_shaft(mb[0] as Vector3, float(mb[1]), float(mb[2]), mb[3] as Vector3, mb[4] as Color, float(mb[5])))
 
 	# === DUAL-TIER COSMIC PARTICLES (PC Ultra -> Mobile Lite 0.20x) ===
-	# 1. Orbital Crystal Shard Dust: 1200 PC Ultra / 240 Mobile Lite
+	# 1. Orbital Crystal Shard Dust: 180 PC Ultra / 36 Mobile Lite
 	var shard_dust: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(14.5, 3.8, 9.5),
 		Color(0.84, 0.56, 1.0, 0.62),
-		1200,
+		180,
 		Vector3(-0.35, 0.14, -0.25),
 		0.25,
 		0.75,
@@ -275,11 +279,11 @@ func _ready() -> void:
 	shard_dust.position = Vector3(1.5, 2.8, 0.0)
 	add_child(shard_dust)
 
-	# 2. Magenta Void Pull Ribbons drawn inward toward Singularity Core: 700 PC Ultra / 140 Mobile Lite
+	# 2. Magenta Void Pull Ribbons drawn inward toward Singularity Core: 110 PC Ultra / 22 Mobile Lite
 	var void_pull: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(13.0, 3.2, 8.5),
 		Color(0.92, 0.30, 1.0, 0.68),
-		700,
+		110,
 		Vector3(1.85, 0.45, 0.0),
 		0.45,
 		1.35,
@@ -289,11 +293,11 @@ func _ready() -> void:
 	void_pull.position = Vector3(-1.5, 2.6, 0.0)
 	add_child(void_pull)
 
-	# 3. Pure HINEL-0 Teal Counter-Sparks radiating from the causeway: 500 PC Ultra / 100 Mobile Lite
+	# 3. Pure HINEL-0 Teal Counter-Sparks radiating from the causeway: 80 PC Ultra / 16 Mobile Lite
 	var teal_counter: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(11.0, 2.2, 7.0),
 		Color(0.247, 0.94, 0.80, 0.72),
-		500,
+		80,
 		Vector3(-0.65, 0.25, 0.0),
 		0.22,
 		0.65,

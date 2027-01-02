@@ -46,6 +46,13 @@ var _afterimage_flip: bool = false
 var _dash_dir: Vector3 = Vector3.FORWARD
 var _last_facing: Vector3 = Vector3(0.0, 0.0, 1.0)
 var _arena_bounds: Rect2 = Rect2() # optional XZ clamp in combat
+var _last_safe_pos: Vector3 = Vector3.ZERO
+var _has_safe_pos: bool = false
+
+
+func set_safe_spawn_pos(pos: Vector3) -> void:
+	_last_safe_pos = pos
+	_has_safe_pos = true
 
 
 func _ready() -> void:
@@ -246,6 +253,17 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	# Record last grounded position and recover automatically if physics ever pushes Hinel below the floor
+	if is_on_floor() and global_position.y > -0.5 and not is_dashing:
+		_last_safe_pos = global_position
+		_has_safe_pos = true
+	elif global_position.y < -4.0:
+		velocity = Vector3.ZERO
+		if _has_safe_pos:
+			global_position = _last_safe_pos + Vector3(0.0, 0.35, 0.0)
+		else:
+			global_position = Vector3(0.0, 0.4, 2.0)
+
 	if _arena_bounds.size.x > 0.0 and _arena_bounds.size.y > 0.0:
 		global_position.x = clampf(global_position.x, _arena_bounds.position.x, _arena_bounds.end.x)
 		global_position.z = clampf(global_position.z, _arena_bounds.position.y, _arena_bounds.end.y)
@@ -257,27 +275,43 @@ func _physics_process(delta: float) -> void:
 		if want_shield != defending:
 			defending = want_shield
 			command_shield_requested.emit(defending)
-		if not TimeController.slow_mo_active:
-			if Input.is_action_just_pressed("attack"):
-				command_attack_requested.emit()
-			elif Input.is_action_just_pressed("skill_1"):
-				skill_slot_requested.emit(0)
-			elif Input.is_action_just_pressed("skill_2"):
-				skill_slot_requested.emit(1)
-			elif Input.is_action_just_pressed("skill_3"):
-				skill_slot_requested.emit(2)
-			elif Input.is_action_just_pressed("skill_4"):
-				skill_slot_requested.emit(3)
-			if Input.is_action_just_pressed("skill_cycle"):
-				skill_cycle_requested.emit()
-			if Input.is_action_just_pressed("threshold_shift"):
-				threshold_shift_requested.emit()
 	else:
 		if defending:
 			defending = false
 			command_shield_requested.emit(false)
 		_update_active_prop()
-		if Input.is_action_just_pressed("interact") and _active_prop != null:
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if input_locked:
+		return
+	if combat_mode:
+		if TimeController != null and TimeController.slow_mo_active:
+			return
+		if event.is_action_pressed("attack"):
+			get_viewport().set_input_as_handled()
+			command_attack_requested.emit()
+		elif event.is_action_pressed("skill_1"):
+			get_viewport().set_input_as_handled()
+			skill_slot_requested.emit(0)
+		elif event.is_action_pressed("skill_2"):
+			get_viewport().set_input_as_handled()
+			skill_slot_requested.emit(1)
+		elif event.is_action_pressed("skill_3"):
+			get_viewport().set_input_as_handled()
+			skill_slot_requested.emit(2)
+		elif event.is_action_pressed("skill_4"):
+			get_viewport().set_input_as_handled()
+			skill_slot_requested.emit(3)
+		elif event.is_action_pressed("skill_cycle"):
+			get_viewport().set_input_as_handled()
+			skill_cycle_requested.emit()
+		elif event.is_action_pressed("threshold_shift"):
+			get_viewport().set_input_as_handled()
+			threshold_shift_requested.emit()
+	else:
+		if event.is_action_pressed("interact") and _active_prop != null and is_instance_valid(_active_prop):
+			get_viewport().set_input_as_handled()
 			_active_prop.activate()
 
 

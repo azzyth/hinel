@@ -13,6 +13,8 @@ var dataset_key: String = "training-sim"
 var view_mode: String = "supervised" # "supervised" | "clusters"
 
 # Core UI refs (kept compatible with integration tests)
+var _frame: SteampunkPanel = null
+var _scroll: ScrollContainer = null
 var _title_lbl: Label = null
 var _subtitle_lbl: Label = null
 var _status_led: CortexStatusLed = null
@@ -151,19 +153,28 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
-	# Forged riveted steampunk console deck
-	var frame: SteampunkPanel = SteampunkPanel.new()
-	frame.bg_color = Color(0.082, 0.064, 0.052, 0.96)
-	frame.outer_border_color = SteampunkTheme.COL_BRASS
-	frame.inner_border_color = Color(0.247, 0.78, 0.64, 0.42)
-	frame.corner_radius = 4
-	frame.content_pad = 16
-	frame.custom_minimum_size = Vector2(1080, 628)
-	center.add_child(frame)
+	# Forged riveted steampunk console deck (responsive + scrollable for small/mobile viewports)
+	_frame = SteampunkPanel.new()
+	_frame.bg_color = Color(0.082, 0.064, 0.052, 0.96)
+	_frame.outer_border_color = SteampunkTheme.COL_BRASS
+	_frame.inner_border_color = Color(0.247, 0.78, 0.64, 0.42)
+	_frame.corner_radius = 4
+	_frame.content_pad = 16
+	_frame.custom_minimum_size = Vector2(1080, 628)
+	center.add_child(_frame)
+
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_frame.add_child(_scroll)
 
 	var root_v: VBoxContainer = VBoxContainer.new()
+	root_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root_v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root_v.add_theme_constant_override("separation", 10)
-	frame.add_child(root_v)
+	_scroll.add_child(root_v)
 
 	# === HEADER BAR ===
 	var head: HBoxContainer = HBoxContainer.new()
@@ -573,8 +584,14 @@ func _ready() -> void:
 				refresh()
 		)
 	if PlatformGraphics:
-		PlatformGraphics.mobile_mode_changed.connect(func(_m: bool) -> void: _apply_touch_sizing())
+		PlatformGraphics.mobile_mode_changed.connect(func(_m: bool) -> void:
+			_apply_touch_sizing()
+			_fit_to_viewport()
+		)
+	if get_viewport() != null:
+		get_viewport().size_changed.connect(_fit_to_viewport)
 	_apply_touch_sizing()
+	_fit_to_viewport()
 
 
 func _make_kpi_card(title: String, accent: Color) -> Array:
@@ -634,8 +651,31 @@ func open_workbench(p_dataset_key: String, p_combat_mode: bool) -> void:
 	var enemy_def: Dictionary = GameState.db.enemies_by_id.get(dataset_key, {})
 	view_mode = "clusters" if str(enemy_def.get("datasetKind", "binary")) == "clusters" else "supervised"
 	visible = true
+	_fit_to_viewport()
 	refresh()
 	_train_btn.grab_focus()
+
+
+func _fit_to_viewport() -> void:
+	if _frame == null or get_viewport() == null:
+		return
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	if vp.x <= 10.0 or vp.y <= 10.0:
+		return
+	var pad_x: float = 24.0
+	var pad_y: float = 24.0
+	if DisplayServer.get_name() != "headless":
+		var win_sz: Vector2 = Vector2(DisplayServer.window_get_size())
+		if win_sz.x > 0.0 and win_sz.y > 0.0:
+			var safe: Rect2 = Rect2(DisplayServer.get_display_safe_area())
+			var sx: float = vp.x / win_sz.x
+			var sy: float = vp.y / win_sz.y
+			pad_x = maxf(pad_x, (win_sz.x - safe.size.x) * sx + 16.0)
+			pad_y = maxf(pad_y, (win_sz.y - safe.size.y) * sy + 16.0)
+	_frame.custom_minimum_size = Vector2(
+		minf(1080.0, maxf(320.0, vp.x - pad_x)),
+		minf(628.0, maxf(260.0, vp.y - pad_y))
+	)
 
 
 func close_workbench() -> void:

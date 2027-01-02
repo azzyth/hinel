@@ -26,7 +26,11 @@ var _whip_zoom: float = 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Camera runs on wall-clock _process() so Slow-Mo, hit-stop, and trauma shake stay silky smooth;
+	# disable physics interpolation on the rig/camera to prevent Godot 4.8 out-of-physics warnings.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	camera = Camera3D.new()
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	camera.fov = 40.0
 	camera.near = 0.1
 	camera.far = 120.0

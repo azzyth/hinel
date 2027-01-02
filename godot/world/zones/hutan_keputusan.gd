@@ -369,16 +369,16 @@ func _ready() -> void:
 		add_child(BiomeVfx.build_god_ray_shaft(rs[0] as Vector3, float(rs[1]), float(rs[2]), rs[3] as Vector3, ray_col, float(rs[4])))
 
 	# === RICH DUAL-TIER FOREST WIND & PARTICLE LAYERS (PC Ultra -> Mobile Lite 0.20x) ===
-	# 1. Swirling Falling Leaves: 1500 PC Ultra / 300 Mobile Lite
-	var leaves: GPUParticles3D = ForestProps.build_swirling_leaves_particles(Vector3(16.5, 3.8, 8.5), 1500)
+	# 1. Swirling Falling Leaves: 220 PC Ultra / 44 Mobile Lite
+	var leaves: GPUParticles3D = ForestProps.build_swirling_leaves_particles(Vector3(16.5, 3.8, 8.5), 220)
 	leaves.position = Vector3(-1.0, 4.8, -0.5)
 	add_child(leaves)
 
-	# 2. Floating Forest Pollen & Bioluminescent Spores: 800 PC Ultra / 160 Mobile Lite
+	# 2. Floating Forest Pollen & Bioluminescent Spores: 120 PC Ultra / 24 Mobile Lite
 	var spores: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(15.5, 2.8, 7.5),
 		Color(0.66, 1.0, 0.62, 0.68),
-		800,
+		120,
 		Vector3(0.32, 0.06, 0.14),
 		0.08,
 		0.26,
@@ -388,16 +388,16 @@ func _ready() -> void:
 	spores.position = Vector3(0.0, 2.4, 0.0)
 	add_child(spores)
 
-	# 3. Wind Airflow Ribbons: 140 PC Ultra / 28 Mobile Lite
-	var ribbons: GPUParticles3D = ForestProps.build_wind_ribbon_particles(Vector3(14.0, 2.2, 7.0), 140)
+	# 3. Wind Airflow Ribbons: 28 PC Ultra / ~6 Mobile Lite
+	var ribbons: GPUParticles3D = ForestProps.build_wind_ribbon_particles(Vector3(14.0, 2.2, 7.0), 28)
 	ribbons.position = Vector3(-3.0, 2.6, 0.0)
 	add_child(ribbons)
 
-	# 4. Sunlit Forest Mist hovering over moss & brook: 180 PC Ultra / 36 Mobile Lite
+	# 4. Sunlit Forest Mist hovering over moss & brook: 36 PC Ultra / ~7 Mobile Lite
 	var mist: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(14.0, 0.4, 4.2),
 		Color(0.62, 0.94, 0.80, 0.18),
-		180,
+		36,
 		Vector3(0.45, 0.04, 0.15),
 		0.15,
 		0.45,

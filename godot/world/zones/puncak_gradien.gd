@@ -345,16 +345,16 @@ func _ready() -> void:
 		add_child(BiomeVfx.build_god_ray_shaft(gr[0] as Vector3, float(gr[1]), float(gr[2]), gr[3] as Vector3, sun_col, float(gr[4])))
 
 	# === DUAL-TIER ALPINE WIND SHEAR & SNOW PARTICLES (PC Ultra -> Mobile Lite 0.20x) ===
-	# 1. Diagonal Driving Snow Flurries: 1400 PC Ultra / 280 Mobile Lite
-	var snow: GPUParticles3D = AlpineProps.build_driving_snow_particles(Vector3(17.0, 4.5, 8.5), 1400)
+	# 1. Diagonal Driving Snow Flurries: 220 PC Ultra / 44 Mobile Lite
+	var snow: GPUParticles3D = AlpineProps.build_driving_snow_particles(Vector3(17.0, 4.5, 8.5), 220)
 	snow.position = Vector3(-2.5, 4.6, 0.0)
 	add_child(snow)
 
-	# 2. Ground Snow Drift Wisps skimming terraced floor: 420 PC Ultra / 84 Mobile Lite
+	# 2. Ground Snow Drift Wisps skimming terraced floor: 70 PC Ultra / 14 Mobile Lite
 	var drift: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(15.5, 0.45, 7.2),
 		Color(0.90, 0.94, 1.0, 0.26),
-		420,
+		70,
 		Vector3(2.4, 0.06, -0.5),
 		1.2,
 		2.8,
@@ -365,8 +365,8 @@ func _ready() -> void:
 	drift.position = Vector3(-2.0, 0.35, 0.0)
 	add_child(drift)
 
-	# 3. Cold White Wind Ribbons visualizing strong alpine shear: 180 PC Ultra / 36 Mobile Lite
-	var ribbons: GPUParticles3D = ForestProps.build_wind_ribbon_particles(Vector3(15.0, 2.8, 7.5), 180)
+	# 3. Cold White Wind Ribbons visualizing strong alpine shear: 32 PC Ultra / ~6 Mobile Lite
+	var ribbons: GPUParticles3D = ForestProps.build_wind_ribbon_particles(Vector3(15.0, 2.8, 7.5), 32)
 	ribbons.position = Vector3(-3.0, 2.6, 0.0)
 	add_child(ribbons)
 

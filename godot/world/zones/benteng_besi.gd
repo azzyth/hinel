@@ -210,8 +210,8 @@ func _ready() -> void:
 	# === LANDMARK 2: HIDDEN LAYERS BLAST FURNACES & SWEEPING PATROL SEARCHLIGHTS ===
 	for fdata: Array in [[Vector3(-9.5, 0.0, -6.9), 0.0], [Vector3(7.6, 0.0, -6.9), 1.9]]:
 		add_child(ForgeProps.build_blast_furnace_bay(fdata[0] as Vector3, float(fdata[1])))
-		# Heavy black smoke & pressurized steam plumes from furnace chimneys: 150 x 2 = 300 PC / 60 Mobile Lite
-		var smoke: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.18, 0.14, 0.14, 0.36), 150)
+		# Heavy black smoke & pressurized steam plumes from furnace chimneys: 32 x 2 = 64 PC / ~13 Mobile Lite
+		var smoke: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.18, 0.14, 0.14, 0.36), 32)
 		smoke.position = (fdata[0] as Vector3) + Vector3(0.0, 8.2, -0.2)
 		add_child(smoke)
 
@@ -331,16 +331,16 @@ func _ready() -> void:
 	add_child(BiomeVfx.build_god_ray_shaft(Vector3(7.4, 3.2, -3.4), 2.4, 8.2, Vector3(18.0, 0.0, -20.0), heat_col, 0.30))
 
 	# === DUAL-TIER FORGE PARTICLES (PC Ultra -> Mobile Lite 0.20x) ===
-	# 1. Rising Furnace Embers & Sparks (thermal updraft!): 1000 PC Ultra / 200 Mobile Lite
-	var embers: GPUParticles3D = ForgeProps.build_rising_embers_particles(Vector3(15.5, 0.8, 7.2), 1000)
+	# 1. Rising Furnace Embers & Sparks (thermal updraft!): 160 PC Ultra / 32 Mobile Lite
+	var embers: GPUParticles3D = ForgeProps.build_rising_embers_particles(Vector3(15.5, 0.8, 7.2), 160)
 	embers.position = Vector3(0.0, 0.35, 0.0)
 	add_child(embers)
 
-	# 2. Falling Dark Ash Flakes drifting lazily through smoke: 450 PC Ultra / 90 Mobile Lite
+	# 2. Falling Dark Ash Flakes drifting lazily through smoke: 75 PC Ultra / 15 Mobile Lite
 	var ash: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(16.0, 2.2, 8.0),
 		Color(0.26, 0.22, 0.22, 0.65),
-		450,
+		75,
 		Vector3(0.25, -0.52, -0.15),
 		0.12,
 		0.38,

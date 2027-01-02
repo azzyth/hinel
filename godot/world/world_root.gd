@@ -114,6 +114,7 @@ func load_zone(target_zone_id: String, spawn_id: String = "default") -> void:
 		spawn_pos = GameState.player_pos
 	player.global_position = spawn_pos + Vector3(0.0, 0.1, 0.0)
 	player.velocity = Vector3.ZERO
+	player.set_safe_spawn_pos(player.global_position)
 	companion.global_position = player.global_position + Vector3(-1.3, 0.0, -0.7)
 	camera_rig.bounds_xz = next_zone.camera_bounds_xz
 	camera_rig.in_combat_framing = false

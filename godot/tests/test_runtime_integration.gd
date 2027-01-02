@@ -580,6 +580,46 @@ func _run() -> void:
 		_check(world.current_zone.zone_id == parent_id and world.current_zone.spawn_points.has("from_" + sub_id), "Returned from %s" % sub_id)
 		_check(world.player.global_position.y > -0.2, "Return spawn from %s stands on solid ground" % sub_id)
 
+	# Regression checks: camera interpolation mode, map barriers, fall recovery & responsive workbench
+	_check(
+		world.camera_rig.physics_interpolation_mode == Node.PHYSICS_INTERPOLATION_MODE_OFF
+		and world.camera_rig.camera.physics_interpolation_mode == Node.PHYSICS_INTERPOLATION_MODE_OFF,
+		"Hd2dCameraRig disables physics interpolation to avoid out-of-physics Camera3D warnings"
+	)
+	_check(wb._scroll != null and wb._frame != null, "CortexWorkbenchUI mounts responsive ScrollContainer inside frame")
+
+	# Ruang Mental east barrier check (while bridge locked, walking east must NOT drop into void)
+	GameState.set_flag("story.bab1.syntax-defeated", false)
+	GameState.zone_requested.emit("ruang_mental", "default")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	world.set_world_input_locked(false)
+	world.player.global_position = Vector3(8.2, 0.05, 1.5)
+	Input.action_press("move_right")
+	for _i in 35:
+		await get_tree().physics_frame
+	Input.action_release("move_right")
+	_check(world.player.global_position.x < 9.3 and world.player.global_position.y > -0.25, "Ruang Mental EastGuard prevents falling into void")
+
+	# Pusat Frontal MemoryCauseway north barrier check (narrower causeway must block walking north into void)
+	GameState.zone_requested.emit("pusat_frontal", "default")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	world.player.global_position = Vector3(-10.5, 0.05, -3.2)
+	Input.action_press("move_up")
+	for _i in 35:
+		await get_tree().physics_frame
+	Input.action_release("move_up")
+	_check(world.player.global_position.z > -4.5 and world.player.global_position.y > -0.25, "Pusat Frontal CausewayGuardN prevents falling into void")
+
+	# Player fall-recovery safety net
+	var saved_safe: Vector3 = world.player.global_position
+	world.player.set_safe_spawn_pos(saved_safe)
+	world.player.global_position = Vector3(saved_safe.x, -5.0, saved_safe.z)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_check(world.player.global_position.y > -0.2, "PlayerHinel fall-recovery safety net restores Hinel above floor")
+
 	TimeController.reset_time()
 	main.queue_free()
 	await get_tree().process_frame

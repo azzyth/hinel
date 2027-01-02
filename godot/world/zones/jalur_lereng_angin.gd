@@ -52,11 +52,11 @@ func _ready() -> void:
 	# === TIER 3 (East, y=0.90): HIGH SNOW RIDGE ===
 	add_solid_box(Vector3(10.8, 0.40, -0.2), Vector3(10.0, 1.0, 12.4), snow_mat, "Tier3Peak")
 
-	# Perimeter guards
-	add_invisible_boundary(Vector3(0.0, 1.8, -6.2), Vector3(32.0, 3.6, 0.5), "NorthGuard")
-	add_invisible_boundary(Vector3(0.0, 1.8, 6.6), Vector3(32.0, 3.6, 0.5), "SouthGuard")
-	add_invisible_boundary(Vector3(-15.2, 1.8, 0.0), Vector3(0.5, 3.6, 13.4), "WestGuard")
-	add_invisible_boundary(Vector3(15.6, 1.8, 0.0), Vector3(0.5, 3.6, 13.4), "EastGuard")
+	# Perimeter guards (inset safely inside all 3 staggered tier footprints)
+	add_invisible_boundary(Vector3(0.0, 1.8, -5.95), Vector3(32.0, 3.8, 0.5), "NorthGuard")
+	add_invisible_boundary(Vector3(0.0, 1.8, 5.95), Vector3(32.0, 3.8, 0.5), "SouthGuard")
+	add_invisible_boundary(Vector3(-15.1, 1.8, 0.0), Vector3(0.5, 3.8, 13.0), "WestGuard")
+	add_invisible_boundary(Vector3(15.5, 1.8, 0.0), Vector3(0.5, 3.8, 13.0), "EastGuard")
 
 	# Tier 1 trees & meadow flowers
 	for td: Array in [[Vector3(-12.2, 0.0, -4.6), 1.15, 201], [Vector3(-7.4, 0.0, -4.8), 0.96, 202], [Vector3(-9.8, 0.0, 5.2), 0.88, 203]]:
@@ -142,11 +142,11 @@ func _ready() -> void:
 	add_child(BiomeVfx.build_god_ray_shaft(Vector3(1.2, 4.0, -1.4), 2.4, 9.2, Vector3(16.0, 0.0, -34.0), Color(0.92, 0.94, 0.88), 0.32))
 	add_child(BiomeVfx.build_god_ray_shaft(Vector3(9.8, 4.4, -1.0), 2.6, 9.8, Vector3(14.0, 0.0, -46.0), Color(1.0, 0.86, 0.66), 0.32))
 
-	var leaves: GPUParticles3D = ForestProps.build_swirling_leaves_particles(Vector3(6.0, 3.0, 5.5), 420)
+	var leaves: GPUParticles3D = ForestProps.build_swirling_leaves_particles(Vector3(6.0, 3.0, 5.5), 70)
 	leaves.position = Vector3(-9.2, 3.8, 0.2)
 	add_child(leaves)
 
-	var snow: GPUParticles3D = AlpineProps.build_driving_snow_particles(Vector3(9.0, 3.6, 6.0), 580)
+	var snow: GPUParticles3D = AlpineProps.build_driving_snow_particles(Vector3(9.0, 3.6, 6.0), 95)
 	snow.position = Vector3(8.4, 4.2, -0.2)
 	add_child(snow)
 

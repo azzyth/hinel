@@ -346,8 +346,18 @@ func _build_action_cluster() -> void:
 	_attack_btn = _create_touch_button("STRIKE\n[1/3]", Vector2(92.0, 92.0), Color(0.92, 0.36, 0.30), 46, 9)
 	_attack_btn.position = Vector2(304.0, 218.0)
 	_attack_btn.add_theme_font_override("font", SteampunkTheme.get_display_font())
-	_attack_btn.button_down.connect(func() -> void: Input.action_press("attack"))
-	_attack_btn.button_up.connect(func() -> void: Input.action_release("attack"))
+	_attack_btn.button_down.connect(func() -> void:
+		var ev: InputEventAction = InputEventAction.new()
+		ev.action = "attack"
+		ev.pressed = true
+		Input.parse_input_event(ev)
+	)
+	_attack_btn.button_up.connect(func() -> void:
+		var ev: InputEventAction = InputEventAction.new()
+		ev.action = "attack"
+		ev.pressed = false
+		Input.parse_input_event(ev)
+	)
 	_right_cluster.add_child(_attack_btn)
 
 	# DASH (bottom-left of Strike, always visible in exploration & combat)

@@ -223,3 +223,17 @@
 - **Android Playable Touch HUD (`touch_controls.gd`, `main.gd`):** Built dynamic floating 8-bit Steampunk Compass Virtual Joystick (multi-touch index tracked) + radial right-thumb combat arc (`STRIKE [1/3..3/3]`, `DASH M1-M3`, `PARRY/SHIELD`, `0.1x ML`, 4 circular ML Skill Orbs with clean short labels & live cooldowns, `PG 1/3`, `F1/PREC/RECALL`, compact Combo/Cadence pill, and safe-area notch insets) while auto-hiding the PC keyboard deck on mobile.
 - **Verification:** `check_godot_project.py` 0/0 (428 files), `check_scripts_compile.gd` 109/109, `compile_shaders.gd` 30/30, `check_3d_scene.gd` 0 issues, `content_validator.gd` valid, `run_tests.gd` 809/809, `integration_runner.tscn` 306/306.
 
+
+## Session Update — 2027-01-02 (Particle Reduction, Map Barriers, Bug Fixes & App Icons)
+- **Ambient Particle Reduction (~80–85% cut across 12 zones + 4 prop helpers):** Trimmed oversized ambient `GPUParticles3D` counts (e.g., `hutan_keputusan` 1500→220 leaves, `puncak_gradien` 1400→220 snow, `benteng_besi` 1000→160 embers, `distrik_kuningan` 800→140 drizzle) while keeping combat VFX and HINEL-0 shoulder steam intact.
+- **Map Perimeter Barriers & Fall-Protection Safety Net:**
+  - Sealed missing void barriers in `ruang_mental.gd` (`GuardE_North`, `GuardE_South`, dynamic `_shifter_gate_blocker`, bridge side rails, and 4-sided `ShifterDais` guards + Jolt `collision_layer` toggle), `pusat_frontal.gd` (`CausewayGuardN/S`, `ArenaStepW_N/S`), `distrik_kuningan.gd` (continuous `NorthBoundary`), `jalur_lereng_angin.gd` / `jalur_abu_besi.gd` / `jalur_celah_frontal.gd` (inset guards inside staggered tiers), and `sub_area.gd` (overlapping corner rim bounds).
+  - Fixed `arena_controller.gd` Tier 2/3 battle start Y elevation (was hardcoding `y=0.0`, dropping players beneath elevated transitional tiers) and disconnected all 7 player signals in `_cleanup_arena()`.
+  - Added automatic out-of-bounds fall recovery (`y < -4.0` → restore `_last_safe_pos`) in `player_hinel.gd` + `world_root.gd`.
+- **Technical Bug Fixes & Cleanup:**
+  - Disabled physics interpolation on `Hd2dCameraRig` & `Camera3D` to eliminate out-of-physics `Camera3D` runtime warnings.
+  - Moved `attack` / `skill_1..4` / `skill_cycle` / `threshold_shift` / `interact` in `player_hinel.gd` to `_unhandled_input()` (and updated `touch_controls.gd` Strike button to `Input.parse_input_event`) so LMB UI clicks no longer bleed into combat attacks.
+  - Made `CortexWorkbenchUI` responsive + scrollable (`ScrollContainer` + safe-area viewport clamping) for small/mobile screens.
+  - Baked dedicated `negafront-salt-briar_sheet.png` (`1536x1536`) via `bake_3d_portraits.gd` and linked it in `characters.json`.
+  - Generated steampunk HINEL app icons (`godot/assets/icons/hinel_icon*.png` + `.ico`) wired into `project.godot` and `export_presets.cfg`.
+  - Removed 7 unused legacy procedural rig scripts (+ `.uid` files) from `godot/actors/rigs/` (`toon_char_materials.gd` preserved for boss visuals) and replaced hardcoded `"../../../"` fallback IK path in `rig_model.gd` with dynamic parent traversal.

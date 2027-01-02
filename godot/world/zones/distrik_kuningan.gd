@@ -47,8 +47,9 @@ func _ready() -> void:
 	var win_amber: Material = ProceduralMaterials.glowing_glass(Color(1.0, 0.76, 0.34), 2.4, 0.94)
 	var void_glass: Material = ProceduralMaterials.glowing_glass(Color(0.68, 0.24, 0.92), 3.0, 0.88)
 
-	# Wet dusk cobblestone plaza (28 x 18 m) + invisible south boundary
+	# Wet dusk cobblestone plaza (28 x 18 m) + invisible north/south perimeter boundaries
 	add_solid_box(Vector3(0.0, -0.5, 0.0), Vector3(28.0, 1.0, 18.0), cobble_mat, "PlazaFloor")
+	add_invisible_boundary(Vector3(0.0, 1.8, -8.85), Vector3(28.4, 3.8, 0.5), "NorthBoundary")
 	add_invisible_boundary(Vector3(0.0, 1.2, 8.2), Vector3(28.0, 2.6, 0.5), "SouthBoundary")
 
 	# Multi-part Steampunk Townhouses along North, West, and East facades + recessed brick alley arch
@@ -152,31 +153,31 @@ func _ready() -> void:
 	add_interactable(Vector3(-6.0, 0.0, 6.4), "to-puncak", "North Express: Puncak Gradien", "zone", "puncak_gradien", {"kind": "flag", "key": "story.bab3.complete"}, "from_district", 1.85, north_gate, Vector3(-6.0, 3.2, 7.2))
 
 	# === DUAL-TIER GPU PARTICLES (PC Ultra counts; scaled to 0.75x / 0.35x / 0.20x per tier) ===
-	# Neon dust & electric embers: 600 PC
-	var neon_dust: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(12.0, 2.6, 6.5), Color(0.25, 1.0, 0.92, 0.55), 300, Vector3(0.05, 0.04, 0.0), 0.04, 0.14, Vector2(0.07, 0.07), 6.0)
+	# Neon dust & electric embers: 110 PC
+	var neon_dust: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(12.0, 2.6, 6.5), Color(0.25, 1.0, 0.92, 0.55), 55, Vector3(0.05, 0.04, 0.0), 0.04, 0.14, Vector2(0.07, 0.07), 6.0)
 	neon_dust.position = Vector3(0.0, 2.4, 0.0)
 	add_child(neon_dust)
-	var magenta_embers: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(12.0, 2.6, 6.5), Color(1.0, 0.25, 0.62, 0.55), 300, Vector3(0.05, 0.05, 0.0), 0.04, 0.14, Vector2(0.07, 0.07), 6.0)
+	var magenta_embers: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(12.0, 2.6, 6.5), Color(1.0, 0.25, 0.62, 0.55), 55, Vector3(0.05, 0.05, 0.0), 0.04, 0.14, Vector2(0.07, 0.07), 6.0)
 	magenta_embers.position = Vector3(0.0, 2.4, 0.0)
 	add_child(magenta_embers)
 
-	# Light urban drizzle slanting with the night wind: 800 PC
-	var drizzle: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(13.0, 0.5, 8.0), Color(0.72, 0.86, 1.0, 0.32), 800, Vector3(1.4, -9.0, -0.6), 2.0, 3.2, Vector2(0.025, 0.42), 1.2, true, false, true)
+	# Light urban drizzle slanting with the night wind: 140 PC
+	var drizzle: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(13.0, 0.5, 8.0), Color(0.72, 0.86, 1.0, 0.32), 140, Vector3(1.4, -9.0, -0.6), 2.0, 3.2, Vector2(0.025, 0.42), 1.2, true, false, true)
 	drizzle.position = Vector3(0.0, 7.5, 0.0)
 	add_child(drizzle)
 
-	# Street steam vents from gutters: 250 PC split across 2 grates
+	# Street steam vents from gutters: 48 PC split across 2 grates
 	for vpos: Vector3 in [Vector3(-4.6, 0.05, 1.2), Vector3(8.2, 0.05, 3.6)]:
-		var vent: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.78, 0.84, 0.95, 0.24), 125)
+		var vent: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.78, 0.84, 0.95, 0.24), 24)
 		vent.position = vpos
 		add_child(vent)
 
-	# Burnout aura smoke curling around the Exhausted Draftsman: 120 PC
-	var burnout: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(0.7, 0.9, 0.7), Color(0.42, 0.18, 0.62, 0.45), 120, Vector3(0.0, 0.18, 0.0), 0.05, 0.2, Vector2(0.28, 0.28), 2.6, false)
+	# Burnout aura smoke curling around the Exhausted Draftsman: 24 PC
+	var burnout: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(0.7, 0.9, 0.7), Color(0.42, 0.18, 0.62, 0.45), 24, Vector3(0.0, 0.18, 0.0), 0.05, 0.2, Vector2(0.28, 0.28), 2.6, false)
 	burnout.position = Vector3(4.2, 1.1, 4.1)
 	add_child(burnout)
 
-	var void_motes: GPUParticles3D = SteampunkProps.build_dust_motes_particles(Vector3(1.8, 1.6, 2.2), Color(0.76, 0.32, 0.96, 0.52), 28)
+	var void_motes: GPUParticles3D = SteampunkProps.build_dust_motes_particles(Vector3(1.8, 1.6, 2.2), Color(0.76, 0.32, 0.96, 0.52), 10)
 	void_motes.position = Vector3(11.6, 1.5, 0.6)
 	add_child(void_motes)
 
@@ -209,7 +210,7 @@ func _build_townhouse(pos: Vector3, sz: Vector3, brick: Material, brass: Materia
 	stack.position = pos + Vector3(sz.x * 0.32, sz.y + 1.1, 0.0)
 	stack.material_override = copper
 	add_child(stack)
-	var steam: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.75, 0.72, 0.78, 0.22), 20)
+	var steam: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.75, 0.72, 0.78, 0.22), 10)
 	steam.position = stack.position + Vector3(0.0, 1.25, 0.0)
 	add_child(steam)
 

@@ -310,7 +310,7 @@ static func build_leakage_valve(pos: Vector3, valve_name: String) -> Dictionary:
 	light.omni_range = 5.0
 	root.add_child(light)
 
-	var leak_steam: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.75, 0.34, 0.96, 0.32), 42)
+	var leak_steam: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.75, 0.34, 0.96, 0.32), 16)
 	leak_steam.position = Vector3(0.0, 1.32, 0.0)
 	root.add_child(leak_steam)
 

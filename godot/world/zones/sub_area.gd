@@ -167,9 +167,9 @@ func _build_walls() -> void:
 					var length: float = float(k - run_from) * step_len
 					var mid: Vector2 = start + dir * (float(run_from) * step_len + length * 0.5)
 					var top: float = _heights[i]
-					var size_xz: Vector2 = Vector2(length, 0.4) if dir.x > 0.5 else Vector2(0.4, length)
-					var wall_c: Vector2 = mid + out * 0.2
-					add_invisible_boundary(Vector3(wall_c.x, top + 1.5, wall_c.y), Vector3(size_xz.x, 4.0, size_xz.y), "Rim")
+					var size_xz: Vector2 = Vector2(length + 0.5, 0.5) if dir.x > 0.5 else Vector2(0.5, length + 0.5)
+					var wall_c: Vector2 = mid + out * 0.12
+					add_invisible_boundary(Vector3(wall_c.x, top + 1.5, wall_c.y), Vector3(size_xz.x, 4.4, size_xz.y), "Rim")
 					if not is_ramp:
 						var trim: Vector2 = Vector2(length, 0.16) if dir.x > 0.5 else Vector2(0.16, length)
 						var trim_c: Vector2 = mid - out * 0.08

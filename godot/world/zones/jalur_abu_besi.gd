@@ -52,11 +52,11 @@ func _ready() -> void:
 	# === TIER 3 (East, y=0.0): MOLTEN FORGE GATE APPROACH ===
 	add_solid_box(Vector3(10.7, -0.5, 0.4), Vector3(9.8, 1.0, 13.0), forge_mat, "Tier3Forge")
 
-	# Perimeter guards
-	add_invisible_boundary(Vector3(0.0, 1.8, -6.2), Vector3(32.0, 3.6, 0.5), "NorthGuard")
-	add_invisible_boundary(Vector3(0.0, 1.8, 6.6), Vector3(32.0, 3.6, 0.5), "SouthGuard")
-	add_invisible_boundary(Vector3(-15.6, 1.8, 0.0), Vector3(0.5, 3.6, 13.4), "WestGuard")
-	add_invisible_boundary(Vector3(15.4, 1.8, 0.0), Vector3(0.5, 3.6, 13.4), "EastGuard")
+	# Perimeter guards (inset safely inside all 3 staggered tier footprints)
+	add_invisible_boundary(Vector3(0.0, 1.8, -5.95), Vector3(32.0, 3.8, 0.5), "NorthGuard")
+	add_invisible_boundary(Vector3(0.0, 1.8, 5.95), Vector3(32.0, 3.8, 0.5), "SouthGuard")
+	add_invisible_boundary(Vector3(-15.35, 1.8, 0.0), Vector3(0.5, 3.8, 13.0), "WestGuard")
+	add_invisible_boundary(Vector3(15.35, 1.8, 0.0), Vector3(0.5, 3.8, 13.0), "EastGuard")
 
 	# Tier 2 rusted pipes + patrol searchlight
 	add_decor_box(Vector3(1.5, 0.90, -5.0), Vector3(11.5, 0.42, 0.42), copper_mat)
@@ -133,11 +133,11 @@ func _ready() -> void:
 	)
 
 	# Blended particles: snow drifting down on west + rising embers on east!
-	var snow: GPUParticles3D = AlpineProps.build_driving_snow_particles(Vector3(7.0, 3.4, 5.5), 420)
+	var snow: GPUParticles3D = AlpineProps.build_driving_snow_particles(Vector3(7.0, 3.4, 5.5), 70)
 	snow.position = Vector3(-8.8, 4.0, -0.2)
 	add_child(snow)
 
-	var embers: GPUParticles3D = ForgeProps.build_rising_embers_particles(Vector3(9.0, 0.8, 6.2), 520)
+	var embers: GPUParticles3D = ForgeProps.build_rising_embers_particles(Vector3(9.0, 0.8, 6.2), 85)
 	embers.position = Vector3(8.0, 0.4, 0.2)
 	add_child(embers)
 

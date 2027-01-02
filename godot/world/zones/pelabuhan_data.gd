@@ -182,11 +182,11 @@ func _ready() -> void:
 		collar.material_override = brass_mat
 		add_child(collar)
 
-		# Glowing Teal Data Bubbles / Droplets erupting from each outflow pipe (180 x 2 = 360 PC / 72 Mobile Lite)
+		# Glowing Teal Data Bubbles / Droplets erupting from each outflow pipe (36 x 2 = 72 PC / ~14 Mobile Lite)
 		var droplets: GPUParticles3D = BiomeVfx.build_ambient_particles(
 			Vector3(0.55, 0.35, 0.45),
 			Color(0.55, 0.42, 0.96, 0.72),
-			180,
+			36,
 			Vector3(0.15, -1.6, 1.15),
 			0.45,
 			1.15,
@@ -316,11 +316,11 @@ func _ready() -> void:
 	_steamer_paddle = ship_pack["paddle"] as MeshInstance3D
 	add_child(_steamer_root)
 
-	# Funnel Cinders rising from twin steamer smokestacks: 160 PC / 32 Mobile Lite
+	# Funnel Cinders rising from twin steamer smokestacks: 28 PC / ~6 Mobile Lite
 	var cinders: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(1.1, 0.4, 0.4),
 		Color(1.0, 0.56, 0.24, 0.78),
-		160,
+		28,
 		Vector3(0.85, 0.65, 0.18),
 		0.35,
 		0.90,
@@ -447,11 +447,11 @@ func _ready() -> void:
 	add_child(BiomeVfx.build_god_ray_shaft(Vector3(-4.5, 3.0, -1.8), 2.4, 7.6, Vector3(16.0, 0.0, -40.0), Color(1.0, 0.84, 0.52), 0.30))
 	add_child(BiomeVfx.build_god_ray_shaft(Vector3(6.2, 3.2, -2.0), 2.1, 7.2, Vector3(14.0, 0.0, -38.0), Color(1.0, 0.84, 0.52), 0.26))
 
-	# Sea Spray & Mist Clouds smashing the timber pier: 500 PC / 100 Mobile Lite
+	# Sea Spray & Mist Clouds smashing the timber pier: 90 PC / ~18 Mobile Lite
 	var spray: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(15.0, 0.65, 1.2),
 		Color(0.76, 0.90, 0.94, 0.28),
-		500,
+		90,
 		Vector3(0.95, 0.28, -0.35),
 		0.25,
 		0.72,

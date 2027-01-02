@@ -356,7 +356,7 @@ static func build_grass_and_wildflower_meadow(
 	return root
 
 
-static func build_swirling_leaves_particles(box_extents: Vector3, count: int = 1500) -> GPUParticles3D:
+static func build_swirling_leaves_particles(box_extents: Vector3, count: int = 220) -> GPUParticles3D:
 	## Swirling emerald, sunlit lime & gold-brass falling leaves sweeping diagonally across the glade!
 	var p: GPUParticles3D = GPUParticles3D.new()
 	p.name = "SwirlingFallingLeaves"
@@ -404,7 +404,7 @@ static func build_swirling_leaves_particles(box_extents: Vector3, count: int = 1
 	return p
 
 
-static func build_wind_ribbon_particles(box_extents: Vector3, count: int = 140) -> GPUParticles3D:
+static func build_wind_ribbon_particles(box_extents: Vector3, count: int = 28) -> GPUParticles3D:
 	## Translucent horizontal airflow streaks visualizing forest wind gusts!
 	var p: GPUParticles3D = GPUParticles3D.new()
 	p.name = "ForestWindRibbons"

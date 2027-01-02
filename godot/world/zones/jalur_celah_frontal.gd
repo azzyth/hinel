@@ -60,11 +60,11 @@ func _ready() -> void:
 	add_solid_box(Vector3(10.8, -0.50, 0.0), Vector3(10.0, 1.0, 13.4), rift_tile, "Tier3RiftRim")
 	add_decor_box(Vector3(15.2, 0.04, 0.0), Vector3(0.26, 0.10, 13.2), magenta_trim)
 
-	# Perimeter guards
-	add_invisible_boundary(Vector3(0.0, 1.8, -6.5), Vector3(32.5, 3.6, 0.5), "NorthGuard")
-	add_invisible_boundary(Vector3(0.0, 1.8, 6.5), Vector3(32.5, 3.6, 0.5), "SouthGuard")
-	add_invisible_boundary(Vector3(-15.7, 1.8, 0.0), Vector3(0.5, 3.6, 13.6), "WestGuard")
-	add_invisible_boundary(Vector3(15.7, 1.8, 0.0), Vector3(0.5, 3.6, 13.6), "EastGuard")
+	# Perimeter guards (inset cleanly inside tier edges)
+	add_invisible_boundary(Vector3(0.0, 1.8, -6.35), Vector3(32.5, 3.8, 0.5), "NorthGuard")
+	add_invisible_boundary(Vector3(0.0, 1.8, 6.35), Vector3(32.5, 3.8, 0.5), "SouthGuard")
+	add_invisible_boundary(Vector3(-15.55, 1.8, 0.0), Vector3(0.5, 3.8, 13.6), "WestGuard")
+	add_invisible_boundary(Vector3(15.55, 1.8, 0.0), Vector3(0.5, 3.8, 13.6), "EastGuard")
 
 	# === LANDMARK: WARM BRASS CAMP LANTERN (Quiet Before the Finale) ===
 	var camp_root: Node3D = Node3D.new()
@@ -212,7 +212,7 @@ func _ready() -> void:
 	var camp_dust: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(7.0, 2.8, 5.5),
 		Color(1.0, 0.86, 0.50, 0.62),
-		240,
+		45,
 		Vector3(0.0, 0.22, 0.0),
 		0.15,
 		0.45,
@@ -225,7 +225,7 @@ func _ready() -> void:
 	var void_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(8.5, 3.4, 6.5),
 		Color(0.92, 0.36, 1.0, 0.66),
-		600,
+		95,
 		Vector3(1.15, 0.28, 0.0),
 		0.30,
 		0.95,

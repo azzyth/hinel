@@ -157,13 +157,23 @@ func _build_leg_ik() -> void:
 		poles.append(pole)
 	skeleton.add_child(leg_ik)
 	leg_ik.setting_count = 2
+	var up_prefix: String = _relative_prefix_to_self(leg_ik)
 	for i: int in 2:
 		var side: String = "l" if i == 0 else "r"
 		leg_ik.set_root_bone_name(i, "thigh_" + side)
 		leg_ik.set_middle_bone_name(i, "shin_" + side)
 		leg_ik.set_end_bone_name(i, "foot_" + side)
-		leg_ik.set_target_node(i, leg_ik.get_path_to(targets[i]) if leg_ik.is_inside_tree() else NodePath("../../../FootTarget_" + side))
-		leg_ik.set_pole_node(i, leg_ik.get_path_to(poles[i]) if leg_ik.is_inside_tree() else NodePath("../../../KneePole_" + side))
+		leg_ik.set_target_node(i, leg_ik.get_path_to(targets[i]) if leg_ik.is_inside_tree() else NodePath(up_prefix + "FootTarget_" + side))
+		leg_ik.set_pole_node(i, leg_ik.get_path_to(poles[i]) if leg_ik.is_inside_tree() else NodePath(up_prefix + "KneePole_" + side))
+
+
+func _relative_prefix_to_self(descendant: Node) -> String:
+	var hops: int = 0
+	var cur: Node = descendant
+	while cur != null and cur != self and hops < 16:
+		cur = cur.get_parent()
+		hops += 1
+	return "../".repeat(maxi(1, hops))
 
 
 func _build_springs() -> void:

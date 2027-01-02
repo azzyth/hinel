@@ -148,10 +148,14 @@ func start_encounter(p_enemy_id: String, player: PlayerHinel, companion: Compani
 	mirage_exposed = CombatMath.has_false_score_immunity(unlocked_techs, GameState.db.techniques_by_id)
 	backflow_suppressed = bool(GameState.get_flag("puzzle.pelabuhan.leakage_fixed", false))
 
-	_arena_center = Vector3(player.global_position.x, 0.0, player.global_position.z - 2.2)
-	player.global_position = _arena_center + Vector3(0.0, 0.1, 3.6)
+	# Preserve player's current elevation (crucial on Tier 2/3 elevated transitional sub-maps!)
+	# and keep player on valid ground instead of shoving south through a perimeter barrier.
+	var floor_y: float = maxf(0.0, player.global_position.y)
+	_arena_center = Vector3(player.global_position.x, floor_y, player.global_position.z - 2.0)
+	player.global_position = Vector3(player.global_position.x, floor_y + 0.08, player.global_position.z)
+	player.set_safe_spawn_pos(player.global_position)
 	player.combat_mode = true
-	player.set_arena_bounds(Rect2(_arena_center.x - 6.2, _arena_center.z - 4.8, 12.4, 10.6))
+	player.set_arena_bounds(Rect2(_arena_center.x - 6.0, _arena_center.z - 4.2, 12.0, 8.6))
 
 	if not player.command_attack_requested.is_connected(_on_player_attack):
 		player.command_attack_requested.connect(_on_player_attack)
@@ -896,6 +900,20 @@ func _cleanup_arena() -> void:
 		_player.combat_mode = false
 		_player.defending = false
 		_player.clear_arena_bounds()
+		if _player.command_attack_requested.is_connected(_on_player_attack):
+			_player.command_attack_requested.disconnect(_on_player_attack)
+		if _player.command_shield_requested.is_connected(_on_player_shield):
+			_player.command_shield_requested.disconnect(_on_player_shield)
+		if _player.skill_slot_requested.is_connected(cast_skill_slot):
+			_player.skill_slot_requested.disconnect(cast_skill_slot)
+		if _player.skill_cycle_requested.is_connected(cycle_skill_page):
+			_player.skill_cycle_requested.disconnect(cycle_skill_page)
+		if _player.threshold_shift_requested.is_connected(cycle_threshold_mode):
+			_player.threshold_shift_requested.disconnect(cycle_threshold_mode)
+		if _player.parry_succeeded.is_connected(_on_player_parry):
+			_player.parry_succeeded.disconnect(_on_player_parry)
+		if _player.damaged.is_connected(_on_player_damaged):
+			_player.damaged.disconnect(_on_player_damaged)
 	if _companion != null and is_instance_valid(_companion):
 		_companion.set_shield_visual(false)
 		_companion.set_combat_focus(Vector3.ZERO, false)

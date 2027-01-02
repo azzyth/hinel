@@ -212,7 +212,7 @@ static func build_mountain_crag_backdrop() -> Node3D:
 	return root
 
 
-static func build_driving_snow_particles(box_extents: Vector3, count: int = 1400) -> GPUParticles3D:
+static func build_driving_snow_particles(box_extents: Vector3, count: int = 220) -> GPUParticles3D:
 	## Brisk diagonal driving alpine snow flurries following the mountain wind shear!
 	var p: GPUParticles3D = GPUParticles3D.new()
 	p.name = "DiagonalDrivingSnow"

@@ -341,7 +341,7 @@ static func _fill_circle(img: Image, cx: int, cy: int, rad: int, col: Color) -> 
 				img.set_pixel(x, y, col)
 
 
-static func build_rising_embers_particles(box_extents: Vector3, count: int = 1000) -> GPUParticles3D:
+static func build_rising_embers_particles(box_extents: Vector3, count: int = 160) -> GPUParticles3D:
 	## Incandescent rising furnace embers & sparks swirling upward in thermal updraft!
 	var p: GPUParticles3D = GPUParticles3D.new()
 	p.name = "RisingFurnaceEmbers"

@@ -151,17 +151,17 @@ func _ready() -> void:
 	add_child(BiomeVfx.build_kaanul_crystal_pillar(Vector3(0.85, 0.0, -2.85), Color(0.247, 0.88, 0.75), 1.5))
 
 	# === DUAL-TIER GPU PARTICLES (PC Ultra counts; BiomeAtmosphereManager scales per tier) ===
-	# Golden sunbeam dust: 350 PC / ~70 Mobile Lite
-	var dust: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(6.2, 1.9, 4.0), Color(1.0, 0.88, 0.55, 0.42), 350, Vector3(0.02, 0.03, 0.0), 0.03, 0.10, Vector2(0.08, 0.08), 7.0)
+	# Golden sunbeam dust: 60 PC / ~12 Mobile Lite
+	var dust: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(6.2, 1.9, 4.0), Color(1.0, 0.88, 0.55, 0.42), 60, Vector3(0.02, 0.03, 0.0), 0.03, 0.10, Vector2(0.08, 0.08), 7.0)
 	dust.position = Vector3(-0.5, 2.1, 0.0)
 	add_child(dust)
 
-	# Pipe valve steam hiss: 180 PC / ~36 Mobile Lite
-	var steam: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.86, 0.90, 0.92, 0.20), 180)
+	# Pipe valve steam hiss: 32 PC / ~6 Mobile Lite
+	var steam: GPUParticles3D = SteampunkProps.build_steam_vent_particles(Color(0.86, 0.90, 0.92, 0.20), 32)
 	steam.position = Vector3(-3.2, 3.72, -4.32)
 	add_child(steam)
 
-	# Teal data micro-sparks orbiting the ML Workbench hologram: 90 PC / ~18 Mobile Lite
-	var data_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(0.7, 0.4, 0.5), Color(0.25, 0.95, 0.80, 0.85), 90, Vector3(0.0, 0.08, 0.0), 0.05, 0.16, Vector2(0.05, 0.05), 2.4)
+	# Teal data micro-sparks orbiting the ML Workbench hologram: 18 PC / ~4 Mobile Lite
+	var data_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(0.7, 0.4, 0.5), Color(0.25, 0.95, 0.80, 0.85), 18, Vector3(0.0, 0.08, 0.0), 0.05, 0.16, Vector2(0.05, 0.05), 2.4)
 	data_sparks.position = Vector3(-4.07, 1.62, -2.41)
 	add_child(data_sparks)

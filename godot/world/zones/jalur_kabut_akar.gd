@@ -202,7 +202,7 @@ func _ready() -> void:
 	var sea_mist: GPUParticles3D = BiomeVfx.build_ambient_particles(
 		Vector3(7.0, 1.2, 5.5),
 		Color(0.62, 0.88, 0.88, 0.24),
-		240,
+		45,
 		Vector3(0.55, 0.04, 0.14),
 		0.20,
 		0.55,
@@ -213,7 +213,7 @@ func _ready() -> void:
 	sea_mist.position = Vector3(-7.0, 0.9, 0.2)
 	add_child(sea_mist)
 
-	var leaves: GPUParticles3D = ForestProps.build_swirling_leaves_particles(Vector3(9.5, 3.4, 6.2), 750)
+	var leaves: GPUParticles3D = ForestProps.build_swirling_leaves_particles(Vector3(9.5, 3.4, 6.2), 120)
 	leaves.position = Vector3(5.6, 4.2, 0.0)
 	add_child(leaves)
 

@@ -10,6 +10,7 @@ const EFFIGY_STEP_FPS: float = 10.0
 
 var _shifter_bridge: Node3D = null
 var _shifter_bridge_col: StaticBody3D = null
+var _shifter_gate_blocker: StaticBody3D = null
 var _syntax_statue: Node3D = null
 var _shifter_statue: Node3D = null
 var _hound_effigy: Node3D = null
@@ -53,15 +54,25 @@ func _ready() -> void:
 	add_decor_box(Vector3(0.0, 0.03, 7.9), Vector3(18.0, 0.08, 0.22), trim_teal)
 	add_decor_box(Vector3(-8.9, 0.03, 0.0), Vector3(0.22, 0.08, 16.0), trim_violet)
 
-	# Invisible perimeter void guard rails
-	add_invisible_boundary(Vector3(0.0, 1.0, -8.2), Vector3(18.4, 2.5, 0.4), "GuardN")
-	add_invisible_boundary(Vector3(0.0, 1.0, 8.2), Vector3(18.4, 2.5, 0.4), "GuardS")
-	add_invisible_boundary(Vector3(-9.2, 1.0, 0.0), Vector3(0.4, 2.5, 16.4), "GuardW")
+	# Invisible perimeter void guard rails (CentralPlatform + bridge + ShifterDais)
+	add_invisible_boundary(Vector3(0.0, 1.5, -8.15), Vector3(18.6, 3.2, 0.4), "GuardN")
+	add_invisible_boundary(Vector3(0.0, 1.5, 8.15), Vector3(18.6, 3.2, 0.4), "GuardS")
+	add_invisible_boundary(Vector3(-9.15, 1.5, 0.0), Vector3(0.4, 3.2, 16.6), "GuardW")
+	add_invisible_boundary(Vector3(9.15, 1.5, -6.65), Vector3(0.4, 3.2, 3.2), "GuardE_North")
+	add_invisible_boundary(Vector3(9.15, 1.5, 3.15), Vector3(0.4, 3.2, 10.2), "GuardE_South")
+	_shifter_gate_blocker = add_invisible_boundary(Vector3(9.15, 1.5, -3.5), Vector3(0.4, 3.2, 3.4), "ShifterGateBlocker")
 
 	# East Shifter Void Dais + flag-gated holographic bridge
 	add_solid_box(Vector3(14.6, -0.5, -3.5), Vector3(7.4, 1.0, 7.8), floor_mat, "ShifterDais")
 	add_decor_box(Vector3(14.6, -0.85, -3.5), Vector3(6.8, 0.45, 7.2), iron_mat)
 	add_decor_box(Vector3(14.6, 0.04, -3.5), Vector3(7.0, 0.06, 7.4), trim_violet)
+	add_invisible_boundary(Vector3(14.6, 1.5, -7.55), Vector3(7.8, 3.2, 0.4), "ShifterGuardN")
+	add_invisible_boundary(Vector3(14.6, 1.5, 0.55), Vector3(7.8, 3.2, 0.4), "ShifterGuardS")
+	add_invisible_boundary(Vector3(18.45, 1.5, -3.5), Vector3(0.4, 3.2, 8.2), "ShifterGuardE")
+	add_invisible_boundary(Vector3(10.75, 1.5, -6.35), Vector3(0.4, 3.2, 2.5), "ShifterGuardW_N")
+	add_invisible_boundary(Vector3(10.75, 1.5, -0.65), Vector3(0.4, 3.2, 2.5), "ShifterGuardW_S")
+	add_invisible_boundary(Vector3(10.0, 1.5, -5.15), Vector3(2.8, 3.2, 0.35), "BridgeGuardN")
+	add_invisible_boundary(Vector3(10.0, 1.5, -1.85), Vector3(2.8, 3.2, 0.35), "BridgeGuardS")
 
 	_shifter_bridge = Node3D.new()
 	_shifter_bridge.name = "ShifterBridgeVisual"
@@ -200,15 +211,15 @@ func _ready() -> void:
 	)
 
 	# === DUAL-TIER GPU PARTICLES ===
-	# Drifting chalk glyphs rising from the abyss: 400 PC
-	var glyphs: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 1.5, 8.0), Color(0.92, 0.88, 1.0, 0.55), 400, Vector3(0.0, 0.22, 0.0), 0.05, 0.18, Vector2(0.22, 0.22), 8.0, true, true)
+	# Drifting chalk glyphs rising from the abyss: 70 PC
+	var glyphs: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 1.5, 8.0), Color(0.92, 0.88, 1.0, 0.55), 70, Vector3(0.0, 0.22, 0.0), 0.05, 0.18, Vector2(0.22, 0.22), 8.0, true, true)
 	glyphs.position = Vector3(1.5, 0.6, -1.0)
 	add_child(glyphs)
-	# Counter-flowing violet fracture embers vs teal validation sparks: 700 PC
-	var violet_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 2.6, 7.0), Color(0.80, 0.35, 1.0, 0.6), 380, Vector3(-0.35, 0.10, 0.25), 0.1, 0.3, Vector2(0.07, 0.07), 5.0)
+	# Counter-flowing violet fracture embers vs teal validation sparks: 120 PC
+	var violet_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 2.6, 7.0), Color(0.80, 0.35, 1.0, 0.6), 65, Vector3(-0.35, 0.10, 0.25), 0.1, 0.3, Vector2(0.07, 0.07), 5.0)
 	violet_sparks.position = Vector3(1.5, 2.4, -1.0)
 	add_child(violet_sparks)
-	var teal_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 2.6, 7.0), Color(0.25, 0.95, 0.80, 0.6), 320, Vector3(0.35, 0.10, -0.25), 0.1, 0.3, Vector2(0.07, 0.07), 5.0)
+	var teal_sparks: GPUParticles3D = BiomeVfx.build_ambient_particles(Vector3(10.0, 2.6, 7.0), Color(0.25, 0.95, 0.80, 0.6), 55, Vector3(0.35, 0.10, -0.25), 0.1, 0.3, Vector2(0.07, 0.07), 5.0)
 	teal_sparks.position = Vector3(1.5, 2.4, -1.0)
 	add_child(teal_sparks)
 
@@ -328,6 +339,10 @@ func _refresh_void_state() -> void:
 		_shifter_bridge.visible = syntax_down
 	if _shifter_bridge_col:
 		_shifter_bridge_col.process_mode = Node.PROCESS_MODE_INHERIT if syntax_down else Node.PROCESS_MODE_DISABLED
+		_shifter_bridge_col.collision_layer = (1 << 0) if syntax_down else 0
+	if _shifter_gate_blocker:
+		_shifter_gate_blocker.process_mode = Node.PROCESS_MODE_DISABLED if syntax_down else Node.PROCESS_MODE_INHERIT
+		_shifter_gate_blocker.collision_layer = 0 if syntax_down else (1 << 0)
 	camera_bounds_xz = Rect2(-8.2, -7.2, 24.5 if syntax_down else 16.4, 12.6)
 
 
